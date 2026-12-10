@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Eclipse Scout Release Notes :: Eclipse Scout</title>
+    <link rel="prev" href="../howtos/scout-js/rest-service-how-to.html">
+    <link rel="next" href="../migration/migration-guide.html">
+    <meta name="generator" content="Antora 3.1.15">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../../..">Eclipse Scout Docs</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search Docs">
+      		  <label class="filter checkbox">
+            <input type="checkbox" data-facet-filter="component:scout-docs"> In this project
+          </label>
+        </div>
+      </div>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item">
+          <a class="logo" href="https://eclipse.dev/scout/"><img src="../../26.2/index.html/../../../_/img/eclipse-scout-logo.svg" alt="Eclipse Scout"></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="scout-docs" data-version="27.1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Eclipse Scout</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Overview</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../getstarted/getstarted.html">Get Started</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scout Classic</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/helloscout.html">Hello Scout Classic</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/run-as-service.html">Build Scout App and Run as Service</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/run-as-docker-container.html">Run as Docker Container</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/one-day-tutorial.html">One Day Tutorial</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scout JS</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/helloscout-js.html">Hello Scout JS</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/helloscout-js-fullstack.html">Hello Scout JS Full Stack</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/helloscout-cdn.html">Hello Scout JS with a CDN</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../technical-guide/technical-guide.html">Technical Guide</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Common Concepts</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/platform.html">Platform</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/application.html">Application</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/exception-handling.html">Working with exceptions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/job-manager.html">JobManager</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/run-context.html">RunContext</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/run-monitor.html">RunMonitor</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/security.html">Security</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/smtp-helper.html">SmtpHelper</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/observability.html">Observability</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">User Interface</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/widget.html">Widget</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/object-factory.html">Object Factory</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/form.html">Form</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/form-field.html">Form Field</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/composite-field.html">Composite Field</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/group-box.html">Group Box</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/logical-grid.html">Logical Grid</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/value-field.html">Value Field</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/desktop.html">Desktop</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/outline.html">Outline</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/page.html">Page</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/bookmarks.html">Bookmarks</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/styling.html">Styling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/mobile.html">Mobile Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/extensibility.html">Extensibility</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/texts.html">Texts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/icons.html">Icons</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/object-identifiers.html">Object Identifiers</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/error-handling.html">Error Handling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/url-hints.html">URL Hints</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/ui-callback.html">UI Callbacks</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/ui-preferences.html">UI Preferences</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/html-document-parser.html">HTML Document Parser</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/typescript.html">TypeScript Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/build-stack.html">Build Stack</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/browser-support.html">Browser Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/widget-reference.html">Widget Reference</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Working with Data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/lookup-call.html">Lookup Call</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/code-type.html">Code Type</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/client-notification.html">Client Notifications</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/ui-notifications.html">UI Notifications</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/data-object.html">Data Objects</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/rest.html">REST</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/jax-ws.html">Webservices with JAX-WS</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../sdk/sdk.html">Scout SDK</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../sdk/sdk-intellij.html">Scout SDK for IntelliJ</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../sdk/sdk-eclipse.html">Scout SDK for Eclipse</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../howtos/how-tos.html">How-Tos</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scout Classic</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-classic/chart-how-to.html">How to Create a Chart</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-classic/smart-field-how-to.html">SmartField: How to Apply Colors and Styles From a Lookup Row</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-classic/js-form-how-to.html">How to open a Scout JS form in a Scout Classic application</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-classic/js-page-how-to.html">How to Add a Scout JS Page in a Scout Classic Outline</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scout JS</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-js/chart-how-to.html">How to Create a Chart</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-js/flip-card-how-to.html">How to Create a Custom Field</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-js/rest-service-how-to.html">How to Use a REST Service in Scout JS</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="1">
+    <a class="nav-link" href="release-notes.html">Release Notes</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../migration/migration-guide.html">Migration Guide</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../migration/promise-migration-guide.html">Native Promises</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Eclipse Scout</span>
+    <span class="version">27.1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../../26.2/index.html">Eclipse Scout</a>
+      <ul class="versions">
+        <li class="version is-current">
+          <a href="../index.html">27.1</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../26.2/index.html">26.2</a>
+        </li>
+        <li class="version">
+          <a href="../../26.1/index.html">26.1</a>
+        </li>
+        <li class="version">
+          <a href="../../25.2/index.html">25.2</a>
+        </li>
+        <li class="version">
+          <a href="../../25.1/index.html">25.1</a>
+        </li>
+        <li class="version">
+          <a href="../../24.2/index.html">24.2</a>
+        </li>
+        <li class="version">
+          <a href="../../24.1/index.html">24.1</a>
+        </li>
+        <li class="version">
+          <a href="../../23.2/index.html">23.2</a>
+        </li>
+        <li class="version">
+          <a href="../../23.1/index.html">23.1</a>
+        </li>
+        <li class="version">
+          <a href="../../22/index.html">22</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../26.2/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Eclipse Scout</a></li>
+    <li><a href="release-notes.html">Release Notes</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">27.1</button>
+  <div class="version-menu">
+    <a class="version is-current" href="release-notes.html">27.1</a>
+    <a class="version" href="../../26.2/releasenotes/release-notes.html">26.2</a>
+    <a class="version" href="../../26.1/releasenotes/release-notes.html">26.1</a>
+    <a class="version" href="../../25.2/releasenotes/release-notes.html">25.2</a>
+    <a class="version" href="../../25.1/releasenotes/release-notes.html">25.1</a>
+    <a class="version" href="../../24.2/releasenotes/release-notes.html">24.2</a>
+    <a class="version" href="../../24.1/releasenotes/release-notes.html">24.1</a>
+    <a class="version" href="../../23.2/releasenotes/release-notes.html">23.2</a>
+    <a class="version" href="../../23.1/releasenotes/release-notes.html">23.1</a>
+    <a class="version" href="../../22/releasenotes/release-notes.html">22</a>
+  </div>
+</div>
+  <div class="edit-this-page"><a href="https://github.com/eclipse-scout/scout.docs/edit/releases/27.1/docs/modules/releasenotes/pages/release-notes.adoc">Edit this Page</a></div>
+  </div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Eclipse Scout Release Notes</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+This document is referring to an upcoming Scout release. Please click <a href="../../26.2/releasenotes/release-notes.html" class="xref page">here</a> for the current version.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="about-this-release"><a class="anchor" href="#about-this-release"></a>About This Release</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The latest version of this release is: 26.2.0-beta.3.</p>
+</div>
+<div class="paragraph">
+<p>You can see the <a href="https://github.com/eclipse-scout/scout.rt/compare/releases/26.1%2E%2E%2Ereleases/27.1">detailed change log</a> on GitHub.</p>
+</div>
+<div class="paragraph">
+<p>Coming from an older Scout version? Check out the <a href="../migration/migration-guide.html" class="xref page">Migration Guide</a> for instructions on how to obtain the new version and upgrade existing applications.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="application-scoped-rest-resources"><a class="anchor" href="#application-scoped-rest-resources"></a>Application-Scoped REST Resources</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>REST resources implementing <code>IRestResource</code> are now registered as application-scoped singletons and reused by Jersey/HK2 across requests instead of creating a new resource instance for every request.</p>
+</div>
+<div class="paragraph">
+<p>This reduces object creation overhead and aligns the lifecycle of REST resources with other application-scoped Scout components. As resource instances are shared, REST resources should be implemented as stateless components.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="batch-support"><a class="anchor" href="#batch-support"></a>Batch Support for Scout JS Columns</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The support for batched value formatting for Columns has been improved.
+Each subclass of <code>Column</code> can assign the new <code>_batchFormat</code> property to format values in a single batch call.
+This improves performance on large tables.</p>
+</div>
+<div class="paragraph">
+<p>For this a new <code>BatchCall</code> helper class has been added to collect the keys of the batch and perform the asynchronous calls.
+Refer to the JsDoc of the class for details and a usage example.</p>
+</div>
+<div class="paragraph">
+<p>The new batch support is used by default by the <code>SmartColumn</code> and the <code>LookupColumn</code>.
+Furthermore, <code>StaticLookupCall</code> is now batched.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="expanded-anti-csrf-support"><a class="anchor" href="#expanded-anti-csrf-support"></a>Expanded Anti-CSRF Support</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Anti-CSRF protection has been extended to Jetty-based applications.</p>
+</div>
+<div class="paragraph">
+<p>While REST applications were already protected using <code>AntiCsrfContainerFilter</code>, Jetty applications can now use the new <code>AntiCsrfFilter</code>.
+The filter is registered by default through <code>UiServletContributors</code> for the path <code>/*</code>.</p>
+</div>
+<div class="paragraph">
+<p>Paths can be excluded from Anti-CSRF validation by providing an implementation of <code>IAntiCsrfFilterExclusion</code>.</p>
+</div>
+<div class="paragraph">
+<p>Implementations of <code>IAntiCsrfFilterExclusion</code> are now managed as application-scoped singletons and reused across requests.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="support-for-placeholders"><a class="anchor" href="#support-for-placeholders"></a>Support for placeholders</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Form fields can now be configured with placeholder text.
+If supported by the field type, the configured text is displayed when the field is empty.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="data-object-improvements-scout-js"><a class="anchor" href="#data-object-improvements-scout-js"></a>Data Object Improvements (Scout JS)</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="more-supported-type-constructs"><a class="anchor" href="#more-supported-type-constructs"></a>More Supported Type Constructs</h3>
+<div class="paragraph">
+<p>The build-time detection of the attribute data types of data objects now resolves many more TypeScript type constructs:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Enums (string, numeric and mixed)</p>
+</li>
+<li>
+<p>Type aliases</p>
+</li>
+<li>
+<p>Literal types and unions of literals</p>
+</li>
+<li>
+<p><code>typeof</code> constants, e.g. <code>typeof ID_TYPE_NAME</code></p>
+</li>
+<li>
+<p>Enum-like objects, e.g. <code>EnumObjectLike&lt;typeof Colors&gt;</code>, including static class properties like <code>Permission.Level</code></p>
+</li>
+<li>
+<p>Type parameters: the constraint or default type is used, e.g. for <code>LookupRowDo&lt;TKey&gt;</code></p>
+</li>
+<li>
+<p><code>readonly</code> arrays, <code>ReadonlyArray</code>, <code>ReadonlyMap</code> and <code>ReadonlySet</code></p>
+</li>
+<li>
+<p>Utility types <code>Partial</code>, <code>Required</code>, <code>Readonly</code> and <code>NonNullable</code></p>
+</li>
+<li>
+<p>Parenthesized types</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Furthermore, the value of the <code>@typeName</code> decorator can now refer to a class constant, e.g. <code>@typeName(MyDo.TYPE_NAME)</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="empty-typename-no-longer-required"><a class="anchor" href="#empty-typename-no-longer-required"></a>Empty @typeName No Longer Required</h3>
+<div class="paragraph">
+<p>All classes extending <code>BaseDoEntity</code> directly or indirectly are now detected automatically, even without a <code>@typeName</code> decorator.
+Empty <code>@typeName()</code> decorators, e.g. on abstract data object classes, are therefore obsolete and can be removed.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="new-convenience-functions"><a class="anchor" href="#new-convenience-functions"></a>New Convenience Functions</h3>
+<div class="paragraph">
+<p>The <code>dataObjects</code> utility offers new functions to inspect a data object.
+They ignore the internal properties <code>_type</code>, <code>_typeVersion</code> and <code>_contributions</code>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>dataObjects.isEmpty</code></p>
+</li>
+<li>
+<p><code>dataObjects.keys</code></p>
+</li>
+<li>
+<p><code>dataObjects.values</code></p>
+</li>
+<li>
+<p><code>dataObjects.entries</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The names of the internal properties are available as constants: <code>dataObjects._TYPE_ATTRIBUTE_NAME</code>, <code>dataObjects._TYPE_VERSION_ATTRIBUTE_NAME</code> and <code>dataObjects._CONTRIBUTIONS_ATTRIBUTE_NAME</code>.
+<code>objects.isEmpty</code> delegates to <code>dataObjects.isEmpty</code> for <code>BaseDoEntity</code> instances.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="data-objects-in-modeladapters"><a class="anchor" href="#data-objects-in-modeladapters"></a>Data Objects in ModelAdapters</h3>
+<div class="paragraph">
+<p>A <code>ModelAdapter</code> can declare properties containing data objects using <code>_addDataObjectProperties</code>.
+These properties are automatically deserialized when the model is initialized and on property change and model events, and serialized when sent to the UI server.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-typescript hljs" data-lang="typescript">export class MyWidgetAdapter extends ModelAdapter {
+  constructor() {
+    super();
+    this._addDataObjectProperties(['data']);
+  }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The built-in adapters (<code>HybridManagerAdapter</code>, <code>JsFormAdapter</code>, <code>OutlineAdapter</code>, &#8230;&#8203;) use this mechanism as well.
+Hybrid actions, JS forms and JS pages therefore now work with <code>BaseDoEntity</code> instances.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="valuedo-support"><a class="anchor" href="#valuedo-support"></a>ValueDo Support</h3>
+<div class="paragraph">
+<p><code>ValueDo</code> is now a class extending <code>BaseDoEntity</code> and is (de)serialized by the new <code>ValueDoSerializer</code>, e.g. the <code>value</code> of a <code>scout.DateValue</code> is converted to a <code>Date</code>.
+Instances are created using factory methods:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-typescript hljs" data-lang="typescript">let name = ValueDo.ofString('Scout');
+let date = ValueDo.ofDate(new Date());
+let custom = ValueDo.of('my.CustomValue', 'abc');</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The type names of the built-in value types are available as constants: <code>ValueDo.STRING</code>, <code>ValueDo.LONG</code>, <code>ValueDo.BOOLEAN</code>, <code>ValueDo.DATE</code>, <code>ValueDo.DATE_TIME</code>, &#8230;&#8203;
+Custom value types are registered using <code>ValueDoSerializer.get().addTypeName()</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="more-data-objects-migrated-to-classes"><a class="anchor" href="#more-data-objects-migrated-to-classes"></a>More Data Objects Migrated to Classes</h3>
+<div class="paragraph">
+<p>The remaining built-in data objects have been migrated to classes extending <code>BaseDoEntity</code>: <code>ErrorDo</code>, <code>CalendarResourceDo</code>, <code>LookupRowDo</code>, <code>LookupResponse</code>, <code>LimitedResultInfoContributionDo</code> and <code>ValueDo</code>.
+The new <code>AbstractLookupRestrictionDo</code> allows to create typed lookup restrictions for the <code>RestLookupCall</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="further-improvements"><a class="anchor" href="#further-improvements"></a>Further Improvements</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>The <code>_typeVersion</code> attribute is retained by default when deserializing, so a data object can be sent back to the Java backend unchanged.</p>
+</li>
+<li>
+<p><code>BaseDoEntity.equals</code> ignores <code>_typeVersion</code> if only present in one of the objects and treats <code>undefined</code> properties like missing properties.</p>
+</li>
+<li>
+<p>The new deserializer option <code>deserializeBaseDoEntity</code> controls whether attributes which are already data objects are deep copied (default) or shared.</p>
+</li>
+<li>
+<p>The new serializer option <code>retainTypeVersion</code> controls whether the <code>_typeVersion</code> attribute is written when serializing, like the option of the same name for deserializing.
+It is passed to <code>dataObjects.serialize</code> and <code>dataObjects.stringify</code> and accepts a boolean or a predicate (default <code>true</code>).
+Use it to compare data objects by their serialized form consistently with <code>BaseDoEntity.equals</code>, e.g. as <code>Map</code> keys:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-typescript hljs" data-lang="typescript">let key = dataObjects.stringify(myDo, {retainTypeVersion: false});</code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For the necessary migration steps, see the <a href="../migration/migration-guide.html#dataobject-improvements-for-typescript" class="xref page">Migration Guide</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="domapentity-instead-of-map-in-rest-resources"><a class="anchor" href="#domapentity-instead-of-map-in-rest-resources"></a>DoMapEntity Instead of Map in REST Resources</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>REST resources must not return a <code>Map</code> directly; return a <code>DoMapEntity</code> instead.
+<code>AbstractRestResourceAnnotationTest</code> now verifies this for all REST resources.
+The new factory methods <code>DoMapEntity.of(Map)</code> and <code>DoMapEntity.create()</code> as well as <code>putAll(Map)</code> simplify the conversion.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="switch-to-native-promises-scout-js"><a class="anchor" href="#switch-to-native-promises-scout-js"></a>Switch to Native Promises (Scout JS)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>We migrated the whole codebase of Scout JS from jQuery promises to native promises.</p>
+</div>
+<div class="paragraph">
+<p>This gives the following advantages:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Modern language integration</strong>: <code>async/await</code> can be used everywhere, as well as built-in features like <code>Promise.all()</code>, <code>Promise.race()</code>, <code>Promise.allSettled()</code> and <code>Promise.any()</code>.</p>
+</li>
+<li>
+<p><strong>Improved readability</strong>: No conversion between jQuery and native promises is necessary anymore.
+The type is more compact (<code>Promise</code> instead of <code>JQuery.Promise</code>), and the pattern is consistent throughout the codebase (no <code>done/fail/always</code>).</p>
+</li>
+<li>
+<p><strong>Better interoperability</strong>: Native promises work seamlessly with modern JavaScript APIs (like <code>fetch</code>) and third-party libraries.</p>
+</li>
+<li>
+<p><strong>Simpler error handling</strong>: Rejections propagate consistently through promise chains and unhandled rejections are handled globally.
+Rejections always carry a single reason, e.g. an <code>AjaxError</code>, instead of an argument list.</p>
+</li>
+<li>
+<p><strong>Improved efficiency</strong>: Native promises use the microtask queue instead of timer-based scheduling, reducing scheduling overhead and allowing asynchronous operations to complete sooner.
+Promise chains also execute before the next rendering opportunity, potentially reducing unnecessary intermediate UI updates.</p>
+</li>
+<li>
+<p><strong>Standard JavaScript API</strong>: Eliminates the dependency on jQuery for asynchronous operations.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>To migrate existing code, see the <a href="../migration/migration-guide.html#native-promises" class="xref page">Migration Guide</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="improved-error-handling-scout-js"><a class="anchor" href="#improved-error-handling-scout-js"></a>Improved Error Handling (Scout JS)</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Unhandled rejections are now passed to the <code>ErrorHandler</code>, like uncaught errors in synchronous code.
+You no longer need to add <code>App.get().errorHandler.handle(error)</code> to report errors.
+<code>Form.load()</code>, <code>save()</code> and <code>validate()</code> no longer show a message box themselves, they reject and leave the error to the global handler.</p>
+</li>
+<li>
+<p>Every error is reported only once: the <code>ErrorHandler</code> marks handled errors as consumed and ignores them afterward.
+To show a custom message instead of the default one, call <code>ErrorHandler.consume(error)</code> and rethrow the error.</p>
+</li>
+<li>
+<p><code>ErrorHandler.handle()</code> has been simplified and now has only one argument.</p>
+</li>
+<li>
+<p>If the error has a <code>cause</code> it is now logged by the <code>ErrorHandler</code>.</p>
+</li>
+<li>
+<p>Abort handling has been improved:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>The <code>AbortError</code> is ignored by the <code>ErrorHandler</code> and doesn&#8217;t need to be caught.</p>
+</li>
+<li>
+<p>The global rejection handler also ignores rejections without a reason.</p>
+</li>
+<li>
+<p>Ajax calls now throw <code>AbortError</code> instead of <code>AjaxError</code> with status <code>aborted</code>.</p>
+</li>
+<li>
+<p><code>ErrorHandler.handleOrAbort()</code> rejects with an <code>AbortError</code> instead, to skip the following <code>.then()</code> steps of an aborted chain.</p>
+</li>
+<li>
+<p><code>Widget.throwAbortIfDestroyed()</code> throws an <code>AbortError</code> if the widget is destroyed or being destroyed.
+Use it in asynchronous code to stop a promise chain before accessing a widget that has been destroyed in the meantime, e.g. when a form is closed while a request is running.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For details, see <a href="../technical-guide/user-interface/error-handling.html" class="xref page">Error Handling</a>.</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="../howtos/scout-js/rest-service-how-to.html">How to Use a REST Service in Scout JS</a></span>
+  <span class="next"><a href="../migration/migration-guide.html">Migration Guide</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using Antora.</p>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

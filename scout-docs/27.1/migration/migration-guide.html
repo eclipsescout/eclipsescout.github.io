@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Eclipse Scout Migration Guide :: Eclipse Scout</title>
+    <link rel="prev" href="../releasenotes/release-notes.html">
+    <link rel="next" href="promise-migration-guide.html">
+    <meta name="generator" content="Antora 3.1.15">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../../..">Eclipse Scout Docs</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search Docs">
+      		  <label class="filter checkbox">
+            <input type="checkbox" data-facet-filter="component:scout-docs"> In this project
+          </label>
+        </div>
+      </div>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item">
+          <a class="logo" href="https://eclipse.dev/scout/"><img src="../../26.2/index.html/../../../_/img/eclipse-scout-logo.svg" alt="Eclipse Scout"></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="scout-docs" data-version="27.1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Eclipse Scout</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Overview</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../getstarted/getstarted.html">Get Started</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scout Classic</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/helloscout.html">Hello Scout Classic</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/run-as-service.html">Build Scout App and Run as Service</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/run-as-docker-container.html">Run as Docker Container</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/one-day-tutorial.html">One Day Tutorial</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scout JS</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/helloscout-js.html">Hello Scout JS</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/helloscout-js-fullstack.html">Hello Scout JS Full Stack</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/helloscout-cdn.html">Hello Scout JS with a CDN</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../technical-guide/technical-guide.html">Technical Guide</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Common Concepts</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/platform.html">Platform</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/application.html">Application</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/exception-handling.html">Working with exceptions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/job-manager.html">JobManager</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/run-context.html">RunContext</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/run-monitor.html">RunMonitor</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/security.html">Security</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/smtp-helper.html">SmtpHelper</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/observability.html">Observability</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">User Interface</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/widget.html">Widget</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/object-factory.html">Object Factory</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/form.html">Form</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/form-field.html">Form Field</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/composite-field.html">Composite Field</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/group-box.html">Group Box</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/logical-grid.html">Logical Grid</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/value-field.html">Value Field</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/desktop.html">Desktop</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/outline.html">Outline</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/page.html">Page</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/bookmarks.html">Bookmarks</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/styling.html">Styling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/mobile.html">Mobile Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/extensibility.html">Extensibility</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/texts.html">Texts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/icons.html">Icons</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/object-identifiers.html">Object Identifiers</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/error-handling.html">Error Handling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/url-hints.html">URL Hints</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/ui-callback.html">UI Callbacks</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/ui-preferences.html">UI Preferences</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/html-document-parser.html">HTML Document Parser</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/typescript.html">TypeScript Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/build-stack.html">Build Stack</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/browser-support.html">Browser Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/widget-reference.html">Widget Reference</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Working with Data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/lookup-call.html">Lookup Call</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/code-type.html">Code Type</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/client-notification.html">Client Notifications</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/ui-notifications.html">UI Notifications</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/data-object.html">Data Objects</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/rest.html">REST</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/jax-ws.html">Webservices with JAX-WS</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../sdk/sdk.html">Scout SDK</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../sdk/sdk-intellij.html">Scout SDK for IntelliJ</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../sdk/sdk-eclipse.html">Scout SDK for Eclipse</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../howtos/how-tos.html">How-Tos</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scout Classic</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-classic/chart-how-to.html">How to Create a Chart</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-classic/smart-field-how-to.html">SmartField: How to Apply Colors and Styles From a Lookup Row</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-classic/js-form-how-to.html">How to open a Scout JS form in a Scout Classic application</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-classic/js-page-how-to.html">How to Add a Scout JS Page in a Scout Classic Outline</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scout JS</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-js/chart-how-to.html">How to Create a Chart</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-js/flip-card-how-to.html">How to Create a Custom Field</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-js/rest-service-how-to.html">How to Use a REST Service in Scout JS</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../releasenotes/release-notes.html">Release Notes</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="migration-guide.html">Migration Guide</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="promise-migration-guide.html">Native Promises</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Eclipse Scout</span>
+    <span class="version">27.1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../../26.2/index.html">Eclipse Scout</a>
+      <ul class="versions">
+        <li class="version is-current">
+          <a href="../index.html">27.1</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../26.2/index.html">26.2</a>
+        </li>
+        <li class="version">
+          <a href="../../26.1/index.html">26.1</a>
+        </li>
+        <li class="version">
+          <a href="../../25.2/index.html">25.2</a>
+        </li>
+        <li class="version">
+          <a href="../../25.1/index.html">25.1</a>
+        </li>
+        <li class="version">
+          <a href="../../24.2/index.html">24.2</a>
+        </li>
+        <li class="version">
+          <a href="../../24.1/index.html">24.1</a>
+        </li>
+        <li class="version">
+          <a href="../../23.2/index.html">23.2</a>
+        </li>
+        <li class="version">
+          <a href="../../23.1/index.html">23.1</a>
+        </li>
+        <li class="version">
+          <a href="../../22/index.html">22</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../26.2/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Eclipse Scout</a></li>
+    <li><a href="migration-guide.html">Migration Guide</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">27.1</button>
+  <div class="version-menu">
+    <a class="version is-current" href="migration-guide.html">27.1</a>
+    <a class="version" href="../../26.2/migration/migration-guide.html">26.2</a>
+    <a class="version" href="../../26.1/migration/migration-guide.html">26.1</a>
+    <a class="version" href="../../25.2/migration/migration-guide.html">25.2</a>
+    <a class="version" href="../../25.1/migration/migration-guide.html">25.1</a>
+    <a class="version" href="../../24.2/migration/migration-guide.html">24.2</a>
+    <a class="version" href="../../24.1/migration/migration-guide.html">24.1</a>
+    <a class="version" href="../../23.2/migration/migration-guide.html">23.2</a>
+    <a class="version" href="../../23.1/migration/migration-guide.html">23.1</a>
+    <a class="version" href="../../22/migration/migration-guide.html">22</a>
+  </div>
+</div>
+  <div class="edit-this-page"><a href="https://github.com/eclipse-scout/scout.docs/edit/releases/27.1/docs/modules/migration/pages/migration-guide.adoc">Edit this Page</a></div>
+  </div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Eclipse Scout Migration Guide</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+This document is referring to an upcoming Scout release. Please click <a href="../../26.2/migration/migration-guide.html" class="xref page">here</a> for the current version.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="about-this-document"><a class="anchor" href="#about-this-document"></a>About This Document</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This document describes all relevant changes <strong>from Eclipse Scout 26.1 to Eclipse Scout 27.1</strong>. If existing code has to be migrated, instructions are provided here.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="obtaining-the-latest-version"><a class="anchor" href="#obtaining-the-latest-version"></a>Obtaining the Latest Version</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="scout-runtime-for-java"><a class="anchor" href="#scout-runtime-for-java"></a>Scout Runtime for Java</h3>
+<div class="paragraph">
+<p>Scout Runtime artifacts for Java are distributed using Maven Central:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://central.sonatype.com/artifact/org.eclipse.scout.rt/org.eclipse.scout.rt/26.2.0-beta.3">26.2.0-beta.3</a> on <em>Maven Central</em></p>
+</li>
+<li>
+<p><a href="https://mvnrepository.com/artifact/org.eclipse.scout.rt/org.eclipse.scout.rt/26.2.0-beta.3">26.2.0-beta.3</a> on <em>mvnrepository.com</em></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Usage example in the parent POM of your Scout application:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.eclipse.scout.rt&lt;/groupId&gt;
+    &lt;artifactId&gt;org.eclipse.scout.rt&lt;/artifactId&gt;
+    &lt;version&gt;26.2.0-beta.3&lt;/version&gt;
+    &lt;type&gt;pom&lt;/type&gt;
+    &lt;scope&gt;import&lt;/scope&gt;
+&lt;/dependency&gt;</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="scout-runtime-for-javascript"><a class="anchor" href="#scout-runtime-for-javascript"></a>Scout Runtime for JavaScript</h3>
+<div class="paragraph">
+<p>Scout Runtime artifacts for JavaScript are distributed using npm:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://www.npmjs.com/package/@eclipse-scout/core">Scout Core Runtime</a></p>
+</li>
+<li>
+<p><a href="https://www.npmjs.com/search?q=%40eclipse-scout">All official Scout JavaScript packages</a></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Usage example in your package.json:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "name": "my-module",
+  "version": "1.0.0",
+  "devDependencies": {
+    "@eclipse-scout/cli": "26.2.0-beta.3",
+    "@eclipse-scout/releng": "~26.2.0"
+  },
+  "dependencies": {
+    "@eclipse-scout/core": "26.2.0-beta.3",
+    "jquery": "3.7.1"
+  }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The pre-built Scout JavaScript assets are also available using a CDN (e.g. to be directly included in a html document):
+<a href="https://www.jsdelivr.com/package/npm/@eclipse-scout/core?path=dist" class="bare">https://www.jsdelivr.com/package/npm/@eclipse-scout/core?path=dist</a></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="ide-tooling-scout-sdk"><a class="anchor" href="#ide-tooling-scout-sdk"></a>IDE Tooling (Scout SDK)</h3>
+<div class="paragraph">
+<p>Scout officially supports <a href="https://www.jetbrains.com/idea/">IntelliJ IDEA</a> and <a href="https://www.eclipse.org/downloads/packages/release/2026-06/r/eclipse-ide-scout-developers">Eclipse for Scout Developers</a>.</p>
+</div>
+<div class="sect3">
+<h4 id="intellij-idea"><a class="anchor" href="#intellij-idea"></a>IntelliJ IDEA</h4>
+<div class="paragraph">
+<p>You can download the Scout plugin for IntelliJ IDEA from the <a href="https://plugins.jetbrains.com/plugin/13393-eclipse-scout/">JetBrains Plugin Repository</a> or you can use the plugins client built into IntelliJ IDEA.
+Please refer to the <a href="https://www.jetbrains.com/help/idea/managing-plugins.html">IntelliJ Help</a> on how to install and manage plugins.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="eclipse"><a class="anchor" href="#eclipse"></a>Eclipse</h4>
+<div class="paragraph">
+<p>You can download the complete Eclipse IDE with Scout SDK included here:<br>
+<a href="https://www.eclipse.org/downloads/packages/release/2026-06/r/eclipse-ide-scout-developers">Eclipse for Scout Developers</a></p>
+</div>
+<div class="paragraph">
+<p>To install the Scout SDK into your existing Eclipse IDE, use this P2 update site:<br>
+<a href="https://download.eclipse.org/scout/releases" class="bare">https://download.eclipse.org/scout/releases</a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="new-build-runtime-requirements"><a class="anchor" href="#new-build-runtime-requirements"></a>New Build &amp; Runtime Requirements</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Scout 27.1 requires at least the following:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Build and runtime of Scout 27.1 require Java 25. The compiler target level is set to Java 21.</p>
+</li>
+<li>
+<p>Furthermore, the build requires</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Node: &gt;= 24.12.0</p>
+</li>
+<li>
+<p>Pnpm: &gt;= 10.26.1</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="jackson-behavior-changes"><a class="anchor" href="#jackson-behavior-changes"></a>Jackson Behavior Changes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>When serializing an object without serializable properties, <code>IDataObjectMapper.writeValue</code> now returns an empty JSON object (<code>{}</code>) instead of throwing a <code>PlatformException</code>.</p>
+</div>
+<div class="paragraph">
+<p>The default maximum nesting depth for JSON reading and writing has changed from 1000 to 500. Documents or data objects nested deeper than this limit may now fail to deserialize or serialize. To change the limits, configure the <code>maxNestingDepth</code> entry in the <code>scout.dataobject.jackson.streamReadConstraints</code> and/or <code>scout.dataobject.jackson.streamWriteConstraints</code> config properties.</p>
+</div>
+<div class="paragraph">
+<p>The <code>IDataObjectSerializerProvider</code> API has changed signatures and new hooks, including <code>findCollectionLike*</code> and <code>findEnumSerializer</code>. Handling of <code>DoList</code>, <code>DoSet</code> and <code>DoCollection</code> has moved from <code>findSerializer</code> and <code>findDeserializer</code> to the collection-like hooks. Custom providers that override these methods must be updated to the new API.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="batch-support-for-scout-js-columns"><a class="anchor" href="#batch-support-for-scout-js-columns"></a>Batch Support for Scout JS Columns</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The batch support for <code>Columns</code> has been improved (see the <a href="../releasenotes/release-notes.html#batch-support" class="xref page">release notes</a> for details).</p>
+</div>
+<div class="paragraph">
+<p>The signature for the following functions changed:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Column.formatValue</code>, <code>Column.formatter</code> and <code>Column._formatValue</code>: Now returns <code>string | Promise&lt;BatchCallResult&lt;TValue, unknown&gt;&gt;</code> returning all key-value-mappings in the batched async case.</p>
+</li>
+<li>
+<p><code>Column.setCellTextDeferred</code> now expects this <code>Promise&lt;BatchCallResult&lt;TValue, unknown&gt;&gt;</code> as argument for the async case. The <code>row</code> and <code>cell</code> arguments have been deleted as such a call is no longer executed for each row, but once for all rows.</p>
+<div class="paragraph">
+<p>To access or modify the new value by cell or row use <code>_batchFormatResultToCellText</code> which will be called for each row in the batch result.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The <code>StaticLookupCall</code> and <code>LookupColumn</code> now have batching enabled by default.
+This means all <code>StaticLookupCalls</code> and all <code>LookupColumns</code> using a batch-enabled <code>LookupCall</code> (like <code>StaticLookupCall</code> now) do no longer get the <code>row</code> argument in the <code>prepareLookupCall</code> event (as they are batched now for several rows).
+So, if you use the <code>row</code> property in a <code>prepareLookupCall</code> event listener, you have to do one of the following:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>If possible: Change the listener implementation so that the row is no longer required.</p>
+</li>
+<li>
+<p>Set the <code>batch</code> property of the <code>LookupCall</code> to <code>false</code>. Then the old behavior without batching is applied in which the row is passed to the listener again. Please note that this is not recommended for large tables as it is much slower!</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="move-resultinfo-from-pagewithtable-to-table"><a class="anchor" href="#move-resultinfo-from-pagewithtable-to-table"></a>Move ResultInfo from PageWithTable to Table</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In Scout Classic the following methods have been moved:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>IPageWithTable.setResultInfo</code> &#8594; <code>ITable.setResultInfo</code></p>
+</li>
+<li>
+<p><code>AbstractPageWithTable.isLimitedResult</code> &#8594; <code>ITable.isLimitedResult</code></p>
+</li>
+<li>
+<p><code>AbstractPageWithTable.setLimitedResult</code> &#8594; <code>ITable.setLimitedResult</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>So intead calling these methods on the page, call them on the corresponding Table. E.g. <code>myPage.getTable().setResultInfo()</code>.</p>
+</div>
+<div class="paragraph">
+<p>In Scout JS the function <code>Table.setLimitedResultTableStatus</code> was renamed to <code>Table.updateLimitedResultTableStatus</code> and requires no argument anymore as the table now directly holds the <code>limitedResult</code> property. Furthermore, the function <code>TableMaxResultsHelper.isLoadMoreDataPossible</code> now requires the whole table as argument for maximum flexiblity.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="moved-classes-for-expanded-anti-csrf-support"><a class="anchor" href="#moved-classes-for-expanded-anti-csrf-support"></a>Moved classes for Expanded Anti-CSRF Support</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The following classes have been moved from the REST module to the security module:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>org.eclipse.scout.rt.rest.csrf.AntiCsrfHelper</code> → <code>org.eclipse.scout.rt.security.csrf.AntiCsrfHelper</code></p>
+</li>
+<li>
+<p><code>org.eclipse.scout.rt.rest.csrf.IAntiCsrfFilterExclusion</code> → <code>org.eclipse.scout.rt.security.csrf.IAntiCsrfFilterExclusion</code></p>
+</li>
+<li>
+<p><code>org.eclipse.scout.rt.rest.csrf.HttpMethodAntiCsrfFilterExclusion</code> → <code>org.eclipse.scout.rt.security.csrf.HttpMethodAntiCsrfFilterExclusion</code></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="changed-method-signature-for-itiledataloaderloaddata"><a class="anchor" href="#changed-method-signature-for-itiledataloaderloaddata"></a>Changed Method Signature for ITileDataLoader#loadData</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The method signature of <code>org.eclipse.scout.rt.client.ui.tile.AbstractTile.ITileDataLoader.loadData</code> changed from <code>loadData()</code> to <code>loadData(boolean autoReloadMode)</code>.
+The new Parameter <code>autoReloadMode</code> specifies if the load of the Tile shall be done in an automatic reload mode.
+That means the loading indicator will not be shown.</p>
+</div>
+<div class="paragraph">
+<p>To get the same behavior as before, set the parameter to <code>false</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="api-changes-regarding-table-tiles"><a class="anchor" href="#api-changes-regarding-table-tiles"></a>API Changes regarding Table Tiles</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The following method signatures have changed:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>ITable.createTiles</code></p>
+<div class="ulist">
+<ul>
+<li>
+<p>old: <code>List&lt;ITableRowTileMapping&gt; createTiles(List&lt;? extends ITableRow&gt; rows)</code></p>
+</li>
+<li>
+<p>new: <code>List&lt;? extends ITableRowTileMapping&gt; createTiles(List&lt;? extends ITableRow&gt; rows)</code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><code>ITableTileGridMediator.getTileMappings</code></p>
+<div class="ulist">
+<ul>
+<li>
+<p>old: <code>List&lt;ITableRowTileMapping&gt; getTileMappings()</code></p>
+</li>
+<li>
+<p>new: <code>List&lt;? extends ITableRowTileMapping&gt; getTileMappings()</code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><code>ITableTileGridMediator.setTileMappings</code></p>
+<div class="ulist">
+<ul>
+<li>
+<p>old: <code>void setTileMappings(List&lt;ITableRowTileMapping&gt; tileMappings)</code></p>
+</li>
+<li>
+<p>new: <code>void setTileMappings(List&lt;? extends ITableRowTileMapping&gt; tileMappings)</code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><code>ITableRowTileMapping.withTableRow</code></p>
+<div class="ulist">
+<ul>
+<li>
+<p>old: <code>TableRowTileMapping withTableRow(ITableRow tableRow)</code></p>
+</li>
+<li>
+<p>new: <code>ITableRowTileMapping withTableRow(ITableRow tableRow)</code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><code>ITableRowTileMapping.withTile</code></p>
+<div class="ulist">
+<ul>
+<li>
+<p>old: <code>TableRowTileMapping withTile(ITile tile)</code></p>
+</li>
+<li>
+<p>new: <code>ITableRowTileMapping withTile(ITile tile)</code></p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>All implementations and usages may need to be adjusted.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="support-for-placeholders"><a class="anchor" href="#support-for-placeholders"></a>Support for placeholders</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Placeholder support has been added at top level and is therefore available throughout the form field hierarchy.
+As a consequence, this change may affect existing customizations in your project.</p>
+</div>
+<div class="paragraph">
+<p>Scout Classic</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>org.eclipse.scout.rt.client.ui.form.fields.IFormField.getPlaceholder()</code></p>
+</li>
+<li>
+<p><code>org.eclipse.scout.rt.client.ui.form.fields.IFormField.setPlaceholder(String)</code></p>
+</li>
+<li>
+<p><code>org.eclipse.scout.rt.client.ui.form.fields.AbstractFormField.getConfiguredPlaceholder()</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Scout JS</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>FormField.placeholder</code></p>
+</li>
+<li>
+<p><code>FormField.setPlaceholder(string)</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Please review your project for potential conflicts:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>If you have implemented custom placeholder functionality, consider removing or migrating those customizations to the new built-in API.</p>
+</li>
+<li>
+<p>If you have introduced custom methods named <code>getPlaceholder()</code>, <code>setPlaceholder()</code>, or similar on form fields, consider renaming them to avoid naming conflicts and unintended behavior.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="changes-in-scoutcloneshallow"><a class="anchor" href="#changes-in-scoutcloneshallow"></a>Changes in scout#cloneShallow</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The signature of <code>scout.cloneShallow</code> has changed:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>old: <code>cloneShallow(template: object, properties?: object, createUniqueId?: boolean): object</code></p>
+</li>
+<li>
+<p>new: <code>cloneShallow&lt;T extends object&gt;(template: T, properties?: object, createUniqueId = true): T</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>With this, casting the result is no longer necessary. Code like</p>
+</div>
+<div class="listingblock">
+<div class="title">Listing 1. Old</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-typescript hljs" data-lang="typescript">class Foo {
+  clone(properties?: object): Foo {
+    return scout.cloneShallow(this, properties, true) as Foo;
+  }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>can be migrated to</p>
+</div>
+<div class="listingblock">
+<div class="title">Listing 2. New</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-typescript hljs" data-lang="typescript">class Foo {
+  clone(properties?: object): Foo {
+    return scout.cloneShallow(this, properties);
+  }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The default value of the parameter <code>createUniqueId</code> is still <code>true</code> but its handling was slightly changed.
+Explicitly using the value <code>null</code> or <code>undefined</code> was handled the same way as not using the parameter at all resulting in a unique id being created.
+Now <code>false</code> or any falsy value including <code>null</code> (but not <code>undefined</code>) that is passed to the function is interpreted as <code>false</code> while <code>true</code>, any truthy value, <code>undefined</code> or not passing the value is interpreted as <code>true</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="dataobject-improvements-for-typescript"><a class="anchor" href="#dataobject-improvements-for-typescript"></a>DataObject Improvements for TypeScript</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="typeversion-attribute"><a class="anchor" href="#typeversion-attribute"></a>TypeVersion Attribute</h3>
+<div class="paragraph">
+<p>When deserializing a dataobject, the <code>_typeVersion</code> attribute is now always retained by default.
+In former releases the default was to only retain it if the target object is not a <code>BaseDoEntity</code>.
+This change makes it more consistent and ensures the dataobject can be sent back to the Java backend without difference.</p>
+</div>
+<div class="paragraph">
+<p>It might require some adaptations in your code in rare cases if you rely on the absence of this property.
+Either migrate your code or explicitly set the <code>retainTypeVersion</code> property of the deserializer to <code>false</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="equality-behavior-when-comparing-dataobjects"><a class="anchor" href="#equality-behavior-when-comparing-dataobjects"></a>Equality Behavior when Comparing DataObjects</h3>
+<div class="paragraph">
+<p>The <code>equals</code> function of <code>BaseDoEntity</code> ignores the <code>_typeVersion</code> property if only existing in one of the compared objects.
+This ensures a deserialized object from the Java server is equal to an object directly created in TypeScript using <code>scout.create</code> when having the same attributes.</p>
+</div>
+<div class="paragraph">
+<p>Furthermore, a property having the value <code>undefined</code> is considered to be equal to not having the property at all.
+This makes the <code>equals</code> function less strict but better aligns with the usually expected behavior.</p>
+</div>
+<div class="paragraph">
+<p>Code comparing data objects by their serialized form (e.g. <code>dataObjects.stringify</code> results used as <code>Map</code> keys or signatures) does not apply these rules and may treat a data object received from the Java server as different from the same data object created in TypeScript.
+Migration: pass the new serializer option <code>retainTypeVersion: false</code> to skip the <code>_typeVersion</code>, e.g. <code>dataObjects.stringify(myDo, {retainTypeVersion: false})</code>, or compare the data objects using <code>equals</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="restlookupcall-uses-basedoentity"><a class="anchor" href="#restlookupcall-uses-basedoentity"></a>RestLookupCall Uses BaseDoEntity</h3>
+<div class="paragraph">
+<p>The <code>RestLookupCall</code> has been migrated to use <code>BaseDoEntity</code>.</p>
+</div>
+<div class="paragraph">
+<p>This means that <code>LookupRowDos</code> having data objects as keys now deserialize to BaseDoEntity classes instead of POJOs.
+Furthermore, <code>restriction</code> can now also be a <code>BaseDoEntity</code> including automatic serialization.
+This allows you to create specific <code>LookupRowDo</code> or <code>AbstractLookupRestrictionDo</code> classes if required.
+The corresponding functions <code>_acceptLookupRow</code> and <code>_createLookupRowFromDo</code> can then directly use your named classes if the <code>_type</code> attribute included in the response matches the one declared in your TS class.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="other-data-objects-migrated-from-interfaces-to-classes"><a class="anchor" href="#other-data-objects-migrated-from-interfaces-to-classes"></a>Other Data Objects Migrated from Interfaces to Classes</h3>
+<div class="paragraph">
+<p>The following data objects have been migrated from interfaces extending <code>DoEntity</code> to classes extending <code>BaseDoEntity</code>:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Class</th>
+<th class="tableblock halign-left valign-top">Type Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ErrorDo</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scout.Error</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CalendarResourceDo</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scout.CalendarResource</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LookupRowDo</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">none (base class for lookup rows)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LookupResponse</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scout.LookupResponse</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LimitedResultInfoContributionDo</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scout.LimitedResultInfoContribution</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ValueDo</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">set per instance (see below)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AbstractLookupRestrictionDo</code> (new)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">none (abstract base for lookup restrictions)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Migration:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Replace object literals typed with one of these types by instances: <code>scout.create(CalendarResourceDo, {resourceId: &#8230;&#8203;, visible: true})</code>.</p>
+</li>
+<li>
+<p>Replace <code>interface MyLookupRowDo extends LookupRowDo&lt;string&gt;</code> by <code>@typeName('my.LookupRow') class MyLookupRowDo extends LookupRowDo&lt;string&gt;</code>. The type name must match the <code>@TypeName</code> of the Java class.</p>
+</li>
+<li>
+<p>The type parameter of <code>LookupResponse</code> must now extend <code>LookupRowDo</code>.</p>
+</li>
+<li>
+<p><code>AjaxError.errorDo</code> is now always an <code>ErrorDo</code> instance. <code>AjaxError.isErrorDo</code> is now a type guard for <code>ModelOf&lt;ErrorDo&gt;</code>.</p>
+</li>
+<li>
+<p><code>Calendar.setResources</code> and <code>CalendarModel.resources</code> accept models as well. Use <code>CalendarResourceDo.ensure</code> to convert a model to an instance.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="valuedo"><a class="anchor" href="#valuedo"></a>ValueDo</h3>
+<div class="paragraph">
+<p><code>ValueDo</code> is now a class. Its <code>_type</code> (e.g. <code>scout.StringValue</code>) is set per instance and is available as constants (<code>ValueDo.STRING</code>, <code>ValueDo.LONG</code>, <code>ValueDo.DATE</code>, &#8230;&#8203;).
+Create instances using the factory methods <code>ValueDo.ofString</code>, <code>ofLong</code>, <code>ofBoolean</code>, <code>ofDate</code>, <code>ofDateTime</code> or <code>ValueDo.of(typeName, value)</code> instead of object literals.</p>
+</div>
+<div class="paragraph">
+<p>Value data objects are (de)serialized by the new <code>ValueDoSerializer</code>, e.g. the <code>value</code> of a <code>scout.DateValue</code> is converted to a <code>Date</code>.
+Value types of your own project must be registered: <code>ValueDoSerializer.get().addTypeName('my.CustomValue', doValueMetaData.createSimple(String))</code>.
+<code>ValueDoSerializer</code> always creates <code>ValueDo</code> instances, subclasses of <code>ValueDo</code> are not supported. If this is required, create a specific DO class subclassing <code>ValueDo</code> instead of registering it on <code>ValueDoSerializer</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="empty-typename-decorator-no-longer-required"><a class="anchor" href="#empty-typename-decorator-no-longer-required"></a>Empty @typeName Decorator No Longer Required</h3>
+<div class="paragraph">
+<p>The build now collects the attribute data types required for the (de)serialization for all classes extending <code>BaseDoEntity</code> directly or indirectly.
+Before, only classes having a <code>@typeName</code> decorator were considered.</p>
+</div>
+<div class="paragraph">
+<p>Migration: remove empty <code>@typeName()</code> decorators, e.g. on abstract data object classes.
+They are still required if the superclass differs from <code>BaseDoEntity</code> (which is not recommended!).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="removed-and-renamed-apis"><a class="anchor" href="#removed-and-renamed-apis"></a>Removed and Renamed APIs</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Old</th>
+<th class="tableblock halign-left valign-top">New</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AnyDoEntity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BaseDoEntity</code> (or <code>DoEntity</code> for plain objects)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CodeDo.text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Removed. Use <code>texts</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DataObjectDeserializer._TYPE_VERSION_ATTRIBUTE_NAME</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dataObjects._TYPE_VERSION_ATTRIBUTE_NAME</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>doValueMetaData.getArrayValueType</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>doValueMetaData.getFirstTypeArg</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>doValueMetaData.getObjectTypeInfo()</code> result property <code>typeName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>objectType</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DoValueMetaData.typeName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DoValueMetaData.objectType</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>New constants: <code>dataObjects._TYPE_ATTRIBUTE_NAME</code> and <code>dataObjects._CONTRIBUTIONS_ATTRIBUTE_NAME</code>.</p>
+</div>
+<div class="paragraph">
+<p>New utility functions: <code>dataObjects.isEmpty</code>, <code>dataObjects.keys</code>, <code>dataObjects.values</code> and <code>dataObjects.entries</code>.
+They ignore <code>_type</code>, <code>_typeVersion</code> and <code>_contributions</code>.
+<code>objects.isEmpty</code> delegates to <code>dataObjects.isEmpty</code> for <code>BaseDoEntity</code> instances. A <code>BaseDoEntity</code> is therefore empty if all its properties except the ones mentioned above are <code>undefined</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="hybridmanager-requires-basedoentity"><a class="anchor" href="#hybridmanager-requires-basedoentity"></a>HybridManager Requires BaseDoEntity</h3>
+<div class="paragraph">
+<p>The <code>data</code> parameter of <code>HybridManager.callAction</code>, <code>callActionAndWait</code>, <code>callActionAndWaitWithContext</code>, <code>openForm</code> and <code>createForm</code> is now of type <code>BaseDoEntity</code>.
+The <code>data</code> of <code>HybridActionEvent</code> and <code>HybridActionEndEvent</code> and the result of <code>callActionAndWait</code> are <code>BaseDoEntity</code> instances as well.</p>
+</div>
+<div class="paragraph">
+<p>Migration: replace object literals by data object classes with a <code>@typeName</code> matching the Java data object.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="unknown-data-objects"><a class="anchor" href="#unknown-data-objects"></a>Unknown Data Objects</h3>
+<div class="paragraph">
+<p>The following data is now deserialized without the <code>createPojoIfDoIsUnknown</code> option:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>data of hybrid actions and hybrid widget events (<code>HybridManagerAdapter</code>)</p>
+</li>
+<li>
+<p><code>inputData</code> and <code>jsFormModel</code> of JS forms (<code>JsFormAdapter</code>)</p>
+</li>
+<li>
+<p><code>jsPageModel</code> of JS pages (<code>OutlineAdapter</code>)</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Objects whose <code>_type</code> cannot be resolved to a class and objects not having <code>_type</code> are now deserialized to plain <code>BaseDoEntity</code> instances instead of POJOs.</p>
+</div>
+<div class="paragraph">
+<p>Migration:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Declare a class with a matching <code>@typeName</code> for each data object you access.</p>
+</li>
+<li>
+<p>Use <code>dataObjects.stringify</code> instead of <code>JSON.stringify</code> and <code>dataObjects.parse</code> instead of <code>JSON.parse</code> where necessary.</p>
+</li>
+<li>
+<p>Do not compare such objects to object literals as <code>objects.equals</code> and <code>objects.equalsRecursive</code> consider objects with different prototypes as not equal.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="data-object-visitors"><a class="anchor" href="#data-object-visitors"></a>Data Object Visitors</h3>
+<div class="paragraph">
+<p><code>dataObjectVisitors</code> now visits all properties of a <code>BaseDoEntity</code> except <code><em>type</code>, <code>_typeVersion</code> and <code>_contributions</code>. Before, all properties starting with <code></em></code> were skipped.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="data-object-properties-in-modeladapter"><a class="anchor" href="#data-object-properties-in-modeladapter"></a>Data Object Properties in ModelAdapter</h3>
+<div class="paragraph">
+<p>A <code>ModelAdapter</code> can now declare properties containing data objects using <code>_addDataObjectProperties</code>.
+These properties are deserialized when the model is initialized, on property change and model events, and serialized when sent to the server.
+Replace manual calls to <code>dataObjects.deserialize</code> and <code>dataObjects.serialize</code> in your adapters by this declaration.</p>
+</div>
+<div class="paragraph">
+<p><code>ModelAdapter._remoteProperties</code> is now a <code>Set</code> instead of an array. <code>_addProperties</code> and <code>_removeProperties</code> only support <code>Set</code> containers now.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rest-resources-must-not-return-maps"><a class="anchor" href="#rest-resources-must-not-return-maps"></a>REST Resources Must Not Return Maps</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>AbstractRestResourceAnnotationTest</code> contains the new test <code>testMapReturnValue</code>, which fails for REST resource methods returning a <code>java.util.Map</code>.
+Return a <code>DoMapEntity</code> instead. It can be created from a map using <code>DoMapEntity.of(map)</code> (keys must be converted to Strings first).</p>
+</div>
+<div class="paragraph">
+<p>Override <code>acceptResourceForMapReturnValueCheck</code> or <code>acceptMethodForMapReturnValueCheck</code> to exclude resources or methods from the check.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="ensure-correct-jasmine-version-is-used"><a class="anchor" href="#ensure-correct-jasmine-version-is-used"></a>Ensure Correct Jasmine Version is Used</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>If you have JavaScript tests, you likely have a dependency to Jasmine 5.x.
+Unfortunately, the version 4.6.1 is still used because <code>karma-jasmine</code> has a dependency to jasmine 4.6.1.
+Because karma is deprecated there is no newer version with a dependency to Jasmine 5.
+To ensure the correct version is used, add an override in your <code>pnpm-workspace.yaml</code> to force pnpm to use Jasmine 5.x.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">overrides:
+  &lt;&lt;: *scout-overrides
+  jasmine-core: "5.13.0"</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="jquery-scout-oneanimationend-changed"><a class="anchor" href="#jquery-scout-oneanimationend-changed"></a>jquery-scout: oneAnimationEnd Changed</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>oneAnimationEnd</code> has been improved so the callback is now executed even when debugging or if the <code>animation-duration</code> is set to 0s.</p>
+</div>
+<div class="paragraph">
+<p>This also comes with behavior changes:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>The function now must be called <em>after</em> the animation has been started, e.g. after a class that starts the animation has been added.
+If <code>oneAnimationEnd</code> is called before adding the animation class, the callback won&#8217;t be executed anymore.</p>
+</li>
+<li>
+<p>Animations on pseudo-elements (<code>::before</code> and <code>::after</code>) are now ignored. If you need to react to animations on such elements, add a <code>nop</code> animation with the same duration on the actual element.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="native-promises"><a class="anchor" href="#native-promises"></a>jQuery Promises Replaced by Native Promises (Scout JS)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Scout JS no longer uses jQuery <code>Deferred</code>/<code>Promise</code>.
+Every API that returned a <code>JQuery.Promise&lt;T&gt;</code> now returns a native <code>Promise&lt;T&gt;</code>, the Scout <code>Deferred</code> class is based on native promises, and <code>.done()</code>, <code>.fail()</code> and <code>.always()</code> are no longer available on the returned promises.
+Project code that overrides or calls these APIs, including specs, has to be migrated.</p>
+</div>
+<div class="sect2">
+<h3 id="most-important-changes"><a class="anchor" href="#most-important-changes"></a>Most Important Changes</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Types</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Replace <code>JQuery.Promise&lt;T&gt;</code> with <code>Promise&lt;T&gt;</code> and <code>$.Deferred()</code> with <code>new Deferred&lt;T&gt;()</code> of <code>@eclipse-scout/core</code>.
+The TypeScript compiler reports almost all places that need a change.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Semantics</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>.done()</code>, <code>.fail()</code> and <code>.always()</code> can&#8217;t be replaced one-to-one by <code>.then()</code>, <code>.catch()</code> and <code>.finally()</code>.
+All <code>.done()</code> handlers receive the original value, <code>.finally()</code> receives no value, a <code>.catch()</code> without rethrow resolves the chain, and native promises resolve and reject with exactly one value (e.g. <code>Promise.all()</code> and <code>$.when()</code> callbacks receive one array).
+Review each of these places individually.</p>
+</li>
+<li>
+<p><code>$.promiseAll()</code> is deprecated, use <code>Promise.all()</code> instead.
+Its <code>asArray</code> parameter has been removed: it always resolves with an array, even for a single promise.</p>
+</li>
+<li>
+<p><code>$.resolvedPromise()</code> and <code>$.rejectedPromise()</code> accept exactly one argument, multiple arguments are no longer supported.</p>
+</li>
+<li>
+<p><code>$.resolvedDeferred()</code> is deprecated, use <code>$.resolvedPromise()</code> instead.
+It also accepts exactly one argument.</p>
+</li>
+<li>
+<p><code>$.ajaxJson()</code> is deprecated, use <code>ajax.getJson()</code> instead.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Timing</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Native promises continue as microtasks, jQuery <code>.then()</code> handlers used <code>setTimeout</code>.</p>
+</li>
+<li>
+<p><code>jasmine.clock().tick()</code> no longer drives promise chains: specs have to await the returned promise or an event (<code>widget.when(...)</code>) instead.</p>
+</li>
+<li>
+<p>Asynchronous work started while opening a form without awaiting its promise (e.g. a lookup in <code>Form.importData()</code>) is now overtaken the form itself and may lead to a wrong <code>saveNeeded</code> state. Try to return the promise, e.g. in <code>Form.importData()</code> which may now return a promise.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Errors</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p>Unhandled rejections are no longer silently ignored.
+A global handler passes them to the <code>ErrorHandler</code>, which logs them and shows the error message box.
+You may want to catch them, throw an <code>AbortError</code> or consume them using <code>ErrorHandler.consume(error)</code>.</p>
+</li>
+<li>
+<p>Local <code>.catch(error =&gt; errorHandler.handle(error))</code> at the end of a promise chain are obsolete and can be removed.</p>
+</li>
+<li>
+<p><code>ErrorHandler.handle()</code> does not accept multiple arguments anymore.</p>
+</li>
+<li>
+<p>SmartFields now check for <code>AbortError</code> instead of <code>error.abort</code>, so LookupCalls are now expected to throw an <code>AbortError</code> on abort.</p>
+</li>
+<li>
+<p><code>ErrorHandler.handle()</code> ignores an <code>AbortError</code> (see <code>ErrorHandler.isIgnorableError()</code>), also for errors thrown in synchronous code.
+Abort filters in front of <code>handle()</code> can be removed.
+To skip the following <code>.then()</code> steps of an aborted chain, use <code>ErrorHandler.handleOrAbort()</code> instead: it rejects with an <code>AbortError</code>.</p>
+</li>
+<li>
+<p>An aborted <code>Call</code> (e.g. <code>AjaxCall</code>) now always rejects with an <code>AbortError</code>, also if the abort happens while a retry is scheduled or after the response has arrived.
+Before, it rejected with an <code>AjaxError</code> with <code>textStatus === 'abort'</code> (or with the error of the last try) and resolved if the response arrived before the abort.
+Replace checks for <code>error.textStatus === 'abort'</code> with <code>error instanceof AbortError</code>.</p>
+</li>
+<li>
+<p>Don&#8217;t type the parameter of a <code>.catch()</code> handler as <code>AjaxError</code>: it receives every error of the chain (e.g. a <code>TypeError</code> thrown by a <code>.then()</code> step) and an <code>AbortError</code> if the call was aborted.
+Check the type with <code>instanceof</code> instead.</p>
+</li>
+<li>
+<p>Errors in asynchronous code that runs after a widget has been destroyed are now visible, e.g. <code>this.widget('MyField')</code> returns <code>null</code> when a form has been closed while a request was running.
+Call <code>this.throwAbortIfDestroyed()</code> before accessing the widget in such code: it throws an <code>AbortError</code> if the widget is destroyed or being destroyed.</p>
+</li>
+<li>
+<p><code>ErrorHandler.formatAjaxStatus</code> and <code>formatAjaxRequest</code> have been replaced by <code>AjaxError.formatStatus</code> and <code>formatRequest</code>.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Forms</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Form.load()</code>, <code>save()</code>, <code>ok()</code> and <code>validate()</code> no longer show the error message box themselves, they only reject.</p>
+</li>
+<li>
+<p><code>Form.close()</code> no longer returns a promise.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="recommended-approach-migrate-with-an-ai-agent"><a class="anchor" href="#recommended-approach-migrate-with-an-ai-agent"></a>Recommended Approach: Migrate with an AI Agent</h3>
+<div class="paragraph">
+<p>The migration consists of many small changes that are not purely mechanical.
+We therefore recommend migrating with an AI coding agent like <a href="https://claude.com/claude-code">Claude Code</a> and reviewing the result.</p>
+</div>
+<div class="paragraph">
+<p>Use the <a href="promise-migration-guide.html" class="xref page">Migrating Scout JS Projects to Native Promises</a> as prompt for the agent.
+It is written as instructions for an agent and contains the complete list of changed APIs, the translation rules and the pitfalls found in the migration of Scout and other projects.</p>
+</div>
+<div class="paragraph">
+<p>After the migration review and test the changes thoroughly.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="widget-destroy-optimization-scout-js"><a class="anchor" href="#widget-destroy-optimization-scout-js"></a>Widget: Destroy Optimization (Scout JS)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The following changes have been made as part of a performance optimization.
+However, these are actually internal methods, and it is very unlikely that your code uses them.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Widget._destroyChildren</code> and <code>Widget._destroyChild</code> have been removed without replacement.</p>
+</li>
+<li>
+<p>Widget.children is now readonly and can only be changed by the existing <code>Widget.<em>addChild</code> and <code>Widget._removeChild</em></code> methods.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="../releasenotes/release-notes.html">Release Notes</a></span>
+  <span class="next"><a href="promise-migration-guide.html">Native Promises</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using Antora.</p>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

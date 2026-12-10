@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Migrating Scout JS Projects to Native Promises :: Eclipse Scout</title>
+    <link rel="prev" href="migration-guide.html">
+    <meta name="generator" content="Antora 3.1.15">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../../..">Eclipse Scout Docs</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search Docs">
+      		  <label class="filter checkbox">
+            <input type="checkbox" data-facet-filter="component:scout-docs"> In this project
+          </label>
+        </div>
+      </div>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item">
+          <a class="logo" href="https://eclipse.dev/scout/"><img src="../../26.2/index.html/../../../_/img/eclipse-scout-logo.svg" alt="Eclipse Scout"></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="scout-docs" data-version="27.1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Eclipse Scout</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Overview</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../getstarted/getstarted.html">Get Started</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scout Classic</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/helloscout.html">Hello Scout Classic</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/run-as-service.html">Build Scout App and Run as Service</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/run-as-docker-container.html">Run as Docker Container</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/one-day-tutorial.html">One Day Tutorial</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scout JS</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/helloscout-js.html">Hello Scout JS</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/helloscout-js-fullstack.html">Hello Scout JS Full Stack</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../getstarted/helloscout-cdn.html">Hello Scout JS with a CDN</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../technical-guide/technical-guide.html">Technical Guide</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Common Concepts</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/platform.html">Platform</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/application.html">Application</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/exception-handling.html">Working with exceptions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/job-manager.html">JobManager</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/run-context.html">RunContext</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/run-monitor.html">RunMonitor</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/security.html">Security</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/smtp-helper.html">SmtpHelper</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/common-concepts/observability.html">Observability</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">User Interface</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/widget.html">Widget</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/object-factory.html">Object Factory</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/form.html">Form</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/form-field.html">Form Field</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/composite-field.html">Composite Field</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/group-box.html">Group Box</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/logical-grid.html">Logical Grid</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/value-field.html">Value Field</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/desktop.html">Desktop</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/outline.html">Outline</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/page.html">Page</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/bookmarks.html">Bookmarks</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/styling.html">Styling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/mobile.html">Mobile Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/extensibility.html">Extensibility</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/texts.html">Texts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/icons.html">Icons</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/object-identifiers.html">Object Identifiers</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/error-handling.html">Error Handling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/url-hints.html">URL Hints</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/ui-callback.html">UI Callbacks</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/ui-preferences.html">UI Preferences</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/html-document-parser.html">HTML Document Parser</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/typescript.html">TypeScript Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/build-stack.html">Build Stack</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/browser-support.html">Browser Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/user-interface/widget-reference.html">Widget Reference</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Working with Data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/lookup-call.html">Lookup Call</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/code-type.html">Code Type</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/client-notification.html">Client Notifications</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/ui-notifications.html">UI Notifications</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/data-object.html">Data Objects</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/rest.html">REST</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../technical-guide/working-with-data/jax-ws.html">Webservices with JAX-WS</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../sdk/sdk.html">Scout SDK</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../sdk/sdk-intellij.html">Scout SDK for IntelliJ</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../sdk/sdk-eclipse.html">Scout SDK for Eclipse</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../howtos/how-tos.html">How-Tos</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scout Classic</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-classic/chart-how-to.html">How to Create a Chart</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-classic/smart-field-how-to.html">SmartField: How to Apply Colors and Styles From a Lookup Row</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-classic/js-form-how-to.html">How to open a Scout JS form in a Scout Classic application</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-classic/js-page-how-to.html">How to Add a Scout JS Page in a Scout Classic Outline</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scout JS</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-js/chart-how-to.html">How to Create a Chart</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-js/flip-card-how-to.html">How to Create a Custom Field</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../howtos/scout-js/rest-service-how-to.html">How to Use a REST Service in Scout JS</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../releasenotes/release-notes.html">Release Notes</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="migration-guide.html">Migration Guide</a>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="promise-migration-guide.html">Native Promises</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Eclipse Scout</span>
+    <span class="version">27.1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../../26.2/index.html">Eclipse Scout</a>
+      <ul class="versions">
+        <li class="version is-current">
+          <a href="../index.html">27.1</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../26.2/index.html">26.2</a>
+        </li>
+        <li class="version">
+          <a href="../../26.1/index.html">26.1</a>
+        </li>
+        <li class="version">
+          <a href="../../25.2/index.html">25.2</a>
+        </li>
+        <li class="version">
+          <a href="../../25.1/index.html">25.1</a>
+        </li>
+        <li class="version">
+          <a href="../../24.2/index.html">24.2</a>
+        </li>
+        <li class="version">
+          <a href="../../24.1/index.html">24.1</a>
+        </li>
+        <li class="version">
+          <a href="../../23.2/index.html">23.2</a>
+        </li>
+        <li class="version">
+          <a href="../../23.1/index.html">23.1</a>
+        </li>
+        <li class="version">
+          <a href="../../22/index.html">22</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../26.2/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Eclipse Scout</a></li>
+    <li><a href="migration-guide.html">Migration Guide</a></li>
+    <li><a href="promise-migration-guide.html">Native Promises</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">27.1</button>
+  <div class="version-menu">
+    <a class="version is-current" href="promise-migration-guide.html">27.1</a>
+    <a class="version is-missing" href="../../26.2/index.html">26.2</a>
+    <a class="version is-missing" href="../../26.1/index.html">26.1</a>
+    <a class="version is-missing" href="../../25.2/index.html">25.2</a>
+    <a class="version is-missing" href="../../25.1/index.html">25.1</a>
+    <a class="version is-missing" href="../../24.2/index.html">24.2</a>
+    <a class="version is-missing" href="../../24.1/index.html">24.1</a>
+    <a class="version is-missing" href="../../23.2/index.html">23.2</a>
+    <a class="version is-missing" href="../../23.1/index.html">23.1</a>
+    <a class="version is-missing" href="../../22/index.html">22</a>
+  </div>
+</div>
+  <div class="edit-this-page"><a href="https://github.com/eclipse-scout/scout.docs/edit/releases/27.1/docs/modules/migration/pages/promise-migration-guide.adoc">Edit this Page</a></div>
+  </div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Migrating Scout JS Projects to Native Promises</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+This document is referring to an upcoming Scout release. Please click <a href="#26.2@promise-migration-guide.adoc" class="xref unresolved">here</a> for the current version.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>This guide describes how to migrate a Scout JS project from jQuery <code>Promise</code>/<code>Deferred</code> to native promises.
+A short summary is available in the <a href="migration-guide.html#native-promises" class="xref page">migration guide</a>.</p>
+</div>
+<div class="paragraph">
+<p>The guide is written as instructions for an AI coding agent: use it as prompt for the agent that migrates your project.
+It is also the reference for a manual migration.</p>
+</div>
+<div class="paragraph">
+<p><strong>Context:</strong> This project builds on <code>@eclipse-scout/core</code> (Scout JS), which has already completed this same migration internally&#8201;&#8212;&#8201;its <code>Deferred</code> class, <code>ajax.*</code> helpers, <code>Call</code>/<code>AjaxCall</code>, <code>Widget.when()</code>, etc. are all native-Promise-based now.
+Your job is to bring this project&#8217;s <em>own</em> code in line: eliminate <code>JQuery.Promise</code>/<code>JQuery.Deferred</code> types, <code>$.Deferred()</code>, and <code>.done()/.fail()/.always()</code> usage, replacing them with native <code>Promise</code>/<code>Deferred</code> (imported from <code>@eclipse-scout/core</code>) and <code>.then()/.catch()/.finally()</code>.</p>
+</div>
+<div class="paragraph">
+<p>Run the specs of a module with its <code>test:ci</code> npm script (e.g. <code>pnpm run test:ci</code>), before and after the migration.
+Many projects have few or no specs, though, so passing specs prove little.
+Verify every change by reading the code and cross-checking it against the already-migrated base classes in <code>@eclipse-scout/core</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="sec-1"><a class="anchor" href="#sec-1"></a>1. Survey Properly Before Estimating Scope</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Grep for <strong>all</strong> of these patterns, not just type annotations&#8201;&#8212;&#8201;a file can use <code>.done()/.fail()/.always()</code> on a promise with no <code>JQuery.Promise</code> type anywhere in sight, and a narrower grep will silently miss it (this happened during the reference migration: an initial pass using only <code>JQuery\.(Promise|Deferred)|\$\.Deferred\(</code> missed several real files with raw <code>.done()/.fail()</code>):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-asciidoc hljs" data-lang="asciidoc">JQuery\.(Promise|Deferred)|JQueryPromise|JQueryDeferred|\$\.Deferred\(|\$\.when\(|\$\.promiseAll\(|\.done\(|\.fail\(|\.always\(|\.state\(\)|JQuery\.jqXHR</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Even this pattern is not enough on its own.
+It also misses these:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Legacy global types <code>JQueryPromise&lt;T&gt;</code> / <code>JQueryDeferred&lt;T&gt;</code></strong> (without the <code>JQuery.</code> namespace).
+They are easy to overlook because they don&#8217;t match <code>JQuery\.Promise</code>.</p>
+</li>
+<li>
+<p><strong><code>$.when(...)</code></strong>&#8201;&#8212;&#8201;see <a href="#sec-4a">§4a</a>.</p>
+</li>
+<li>
+<p><strong><code>$.promiseAll(...)</code></strong>&#8201;&#8212;&#8201;deprecated, and its resolve value changed shape, see <a href="#sec-4">§4</a>.</p>
+</li>
+<li>
+<p><strong><code>$.resolvedDeferred(...)</code></strong>&#8201;&#8212;&#8201;deprecated, returns a <code>Deferred</code>, which is not a promise, see <a href="#sec-5">§5</a>.</p>
+</li>
+<li>
+<p><strong><code>$.ajaxJson(...)</code></strong>&#8201;&#8212;&#8201;deprecated, returns a jqXHR, see <a href="#sec-6">§6</a>.</p>
+</li>
+<li>
+<p><strong>Callbacks with several parameters or rest parameters</strong> on <code>.then/.catch</code>, e.g. <code>.then((a, b) =&gt; ...)</code>, <code>.catch((...args) =&gt; ...)</code>, <code>.fail((error, ...args) =&gt; ...)</code>.
+Find them with:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-asciidoc hljs" data-lang="asciidoc">\.(then|catch|finally)\(\s*(function\s*)?\(\s*(\.\.\.|[a-zA-Z_$][\w$]*\s*(:\s*[^,()]+)?\s*,)</code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Run this across every module before giving a file/effort estimate.
+Include code templates that are not compiled with the module (e.g. code generators or archetypes under <code>src/main/resources</code>).
+Fix foundational/shared modules first (whatever other modules in this project depend on), then work outward.</p>
+</div>
+<div class="sect2">
+<h3 id="use-the-typescript-compiler-as-your-main-survey-and-verification-tool"><a class="anchor" href="#use-the-typescript-compiler-as-your-main-survey-and-verification-tool"></a>Use the TypeScript Compiler as Your Main Survey and Verification Tool</h3>
+<div class="paragraph">
+<p>A plain <code>tsc --noEmit</code> run against the already-migrated <code>@eclipse-scout/core</code> sources is the most reliable way to find what still needs migrating.
+It is far more precise than grep.
+Every call site that still expects a jQuery promise shows up as an error, for example:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>TS2740: Type 'Promise&lt;X&gt;' is missing the following properties from type 'Promise&lt;X, any, any&gt;': always, done, fail, progress...</code></p>
+</li>
+<li>
+<p><code>TS2739: ... missing ... finally, [Symbol.toStringTag]</code></p>
+</li>
+<li>
+<p><code>TS2416: Property '_load' ... is not assignable to the same property in base type</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Workflow:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Save a baseline error list per module <em>before</em> changing anything.</p>
+</li>
+<li>
+<p>Diff against it after each module; the goal is zero promise-related errors and no new errors.</p>
+</li>
+<li>
+<p>Also, type-check downstream modules.
+Errors often surface in a module that consumes an unmigrated API rather than in the module that defines it.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Practical notes for running <code>tsc</code>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Type-check one module at a time.
+Large modules may need more heap (<code>NODE_OPTIONS=--max-old-space-size=4096</code>).</p>
+</li>
+<li>
+<p>Check the exit code: <code>tsc</code> exits with 0, 1 or 2.
+A higher exit code means it crashed (e.g. out of memory), and the error list is incomplete, not empty.</p>
+</li>
+<li>
+<p>For a package with an <code>exports</code> map, <code>tsc</code> may fail with <code>TS2209</code> ("The project root is ambiguous").
+Pass <code>--rootDir /</code> in that case.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Besides <code>tsc</code>, lint with the rule <code>@typescript-eslint/no-floating-promises</code> (see <a href="#sec-7b">§7b</a> for the command).
+It finds asynchronous work nobody waits for, a class of bug the migration can expose in code that itself needs no change (<a href="#sec-7b">§7b</a>).</p>
+</div>
+<div class="paragraph">
+<p>The compiler cannot see everything.
+Callbacks typed <code>any</code> or annotated with the wrong shape (e.g. <code>.then((result: ResultDo) =&gt; result)</code> on a <code>Promise&lt;any&gt;</code>) type-check fine but are wrong at runtime.
+So always combine tsc with the grep patterns above.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="sec-2"><a class="anchor" href="#sec-2"></a>2. Mechanical vs. Manual Changes&#8201;&#8212;&#8201;Don&#8217;t Treat Them the Same</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Type-only</strong> (<code>JQuery.Promise&lt;T&gt;</code> &#8594; <code>Promise&lt;T&gt;</code>) is safe to batch with <code>sed</code> across a whole file, <strong>except</strong> the 2-argument jQuery form <code>JQuery.Promise&lt;TResolve, TReject&gt;</code>&#8201;&#8212;&#8201;drop the second type param entirely (native <code>Promise&lt;T&gt;</code> has no typed-rejection equivalent); handle those by hand.
+Also check doc comments that mention jQuery promises, and remove imports that are unused afterwards (e.g. <code>import $ from 'jquery'</code>, <code>AjaxError</code>).</p>
+</li>
+<li>
+<p><strong>Any real <code>$.Deferred()</code>, <code>.done()</code>, <code>.fail()</code>, <code>.always()</code> usage needs individual, careful review</strong>&#8201;&#8212;&#8201;see the translation rules below.
+Do not regex-replace these.</p>
+</li>
+<li>
+<p>For every <code>protected override</code> method whose return type you&#8217;re touching, verify the <strong>exact</strong> signature against the base class in <code>@eclipse-scout/core</code> (e.g. <code>Form._load()</code>, <code>Form._save()</code>, <code>PageWithTable._loadTableData()</code>, <code>ValueField._validateValue()</code>, <code>BasicField.acceptInput()</code>, <code>App._init()</code>/<code>_load()</code>/<code>_defaultBootstrappers()</code>, <code>UiCallbackHandler.handle()</code>)&#8201;&#8212;&#8201;TS allows a narrower override, but confirm it, don&#8217;t assume.</p>
+</li>
+<li>
+<p><strong>Not everything named <code>JQuery.Promise</code> should be migrated.</strong> jQuery <em>animation</em> promises (<code>$elem.animate(...).promise()</code>, e.g. <code>TileGridLayout._animateTiles(): JQuery.Promise&lt;JQuery&gt;[]</code>) remain jQuery promises in the base framework; overrides must keep that type.
+Also leave vendored third-party code alone (e.g. a bundled editor library with its own <code>.done()/.fail()</code> API).</p>
+</li>
+<li>
+<p><strong>Type errors can expose pre-existing bugs.</strong>
+Example: <code>_installEditor(): Promise&lt;Editor&gt;</code> whose <code>.then(editor =&gt; { this.editor = editor; })</code> never returned the value.
+jQuery&#8217;s typings didn&#8217;t complain; native <code>Promise&lt;void&gt;</code> vs <code>Promise&lt;Editor&gt;</code> does.
+Fix the implementation (<code>return editor;</code>), not the declared type, after checking which consumers rely on the value.</p>
+</li>
+<li>
+<p><strong>Don&#8217;t change resolve values while cleaning up.</strong>
+E.g. <code>return $.resolvedPromise()</code> in a method returning <code>Promise&lt;boolean&gt;</code> resolved with <code>undefined</code>, and must keep doing so.</p>
+</li>
+<li>
+<p><strong><code>acceptInput()</code> overrides must return the promise.</strong>
+<code>ValueField.acceptInput()</code> returns the promise of <code>parseAndSetValue()</code> if the value is set asynchronously.
+Overrides must pass it on (mirror the base implementation), otherwise callers can&#8217;t wait for the value.</p>
+</li>
+<li>
+<p><strong>Collapse jQuery bridge methods.</strong>
+A common pre-migration pattern was a public method returning a jQuery promise that only wrapped a protected <code>async</code> implementation: <code>activate(): JQuery.Promise&lt;void&gt; { return $.when(this._activateAsync()); }</code>.
+Now the public method can simply be <code>async</code> itself; drop the protected <code>…Async</code> variant and move its overrides to the public method.
+Scout did this for <code>BookmarkSupport</code> and <code>ChartTableControlConfigHelper</code> (see below).</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="scout-apis-whose-shape-changed"><a class="anchor" href="#scout-apis-whose-shape-changed"></a>Scout APIs Whose Shape Changed</h3>
+<div class="paragraph">
+<p>Besides <code>JQuery.Promise&lt;T&gt;</code> &#8594; <code>Promise&lt;T&gt;</code>, these <code>@eclipse-scout/core</code> APIs changed in a way that project overrides and callers must follow:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 30%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">API</th>
+<th class="tableblock halign-left valign-top">Before</th>
+<th class="tableblock halign-left valign-top">Now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Call</code> (base of <code>AjaxCall</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>_setResultDone(...args)</code>, <code>_setResultFail(...args)</code>, <code>_onCallDone(...args)</code>, <code>_onCallFail(...args)</code>, <code>_nextRetryImpl(...args)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>_setResultDone</code>/<code>_setResultFail</code> removed (the result is set by <code>_call()</code>); <code>_onCallDone(result)</code>, <code>_onCallFail(error)</code>, <code>_nextRetryImpl(error)</code> receive a single value</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AjaxCall</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">rejected with <code>(jqXHR, textStatus, errorThrown)</code>; <code>pendingCall</code> was the jqXHR</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">rejected with a single <code>AjaxError</code> (created in <code>_callImpl()</code>); <code>pendingCall</code> is a native promise; the jqXHR of the current or most recent request is available as <code>xhr</code> (e.g. for the HTTP status of a successful request)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Call.abort()</code> (e.g. <code>AjaxCall</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">rejected with an <code>AjaxError</code> with <code>textStatus === 'abort'</code>, with the error of the last try if aborted while a retry was scheduled, or resolved if the response arrived before the abort</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">always rejects with an <code>AbortError</code>.
+Replace checks for <code>error.textStatus === 'abort'</code> with <code>error instanceof AbortError</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AjaxCall.isOfflineError()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isOfflineError(jqXHR, textStatus, errorThrown)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isOfflineError(error: AjaxError)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Session._processErrorResponse()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(jqXHR, textStatus, errorThrown, request)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(error: AjaxError, request)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BookmarkSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>activateBookmark()</code>, <code>activateBookmarkPath()</code>, <code>applyBookmarkToPageAndReload()</code> wrapping protected <code>_…Async()</code> methods</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the public methods are <code>async</code>, the <code>_…Async()</code> methods are removed: override the public methods</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ChartTableControlConfigHelper</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>exportConfig()</code>/<code>importConfig()</code> wrapping protected <code>_exportConfig()</code>/<code>_importConfig()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>exportConfig()</code>/<code>importConfig()</code> are <code>async</code>, the protected variants are removed</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Page</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">new <code>when(type)</code>, like <code>Widget.when()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Widget</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">new <code>throwAbortIfDestroyed()</code>: throws an <code>AbortError</code> if the widget is destroyed or being destroyed (<a href="#sec-7">§7</a>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Form.close()</code>, <code>Lifecycle.close()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">returned a promise (always resolved, the form is closed synchronously)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">return nothing (<code>void</code>): don&#8217;t <code>await</code>, chain or <code>return</code> the result; overrides of <code>Lifecycle._close()</code> return <code>void</code> too</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Form.importData()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void | Promise&lt;void&gt;</code>: <code>Form.load()</code> waits for a returned promise (<a href="#sec-7b">§7b</a>).
+Overrides must return the promise of <code>super.importData()</code> if the superclass returns one</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Form._handleError()</code> and the <code>_handleLoadError()</code>, <code>_handlePostLoadError()</code>, <code>_handleSaveError()</code>, <code>_handleValidateError()</code> it is called by</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">passed the error to the <code>ErrorHandler</code> (message box), then rejected</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">only reject (<code>Promise.reject(error)</code>).
+The message box is shown by the global rejection handler (<a href="#sec-7a">§7a</a>) if nobody handles the rejection of <code>load()</code>/<code>save()</code>/<code>ok()</code>/<code>validate()</code>.
+A caller that catches it takes over the reporting.
+An override of <code>_handleError()</code> that chained <code>.then()</code> to <code>super._handleError()</code> must use <code>.catch()</code>/<code>.finally()</code> now.
+The <code>error</code> event is also triggered with <code>phase: 'validate'</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ErrorHandler.handle()</code>, <code>analyzeError()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>handle(errorOrArgs, ...args)</code>: accepted an argument list (<code>arguments</code>, an array or <code>(jqXHR, textStatus, errorThrown)</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>handle(error)</code>, <code>analyzeError(error)</code>: a single value, arrays/<code>arguments</code> are no longer unpacked; <code>_analyzeError(errorInfo)</code> and <code>_analyzeAjaxError(errorInfo)</code> have no rest parameters</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ErrorHandler.handleErrorInfo()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">marks the error as consumed and ignores errors that are already consumed.
+New <code>ErrorHandler.consume(error)</code> / <code>ErrorHandler.isConsumed(error)</code> (<a href="#sec-7">§7</a>).
+<code>ErrorInfo.causeInfo</code> holds the analyzed <code>error.cause</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ErrorHandler.formatAjaxStatus()</code>, <code>formatAjaxRequest()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">formatted the status and request of a failed ajax call</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">removed, use <code>AjaxError.formatStatus()</code> and <code>formatRequest()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AjaxError</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">plain class</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>extends Error</code>: <code>error instanceof Error</code> is <code>true</code> for an <code>AjaxError</code>, check for <code>AjaxError</code> first.
+<code>name</code> is <code>AjaxError</code>, <code>message</code> describes the failed request (including the message of the <code>errorDo</code>).
+New methods <code>formatStatus()</code>, <code>formatRequest()</code> and <code>formatMessage()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LookupCall.abort()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">rejected the pending lookup with <code>{abort: true}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">rejects with an <code>AbortError</code>.
+Custom lookup calls have to do the same, <code>SmartField</code> no longer recognizes <code>{abort: true}</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>$.fn.oneAnimationEnd()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>oneAnimationEnd(handler)</code>: listened for the <code>animationend</code> event</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">waits for the <code>finished</code> promise of the element&#8217;s running animations, so the handler is always called asynchronously; also called if an animation is defined but not running (e.g. <code>animation-duration: 0ms</code>).
+Must be called after the animation has been started.
+New parameter <code>triggerOnError</code> calls the handler with an <code>animationcancel</code> event if the animation is canceled.
+Triggering <code>animationend</code> manually no longer calls the handler (<a href="#sec-8">§8</a>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="sec-3"><a class="anchor" href="#sec-3"></a>3. <code>.done()/.fail()/.always()</code> vs. <code>.then()/.catch()/.finally()</code>&#8201;&#8212;&#8201;the Semantic Differences</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These are not interchangeable one-for-one.
+Know the actual differences before translating any call site:</p>
+</div>
+<div class="paragraph">
+<p><strong>a) <code>.done()/.fail()</code> do not chain return values; <code>.then()</code> does.</strong>
+Each <code>.done()</code> in a chain receives the <em>original</em> resolved value, not the return value of the previous <code>.done()</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-js hljs" data-lang="js">// jQuery — every .done() gets the SAME original value:
+$.Deferred().resolve('abc')
+  .done(x =&gt; { console.log(x); return 123; })
+  .done(x =&gt; console.log(x))
+  .done(x =&gt; console.log(x));
+// -&gt; abc, abc, abc  (assuming promise resolves with 'abc')
+
+// native — each .then() gets the PREVIOUS .then()'s return value:
+Promise.resolve('abc')
+  .then(x =&gt; { console.log(x); return 123; })
+  .then(x =&gt; console.log(x))
+  .then(x =&gt; console.log(x));
+// -&gt; abc, 123, undefined</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>When migrating a <code>.done()</code> chain that relied on every callback seeing the same original value, either make each <code>.then()</code> explicitly <code>return x</code> to pass it along, or restructure so only the first callback needs the value.</p>
+</div>
+<div class="paragraph">
+<p><strong>b) All <code>.fail()</code> handlers run; only the first <code>.catch()</code> does.</strong>
+Chained <code>.fail()</code> s are independent registrations on the same deferred and all fire.
+A <code>.catch()</code>, if it doesn&#8217;t rethrow, turns the chain back into a <em>resolved</em> one, so a second chained <code>.catch()</code> never sees anything to catch:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-js hljs" data-lang="js">$.Deferred().reject('abc')
+  .fail(e =&gt; console.log('fail', e))
+  .fail(e =&gt; console.log('fail2', e))
+  .always(x =&gt; console.log('always', x));
+// -&gt; fail abc, fail2 abc, always abc
+
+Promise.reject('abc')
+  .catch(e =&gt; console.log('catch', e))
+  .catch(e =&gt; console.log('catch2', e))
+  .finally(x =&gt; console.log('finally', x));
+// -&gt; catch abc, finally   (catch2 never runs)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If code depends on multiple independent failure handlers all seeing the rejection, don&#8217;t chain <code>.catch()</code> s&#8201;&#8212;&#8201;attach them all directly to the <em>original</em> promise instead (<code>promise.catch(a); promise.catch(b);</code>), or consolidate into one handler.</p>
+</div>
+<div class="paragraph">
+<p>For the same reason, a <code>.fail()</code> on a chain that is returned or used further can&#8217;t become a plain <code>.catch()</code>.
+<code>.fail()</code> only observed the rejection and the returned promise stayed rejected, while <code>.catch()</code> without a rethrow resolves it, so callers suddenly see a success:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ts hljs" data-lang="ts">// before: reset on failure, the caller still gets the rejection
+return super._handleSaveErrorInternal(error).fail(() =&gt; this.reset());
+// now: rethrow to keep the promise rejected
+return super._handleSaveErrorInternal(error).catch(handledError =&gt; {
+  this.reset();
+  throw handledError;
+});</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>c) <code>.finally()</code> receives no arguments; <code>.always()</code> receives the resolved/rejected value.</strong>
+This is easy to miss because both look like "run regardless of outcome" callbacks.
+Any <code>.always(fn)</code> where <code>fn</code> actually reads its argument needs that logic moved into <code>.then()</code>/<code>.catch()</code>&#8201;&#8212;&#8201;it cannot become <code>.finally(fn)</code> unchanged.
+Watch especially for a <em>bound</em> function passed to <code>.always()</code>, where the promise&#8217;s value becomes an extra trailing argument:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-js hljs" data-lang="js">// original:
+returnValue.always(this._resizeToFit.bind(this, column, maxWidth));
+// _resizeToFit(column, maxWidth, calculatedSize) -- calculatedSize comes from .always()'s value.
+
+// WRONG migration — calculatedSize would always be undefined:
+returnValue.finally(this._resizeToFit.bind(this, column, maxWidth));
+
+// correct: move the value-dependent logic into then()/catch(), or capture it explicitly:
+returnValue.then(
+  calculatedSize =&gt; this._resizeToFit(column, maxWidth, calculatedSize),
+  calculatedSize =&gt; this._resizeToFit(column, maxWidth, calculatedSize)
+);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>So the rule for <code>.always(fn)</code> &#8594; <code>.finally(fn)</code> needs this extra condition: safe only if the result is returned/chained onward, <code>fn</code> never throws, <strong>and <code>fn</code> doesn&#8217;t need the resolved/rejected value</strong>.</p>
+</div>
+<div class="paragraph">
+<p>A bound function can also receive the value <em>by accident</em>.
+In <code>promise.always(this._postProcess.bind(this))</code>, where <code>_postProcess(zoomFactor?: number)</code> falls back to a default for a missing argument, the old code passed <code>undefined</code> on success but the rejection <em>string</em> on failure as <code>zoomFactor</code>.
+Translate this to what was actually intended, e.g. <code>.finally(() =&gt; this._postProcess(null))</code>, not to a literal equivalent.</p>
+</div>
+<div class="paragraph">
+<p><strong>c2) A detached <code>.always()</code>/<code>.fail()</code> branch becomes an unhandled rejection.</strong>
+Pattern:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-js hljs" data-lang="js">promise.always(() =&gt; this.setBusy(false));   // separate statement, result discarded
+return promise.then(...);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Under jQuery the discarded branch was harmless.
+Natively, <code>promise.finally(...)</code> returns a <em>new</em> promise that rejects whenever <code>promise</code> rejects.
+Nobody observes that new promise, so it surfaces as an unhandled rejection even though the caller handles the main chain.
+Fold the cleanup into the chain that is actually returned, stored or awaited (<code>return promise.finally(() =&gt; this.setBusy(false)).then(...)</code>) instead of translating the statement one-to-one.</p>
+</div>
+<div class="paragraph">
+<p><strong>c3) <code>.then(onDone).catch(onFail)</code> is not the same as <code>.done(onDone).fail(onFail)</code>.</strong>
+The chained <code>.catch()</code> also catches errors thrown by <code>onDone</code>, e.g. a bug in the success handler then gets reported as "request failed".
+If the failure handler is meant for the original promise only, use the two-argument form:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ts hljs" data-lang="ts">// catches errors of the request AND of _onPostDone:
+ajax.call(options).then(data =&gt; this._onPostDone(data)).catch(error =&gt; this._onPostFail(error));
+// catches errors of the request only (like .done()/.fail()); an error in _onPostDone stays unhandled and is reported:
+ajax.call(options).then(data =&gt; this._onPostDone(data), error =&gt; this._onPostFail(error));</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Use the chained form only if the handler should really cover both.</p>
+</div>
+<div class="paragraph">
+<p><strong>d) A <code>.done()</code> callback throwing does not invoke <code>.fail()</code>/<code>.always()</code>&#8201;&#8212;&#8201;it&#8217;s just an uncaught exception.</strong>
+A <code>.then()</code> callback throwing correctly invokes the chain&#8217;s <code>.catch()</code>.
+If migrated code seems to have swallowed errors that used to escape loudly (or vice versa), check whether the original relied on this asymmetry.</p>
+</div>
+<div class="paragraph">
+<p><strong>e) "Clear the pending promise when done" cleanup can wipe out a newer promise.</strong>
+E.g. <code>.always(() =&gt; this._pendingPromise = null)</code> right after aborting the previous request.
+Under jQuery the aborted request&#8217;s cleanup ran synchronously during the abort, <em>before</em> the new promise was assigned.
+Natively it runs later and wipes out the <em>new</em> request&#8217;s promise.
+Make the cleanup conditional:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ts hljs" data-lang="ts">const myPromise = deferred.promise();
+this._pendingPromise = myPromise;
+request.finally(() =&gt; {
+  if (this._pendingPromise === myPromise) {
+    this._pendingPromise = null;
+  }
+});</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="sec-4"><a class="anchor" href="#sec-4"></a>4. Multi-Argument Resolve/Reject Has No Native Equivalent</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>jQuery&#8217;s <code>deferred.resolve(a, b, c)</code> supports multiple arguments; native <code>Promise</code> resolves with exactly one value.
+This affects several common patterns:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>deferred.resolve(a, b, c)</code> &#8594; must resolve with a single value (wrap in an array/object), and every <code>.done((a, b, c) =&gt; ...)</code> consumer of that specific deferred needs updating to destructure it instead.</p>
+</li>
+<li>
+<p><code>$.when(p1, p2, p3).done((a, b, c) =&gt; ...)</code> &#8594; <code>Promise.all([p1, p2, p3]).then(([a, b, c]) =&gt; ...)</code>&#8201;&#8212;&#8201;arguments move from separate parameters to a destructured array.</p>
+</li>
+<li>
+<p><code>$.promiseAll()</code> is deprecated: replace it with <code>Promise.all()</code>.
+The <code>asArray</code> parameter has been removed: the resolve value is always an array with one entry per promise, even if only one promise is passed.
+Note the <em>arity</em> change, not just the function name:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-js hljs" data-lang="js">// old:
+$.promiseAll([...]).then((...statusArr) =&gt; { ... });
+// new — statusArr is already the array, no rest-spread:
+Promise.all([...]).then(statusArr =&gt; { ... });</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><strong>The dangerous <code>$.promiseAll</code> case is the one that still compiles:</strong> a callback that only wanted the <em>first</em> value, e.g. <code>.then((result: ResultDo) =&gt; result)</code>.
+Under jQuery, and with <code>$.promiseAll()</code> without <code>asArray</code> before, a single promise resolved with its value instead of an array.
+Now it silently receives (and returns) the whole array.
+Write <code>.then(([result]) =&gt; result)</code>.
+Watch out for arrays built at runtime (e.g. <code>promises.push(...)</code> or <code>rows.map(...)</code>) that may contain only one promise.
+<code>$.promiseAll(promises, true)</code> always resolved with an array: just drop the <code>true</code>.</p>
+</li>
+<li>
+<p><code>Promise.all()</code> is typed: <code>Promise.all(promises)</code> resolves with e.g. <code>void[]</code>, which is not assignable to <code>Promise&lt;void&gt;</code>.
+If the method returns <code>Promise&lt;void&gt;</code>, make it <code>async</code> and <code>await Promise.all(promises)</code> instead of returning it.
+An early <code>return $.resolvedPromise()</code> becomes <code>return;</code>, and a check for an empty array is obsolete (<code>Promise.all([])</code> resolves immediately).
+Only inside a promise chain, where the method can&#8217;t easily become <code>async</code>, use <code>.then(() =&gt; undefined)</code>.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ts hljs" data-lang="ts">// old:
+transpile(): Promise&lt;void&gt; {
+  ...
+  return $.promiseAll(promises);
+}
+// new:
+async transpile(): Promise&lt;void&gt; {
+  ...
+  await Promise.all(promises);
+}</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Don&#8217;t wrap a single promise in <code>Promise.all()</code>: <code>Promise.all([promise]).then(([value]) =&gt; ...)</code> is just <code>promise.then(value =&gt; ...)</code>.</p>
+</li>
+<li>
+<p>Ajax success handlers used to receive <code>(data, textStatus, jqXHR)</code> as separate arguments&#8201;&#8212;&#8201;the native-Promise-based <code>ajax.*</code> helpers only ever resolve with the response body.
+If you need the status/jqXHR/error details, check whether the framework wraps them in something like <code>AjaxError</code> on the rejection path&#8201;&#8212;&#8201;use that instead of expecting extra success-handler arguments.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Watch for indexed access that compensated for this.
+When a jqXHR went through <code>$.when</code>/<code>$.promiseAll</code>, its three resolve values were collapsed into an array, so code read <code>response[0].items</code> (typed e.g. <code>[ResponseDo, any, any]</code>).
+That must now be <code>response.items</code>.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Rejections are single-valued too.</strong>
+Replace <code>.fail((error, ...args) =&gt; this._handleError(error, ...args))</code> / <code>.catch((...args) =&gt; errorHandler.handle(...args))</code> with <code>.catch(error =&gt; ...)</code>.
+The ajax helpers reject with a single <code>AjaxError</code> (with <code>jqXHR</code>, <code>textStatus</code>, <code>errorThrown</code>, <code>requestOptions</code>), or with an <code>AbortError</code> if the call was aborted.
+Don&#8217;t type the parameter of a <code>.catch()</code> handler as <code>AjaxError</code>: it also receives every other error of the chain, e.g. a <code>TypeError</code> thrown by a <code>.then()</code> step.
+Check the type with <code>instanceof</code> instead.
+If a <strong>public</strong> callback receives the argument list (e.g. <code>onError(args: any[])</code>), keep its signature stable and pass <code>[error]</code>, and check the downstream implementations.
+Don&#8217;t silently change a public API&#8217;s argument shape.</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="sec-4a"><a class="anchor" href="#sec-4a"></a>4a. <code>$.when(...)</code></h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>$.when(this._asyncMethod())</code>, typically used to turn an <code>async</code> function&#8217;s native Promise into a jQuery promise for an override: drop the wrapper and return the promise directly.</p>
+</li>
+<li>
+<p><code>$.when(...promises)</code> used as "wait for all": use <code>await Promise.all(promises)</code> in an <code>async</code> method when the result is <code>Promise&lt;void&gt;</code> (<a href="#sec-4">§4</a>), or destructure the array if the values are used (<a href="#sec-4">§4</a>).</p>
+</li>
+<li>
+<p><code>$.when(value)</code> with a non-promise value: <code>$.resolvedPromise(value)</code> (or <code>Promise.resolve(value)</code>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Existing <code>$.resolvedPromise()</code> and <code>$.rejectedPromise()</code> calls already return native promises.
+Keep them, don&#8217;t replace them with <code>Promise.resolve()</code> or <code>Promise.reject()</code>: it only enlarges the diff.
+They accept exactly one argument now: <code>$.resolvedPromise(a, b)</code> no longer resolves with the array <code>[a, b]</code>, write <code>$.resolvedPromise([a, b])</code> instead.
+The same applies to <code>$.rejectedPromise()</code>.</p>
+</div>
+<div class="paragraph">
+<p>Replace <code>$.promiseAll()</code> with <code>Promise.all()</code> and check the callback arity (<a href="#sec-4">§4</a>).</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="sec-5"><a class="anchor" href="#sec-5"></a>5. <code>promise.state()</code> / <code>deferred.state()</code> Don&#8217;t Exist on Native Promise</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>There is no synchronous way to query whether a native <code>Promise</code> is pending/resolved/rejected.
+If code relies on <code>.state()</code>, check whether the framework&#8217;s own <code>Deferred</code> class (<code>promises.ts</code> in <code>@eclipse-scout/core</code>) exposes an equivalent wrapper (<code>state(): 'pending' | 'resolved' | 'rejected'</code>)&#8201;&#8212;&#8201;use that instead of a raw native Promise if you need to introspect state, or track the state yourself alongside the promise.</p>
+</div>
+<div class="paragraph">
+<p>When the promise comes from somewhere else (e.g. an ajax call), track the state explicitly.
+Guard the update with an identity check so a superseded promise can&#8217;t overwrite the state of the current one:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ts hljs" data-lang="ts">protected _trackState(promise: Promise&lt;void&gt;) {
+  this._promiseState = 'pending';
+  promise.then(
+    () =&gt; this._updateState(promise, 'resolved'),
+    () =&gt; this._updateState(promise, 'rejected')); // error is reported by the main chain
+}
+
+protected _updateState(promise: Promise&lt;void&gt;, state: 'resolved' | 'rejected') {
+  if (this._currentPromise === promise) {
+    this._promiseState = state;
+  }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Keep in mind that the tracked state flips one microtask <em>after</em> settlement, while jQuery flipped it synchronously.
+Code that checks the state immediately after resolving (in the same tick) sees <code>'pending'</code>.</p>
+</div>
+<div class="paragraph">
+<p>In specs, don&#8217;t track the state yourself.
+Use Jasmine&#8217;s async matchers: <code>expect(promise.state()).toBe('pending')</code> becomes <code>await expectAsync(promise).toBePending()</code>, and <code>toBe('resolved')</code> / <code>toBe('rejected')</code> become <code>await expectAsync(promise).toBeResolved()</code> / <code>toBeRejected()</code>.
+Note that <code>toBeResolved()</code> waits for the promise, so it also replaces the wait that used to precede the state check.</p>
+</div>
+<div class="paragraph">
+<p><strong>Framework <code>Deferred</code> is not a thenable.</strong>
+A jQuery Deferred <em>was</em> a promise, so code could return or await the deferred itself.
+The core <code>Deferred</code> is a separate holder object.
+Always hand out <code>deferred.promise()</code>, e.g. <code>spyOn(x, 'load').and.callFake(() =&gt; deferred.promise())</code> and <code>await deferred.promise()</code>.
+Awaiting the <code>Deferred</code> object itself resolves immediately with the object and doesn&#8217;t wait for anything.
+The same applies to <code>Promise.resolve(deferred)</code>: it used to adopt the state of a jQuery Deferred (e.g. to hand a native promise to a third-party API), now it resolves immediately with the <code>Deferred</code> object.
+Replace it with <code>deferred.promise()</code>.
+The deprecated <code>$.resolvedDeferred(...)</code> returns such a <code>Deferred</code> too: use <code>$.resolvedPromise(...)</code> instead.
+It accepts exactly one argument now, like <code>$.resolvedPromise()</code>.
+Give it a precise type parameter (<code>new Deferred&lt;string&gt;()</code>), otherwise <code>resolve()</code> accepts anything and the returned promise is <code>Promise&lt;unknown&gt;</code>.</p>
+</div>
+<div class="paragraph">
+<p>Native typings are stricter in other places too.
+For example, <code>new Deferred&lt;ArrayBuffer&gt;()</code> resolved with <code>fileReader.result</code> needs a cast (<code>fileReader.result as ArrayBuffer</code>), because <code>result</code> is typed <code>string | ArrayBuffer</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="sec-6"><a class="anchor" href="#sec-6"></a>6. The Trap That Costs the Most Time: Fake Timers and Microtasks</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>First, the foundational fact&#8201;&#8212;&#8201;<code>jasmine.clock().tick()</code> never drains microtasks, only fake timers:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-js hljs" data-lang="js">jasmine.clock().install();
+
+// jQuery: $.resolvedPromise()'s .then() is scheduled via setTimeout, so it IS a fake timer:
+$.resolvedPromise('abc').then(x =&gt; console.log(x));
+jasmine.clock().tick(0);
+console.log('after');
+// -&gt; 'abc', 'after'
+
+// native: Promise.resolve()'s .then() is a microtask, tick() cannot touch it:
+Promise.resolve('abc').then(x =&gt; console.log(x));
+jasmine.clock().tick(0);
+console.log('after');
+// -&gt; 'after', 'abc'   (the native .then() only fires once the current synchronous code
+//                      finishes and the microtask queue is drained — e.g. after an `await`)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>jasmine.clock()</code> genuinely cannot be used to drive native-Promise-based code.
+Prefer awaiting something concrete (a returned promise, <code>widget.when('propertyChange:xyz')</code>) or <code>await sleep(...)</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Second, the subtler version of the same problem&#8201;&#8212;&#8201;jQuery&#8217;s own <code>.then()</code> becomes a fake timer too:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>.done()/.fail()/.always()</code> fire <strong>synchronously</strong>, even on an already-settled deferred&#8201;&#8212;&#8201;this has never changed.</p>
+</li>
+<li>
+<p><code>.then()/.catch()</code> on a jQuery Deferred (jQuery ≥ 3, Promises/A+ compliance) are <strong>always deferred via <code>window.setTimeout</code></strong>&#8201;&#8212;&#8201;a real macrotask, not a microtask.
+(Verify in <code>node_modules/jquery/dist/jquery.js</code> if in doubt&#8201;&#8212;&#8201;search for <code>window.setTimeout( process )</code> inside <code>Deferred.then</code>.)</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Consequence: once <code>jasmine.clock().install()</code> is active, any code that still calls <code>.then()/.catch()</code> on a raw jQuery Deferred/jqXHR has that reaction turned into a <strong>fake timer</strong>, invisible to a microtask flush like <code>await Promise.resolve()</code> (which only drains microtasks).
+A single ajax response&#8217;s full processing can require alternating fake-timer hops (jQuery&#8217;s internal <code>.then()</code>) and native-microtask hops (the rest of your Promise chain), sometimes several rounds deep if success also schedules a <em>new</em> timer (e.g. a poller re-arming itself).
+Manually guessing combinations of N microtask flushes and <code>jasmine.clock().tick(M)</code> is fragile and was the source of most of the flakiness in the reference migration.</p>
+</div>
+<div class="paragraph">
+<p><strong>Fix: use <code>jasmine.clock().autoTick()</code></strong> (jasmine-core ≥ 5.7) instead of manual <code>tick()</code>/microtask-flush pairs.
+Only install the fake clock in the specs that really need fake time (e.g. a debounce or retry delay), not in a <code>beforeEach</code> for a whole file.
+Most specs don&#8217;t need it at all once they await the right promise or event.
+Call <code>autoTick()</code> once, right after <code>install()</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ts hljs" data-lang="ts">beforeEach(() =&gt; {
+  jasmine.clock().install();
+  jasmine.clock().autoTick();
+});
+afterEach(() =&gt; {
+  jasmine.clock().uninstall(); // also cleanly stops the auto-tick loop
+});</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>It continuously fires the next due fake timer and yields to a real macrotask in between (letting any native-Promise chain&#8201;&#8212;&#8201;and anything it schedules&#8201;&#8212;&#8201;run to completion) automatically, without you needing to know the hop count.
+It still fast-forwards long fake delays (e.g. a 30s retry interval) without the test actually waiting 30 real seconds.
+Combine it with real <code>await sleep(N)</code> (a small real wait, e.g. 50ms) at points where you just need to let things settle with no specific event to await, and with precise signals (<code>widget.when('propertyChange:xyz')</code>, <code>desktop.when('propertyChange:messageBoxes')</code>, <code>form.whenClose()</code>/<code>whenLoad()</code>, a returned promise) wherever the code exposes one&#8201;&#8212;&#8201;always prefer a precise signal over a guessed wait when one is available.</p>
+</div>
+<div class="paragraph">
+<p>When wrapping a raw <code>$.ajax()</code>/jqXHR directly, prefer this project&#8217;s/framework&#8217;s own <code>ajax.getJson()</code>/<code>ajax.postJson()</code>/<code>AjaxCall</code> (native-Promise, already migrated) over hand-rolling a new wrapper.
+Replace the deprecated <code>$.ajaxJson(url)</code> with <code>ajax.getJson(url)</code>.
+It rejects with a single <code>AjaxError</code> instead of the argument list <code>(jqXHR, textStatus, errorThrown, requestOptions)</code>.
+E.g. a loader returning the jqXHR of <code>$.ajax({url, dataType: 'text'})</code> becomes <code>ajax.get(url, {dataType: 'text', cache: true})</code> returning <code>Promise&lt;string&gt;</code>.
+Note that the <code>ajax</code> helpers default to <code>cache: false</code>: set <code>cache: true</code> explicitly if the request relied on the HTTP cache headers.
+If you must wrap a raw jqXHR yourself, use the <strong>single two-argument</strong> <code>jqXHR.then(onFulfilled, onRejected)</code>, not <code>jqXHR.then(onFulfilled).catch(onRejected)</code>.
+The chained form costs the rejection path <em>two</em> jQuery-internal scheduling hops instead of one&#8201;&#8212;&#8201;a real asymmetry that can flip the relative order in which two competing async operations (e.g. an aborted call vs. a fresh one) settle, compared to what the pre-migration code guaranteed.</p>
+</div>
+<div class="paragraph">
+<p><strong>Third: timer steps that are still there, and why specs now overtake them.</strong>
+Even the migrated framework still defers some work via <code>setTimeout</code>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>AjaxCall</code> wraps the jqXHR with jQuery&#8217;s <code>.then()</code>, so every ajax response costs one timer step (this includes every <code>RestLookupCall</code>);</p>
+</li>
+<li>
+<p><code>StaticLookupCall</code> resolves its results in a <code>setTimeout</code>;</p>
+</li>
+<li>
+<p><code>BatchCall</code> collects calls and executes the batch in a <code>setTimeout</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Before the migration, the <em>spec&#8217;s own</em> chain (<code>widget.whenReady().then(...).then(...)</code>) was jQuery-based too.
+Each step was a <code>setTimeout</code> queued <em>behind</em> those timers, so a lookup started during the action had always finished by the time the assertions ran.
+Natively the spec&#8217;s chain continues as microtasks and <strong>overtakes</strong> them.
+So the assertion sees the state from <em>before</em> the lookup finished.
+Typical symptoms:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>labels missing the part that comes from a lookup ('Company' instead of 'Company: Commercial');</p>
+</li>
+<li>
+<p>empty display texts of smart fields;</p>
+</li>
+<li>
+<p>values or counts that are exactly one step behind (<code>Expected 1 to be 2</code>);</p>
+</li>
+<li>
+<p>a different widget type than expected, because a mode switch that the lookup triggers hasn&#8217;t happened yet.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Production code is usually fine here, since it always worked asynchronously.
+Fix the spec by awaiting the property the deferred work writes (see <a href="#sec-8">§8</a> for how).</p>
+</div>
+<div class="paragraph">
+<p>Similar hidden deferrals in core widgets:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Table.startCellEdit()</code> defers opening the cell editor until the table&#8217;s <code>updateBuffer</code> completes, if it is buffering.
+After <code>focusCell()</code> the editor field may already exist in <code>table.children</code> while the popup isn&#8217;t open and <code>startCellEdit</code> hasn&#8217;t fired.
+Wait with <code>table.when('startCellEdit')</code>, registered <em>before</em> <code>focusCell()</code>.</p>
+</li>
+<li>
+<p>Widgets that expose a busy counter or a <code>whenReady()</code> method give an exact "the async processing is done" signal, e.g. a widget that calls <code>setBusy(true)</code> synchronously when it starts processing a change and <code>setBusy(false)</code> in the chain&#8217;s <code>.finally()</code>, with <code>whenReady()</code> resolving once the counter is back to 0.
+After an action that changes such a widget (e.g. closing a sub-form that writes a value into it), add <code>.then(() =&gt; widget.whenReady())</code> before asserting.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Audit your own test helpers for the same disease.</strong>
+Any shared test utility that "flushes" queued ajax calls or their responses using <code>jasmine.clock().tick()</code> alone (implicitly assuming synchronous jQuery-Deferred resolution&#8201;&#8212;&#8201;e.g. a <code>sendQueuedAjaxCalls()</code>-style helper) will likely stop working once the production code it drives switches from <code>.done()</code> to <code>.then()</code>.
+<code>tick()</code> cannot flush the resulting native-Promise chain.
+Write an <code>async</code> equivalent that awaits a real completion signal instead (e.g. the framework&#8217;s <code>session.whenRequestsDone()</code>), convert every caller from the sync helper to the async one, and mark those tests <code>async</code>.
+Scout&#8217;s own spec helpers now offer <code>sendQueuedAjaxCallsAsync(session)</code> for this.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="sec-7"><a class="anchor" href="#sec-7"></a>7. The Other Big Class of Bug: Fire-and-Forget Promises and Unhandled Rejections</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Native Promises trigger a global "unhandled rejection" error when nothing ever attaches a <code>.catch()</code>/<code>.then(_, onRejected)</code>/<code>.finally()</code>-with-rethrow to them&#8201;&#8212;&#8201;Karma/Jasmine treats this as a failing test.
+jQuery has no such mechanism at all, so every place a Promise-returning call&#8217;s result was neither returned, stored, nor awaited was <strong>silently swallowed under jQuery</strong> and is now a genuine, loud failure.
+This is not a new bug you&#8217;re introducing&#8201;&#8212;&#8201;it&#8217;s a pre-existing gap the migration makes visible.
+Concrete places this shows up:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Expected cancellations don&#8217;t need local handling.</strong>
+Aborting an in-flight lookup call or <code>AjaxCall</code> rejects with an <code>AbortError</code>, and widgets cancel chains with <code>AbortError</code>.
+All of them are ignored by the global handler (<a href="#sec-7a">§7a</a>), so don&#8217;t add local <code>.catch()</code> filters for them.</p>
+</li>
+<li>
+<p><strong>Stray timers firing after a test (or the object) is gone.</strong>
+A <code>setTimeout</code> scheduled by, say, a debounced "send" method can fire after the test ends and hit a partially torn-down mock, producing an unhandled rejection in an unrelated later test&#8217;s <code>afterAll</code>.
+Any <code>destroy()</code>-style method should explicitly <code>clearTimeout</code> whatever it scheduled (check the base framework&#8217;s own <code>Session.destroy()</code>/<code>HybridManager.destroy()</code>-equivalents for the pattern, and make sure your test teardown actually calls <code>destroy()</code>/cancels those timers between tests).</p>
+</li>
+<li>
+<p><strong>A leftover ajax call executing after the test ends.</strong>
+Make sure <code>jasmine.Ajax.install()</code>/<code>uninstall()</code> bracket every test that can trigger a request, so a request that fires later doesn&#8217;t escape as a real network call.</p>
+</li>
+<li>
+<p><strong>A spec that doesn&#8217;t return (or await) its promise chain.</strong>
+E.g. <code>.then(() =&gt; { ...; SpecUtil.checkReimport(widget, expected); })</code> without <code>return</code>.
+Under jQuery the chain ran on and nobody noticed.
+Natively the spec finishes first, and <code>afterEach</code> tears down state the rest of the chain still needs (permissions, mocks, the session).
+The chain then fails with a <em>misleading</em> error, reported as an unhandled rejection "in <code>afterAll`" of an unrelated spec.
+In the reference migration an `assertValue()</code> failed with <code>Missing value</code>, because the permission that made a UI element available had already been uninstalled by the spec&#8217;s <code>afterEach</code>.
+When an error surfaces "in `afterAll`", first look for an unreturned chain in the specs that ran just before.</p>
+</li>
+<li>
+<p><strong>Asynchronous code accessing a widget that has been destroyed in the meantime.</strong>
+E.g. a form starts a request in an event handler, the user closes the form, and the <code>.then()</code> step calls <code>this.widget('MyField')</code>, which now returns <code>null</code>.
+Under jQuery the resulting <code>TypeError</code> was swallowed, now the global handler shows it.
+Call <code>this.throwAbortIfDestroyed()</code> before accessing the widget in each <code>.then()</code> step that follows an asynchronous step.
+It throws an <code>AbortError</code> if the widget is destroyed or being destroyed, which the global handler ignores.
+<code>Form.load()</code> already ignores the result if the form has been destroyed during <code>_load()</code>, but not between the steps of a <code>_load()</code> override.</p>
+</li>
+<li>
+<p><strong>Timers that used to die with the fake clock.</strong>
+Pending fake timers are discarded by <code>jasmine.clock().uninstall()</code>.
+Specs that used to run under the clock therefore never executed deferred work, such as a <code>BatchCall</code> (batched cell-text lookups), a debounced update, or a <code>StaticLookupCall</code>.
+With the clock gone, that work now runs for real, possibly after the rows/widgets it refers to are gone (e.g. <code>TypeError: Cannot read properties of undefined</code> inside a batch callback).
+If the same can happen in production (rows replaced before the batch fires), make the callback tolerate it (e.g. <code>cellByValue.get(value)?.config</code>); otherwise destroy/cancel the owner in the spec&#8217;s cleanup.</p>
+</li>
+<li>
+<p><strong>For genuinely expected rejections, write <code>expectAsync(promise).toBeRejected()</code></strong> rather than letting the rejection go unhandled or wrapping it in a try/catch that swallows the assertion value.
+But note the timing trap: <strong>the call itself is what attaches the handler</strong>; the <code>await</code> of its result can happen later.
+If you call <code>expectAsync(...)</code> only at the end of a test, after the promise already rejected earlier in the test body, Karma has already flagged it as unhandled by the time you get there:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ts hljs" data-lang="ts">let promise = doSomethingThatWillReject();
+let rejected = expectAsync(promise).toBeRejected(); // attach now
+// ... rest of the test, including whatever triggers the rejection ...
+await rejected; // await later</code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Don&#8217;t add a bare <code>.catch(() =&gt; {})</code> / <code>.then(fn, () =&gt; {})</code> to a fire-and-forget call site (typical for UI event handlers where nobody awaits the result).</strong>
+That was jQuery&#8217;s actual behavior&#8201;&#8212;&#8201;silently dropping the error&#8201;&#8212;&#8201;and reproducing it mechanically throws away exactly the diagnostic value native Promise gives you over jQuery.
+This holds in both of these cases:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>The called method already reported the error itself</strong> (e.g. an <code>openForm()</code> helper that shows a message box or calls the <code>ErrorHandler</code>, and then rejects anyway).
+Callers must not have to handle errors the called method created, so don&#8217;t guard the call sites.
+<code>ErrorHandler.handle()</code> marks the error as <em>consumed</em>, and consumed errors are ignored by the <code>ErrorHandler</code>, so rethrowing the <em>same</em> error doesn&#8217;t show it twice.
+A method that reports an error in a custom way (e.g. its own message box) marks it with <code>ErrorHandler.consume(error)</code> and rethrows it:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ts hljs" data-lang="ts">} catch (error) {
+  if (error instanceof AjaxError &amp;&amp; error.jqXHR?.status === 404) {
+    ErrorHandler.consume(error); // the message box below replaces the default error message box
+    MessageBoxes.createOk(desktop).withBody(session.text('RecordNotFound')).buildAndOpen();
+  }
+  throw error; // callers still see the rejection
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Only if the method rejects with a <em>different</em> reason than the one it reported, the method is the problem: it should rethrow the consumed error, or leave the error to the global handler instead of handling it itself.
+Leave the call sites unchanged and report the method to the project owner, who decides which way to go.</p>
+</div>
+</li>
+<li>
+<p><strong>There is genuinely no other reporting path.</strong>
+Don&#8217;t paper over this with a local <code>.catch(error =&gt; someErrorHandler.handle(error))</code> at every call site either.
+That just trades one form of clutter (silent swallow) for another (per-call-site error-handling boilerplate).
+Scout has a global unhandled-rejection handler analogous to its synchronous one (see <a href="#sec-7a">§7a</a>): it passes the rejection reason to <code>ErrorHandler.handle()</code>, which logs it and shows the error message box.
+So the correct migration is usually to <strong>do nothing</strong>: leave the rejection unhandled and let it surface.
+That&#8217;s the notification, and it&#8217;s exactly what the global handler is meant to catch.
+Ask the project owner before inventing a per-site reporting convention.</p>
+</li>
+<li>
+<p><strong>Existing <code>.catch(error =&gt; App.get().errorHandler.handle(error))</code> at the end of a chain are obsolete.</strong>
+Remove them if the result is discarded.
+If the chain is returned, the caller now receives the rejection instead of a resolved promise; check the callers.
+The same applies to <code>try { … } catch (err) { errorHandler.handle(err); throw err; }</code> blocks inside promise callbacks.</p>
+</li>
+<li>
+<p><strong>Don&#8217;t catch the rejection of <code>Form.load()</code>, <code>save()</code>, <code>ok()</code> or <code>validate()</code> just to avoid an unhandled rejection.</strong>
+The form no longer shows the error message box itself, the global handler does.
+A <code>.catch()</code> there hides the error completely.
+To replace the default handling for a form, listen to its <code>error</code> event and call <code>event.preventDefault()</code>.</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="sec-7a"><a class="anchor" href="#sec-7a"></a>7a. Expected Cancellations (<code>AbortError</code>) Are Ignored Globally</h3>
+<div class="paragraph">
+<p>Much Scout code rejects <em>on purpose</em> to cancel the remainder of a chain:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Widget.throwAbortIfDestroyed()</code> throws an <code>AbortError</code> when a widget was destroyed in the meantime (called at the start of each <code>.then()</code> step), or error helpers pass an <code>AbortError</code> on as a rejection to skip later `.then()`s;</p>
+</li>
+<li>
+<p><code>LookupCall.abort()</code> implementations reject with an <code>AbortError</code> (<code>RestLookupCall</code>, <code>StaticLookupCall</code>, &#8230;&#8203;).</p>
+</li>
+<li>
+<p><code>AjaxCall.abort()</code> (e.g. when a newer request supersedes a running one) rejects with an <code>AbortError</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>jQuery silently dropped these at the end of every chain.
+Natively each one becomes an unhandled rejection, which in a real test run means hundreds of <code>Unhandled promise rejection: [object Object] thrown ... in afterAll</code> errors.
+<strong>Don&#8217;t add a per-site abort filter to every chain end.</strong>
+The framework handles this centrally:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>ErrorHandler.isIgnorableError(error)</code> returns <code>true</code> for an <code>AbortError</code>.
+<code>ErrorHandler.handle()</code> and the global handler for errors thrown in synchronous code (<code>window.onerror</code>) ignore these errors, so a <code>try { … } catch (error) { errorHandler.handle(error); }</code> doesn&#8217;t need an abort filter either.
+In a <code>.catch()</code> in the middle of a chain, use <code>ErrorHandler.handleOrAbort(error)</code>: it rejects with an <code>AbortError</code>, so the following <code>.then()</code> steps are skipped.</p>
+</li>
+<li>
+<p><code>ErrorHandler.isIgnorableRejection(reason)</code> additionally returns <code>true</code> for a missing reason (<code>undefined</code>/<code>null</code>, used for control flow, e.g. the user clicked "No").</p>
+</li>
+<li>
+<p><code>App._installErrorHandler()</code> registers <code>errorHandler.unhandledRejectionHandler</code> for <code>unhandledrejection</code>.
+It calls <code>preventDefault()</code>, ignores ignorable rejections and passes all others to <code>ErrorHandler.handle()</code> (log and message box, consumed errors are skipped).</p>
+</li>
+<li>
+<p>In Karma/Jasmine the app&#8217;s handlers are not installed (<code>TestingApp</code> overrides <code>_installErrorHandler()</code>), and Jasmine fails the spec on any unhandled rejection.
+Jasmine&#8217;s own listener is registered when its env boots, before any spec or app code runs.
+So a listener added later can&#8217;t stop it, not even with <code>stopImmediatePropagation()</code>, and in the reference migration a capture-phase listener didn&#8217;t work either.
+The solution:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>karma-jasmine-scout</code> provides the framework <code>jasmine-scout-preload</code>.
+It loads <code>unhandledRejectionFilter.js</code> <em>before</em> <code>jasmine.js</code>, so its listener is registered first.</p>
+</li>
+<li>
+<p>That listener calls <code>window.jasmineScoutUnhandledRejectionFilter(event)</code>, which <code>TestingApp</code> sets (delegating to <code>errorHandler.isIgnorableRejection()</code>).
+If the filter returns <code>true</code>, it calls <code>preventDefault()</code> + <code>stopImmediatePropagation()</code>, so Jasmine never sees the rejection.</p>
+</li>
+<li>
+<p><code>jasmine-scout-preload</code> must be listed <strong>after</strong> <code>jasmine</code> in the Karma <code>frameworks</code> (Karma initializes frameworks in order and <code>jasmine</code> prepends its files).
+<code>karma-defaults.js</code> does this; a module that sets its own <code>frameworks</code> must add it too.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Real errors are unaffected and still fail the spec.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="sec-7b"><a class="anchor" href="#sec-7b"></a>7b. Async Work Started in a Synchronous Lifecycle Step</h3>
+<div class="paragraph">
+<p>A floating promise is not only an error-handling problem.
+It also means <strong>nobody can wait for that work</strong>.
+This is dangerous in lifecycle hooks like <code>Form.importData()</code>, <code>exportData()</code> or <code>_postLoad()</code>, when they start asynchronous work (a lookup, a table reload, <code>_applyValue()</code>) and drop its promise.
+The lifecycle then continues, e.g. <code>FormLifecycle</code> calls <code>markAsSaved()</code> after loading, while the work is still running.
+When it finishes, it changes field values again, and the form ends up with a wrong <code>saveNeeded</code> state (or a missing value, a wrong enabled state, &#8230;&#8203;).</p>
+</div>
+<div class="paragraph">
+<p>Such code often worked <strong>by accident</strong> before the migration: the lifecycle&#8217;s own jQuery <code>.then()</code> steps each cost a <code>setTimeout</code> step, so a <code>StaticLookupCall</code> (whose <code>setTimeout(…, delay)</code> was scheduled earlier) had always finished first.
+Natively, the lifecycle continues as microtasks and overtakes the lookup.
+Nothing in the migrated code looks wrong; the bug is in the code that was never changed.</p>
+</div>
+<div class="paragraph">
+<p><strong>How to find these cases:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Lint for floating promises.</strong>
+The rule <code>@typescript-eslint/no-floating-promises</code> reports every promise that is neither returned, awaited nor handled.
+It needs type information and is not enabled by <code>@eclipse-scout/eslint-config</code>, so enable it on the command line, run in the module folder (or a folder above it):</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-sh hljs" data-lang="sh">npx eslint --parser-options projectService:true --rule '{"@typescript-eslint/no-floating-promises": "warn"}' 'src/main/js/**/*.ts'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Lint only <code>.ts</code> files: the <code>@typescript-eslint</code> plugin is only configured for TypeScript, and JavaScript files have no type information anyway (check the lifecycle hooks of <code>.js</code> files by reading them).
+The run is slow, because a TypeScript program including the <code>@eclipse-scout/core</code> sources is built.
+Lint one module at a time, and write the output to a file (e.g. <code>-f json -o lint.json</code>) instead of linting again.</p>
+</div>
+</li>
+<li>
+<p><strong>Ignore the noise.</strong>
+The rule reports many promises nobody needs to wait for. Ignore findings</p>
+<div class="ulist">
+<ul>
+<li>
+<p>in event handlers (methods named <code>_onXyz</code>, callbacks passed to <code>on()</code>/<code>one()</code>/<code>when()</code>): nobody waits for them anyway;</p>
+</li>
+<li>
+<p>for calls of methods whose promise rarely needs to be awaited: <code>ValueField.setValue()</code> (including subclasses, e.g. <code>smartField.setValue(...)</code>), <code>ErrorHandler.handle()</code> and <code>Form.open()</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Don&#8217;t add <code>void</code> or a <code>.catch()</code> to these call sites just to silence the rule.</p>
+</div>
+</li>
+<li>
+<p><strong>Triage the remaining findings</strong> by the method they are in:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>inside a lifecycle hook, or a method called from one &#8594; the lifecycle can&#8217;t wait for it: fix it (see below);</p>
+</li>
+<li>
+<p>other intended fire-and-forget code &#8594; leave it. Errors still reach the global handler (<a href="#sec-7a">§7a</a>).</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Make deferred work slower in specs.</strong>
+Ordering bugs stay hidden as long as the deferred work happens to finish first.
+Raise <code>StaticLookupCall.delay</code> (e.g. to 50 ms) and slow down stubbed ajax responses in a test setup hook.
+Then run a generic check for each form: open it in edit mode, <code>await form.load()</code> and <code>expect(form.saveNeeded).toBeFalse()</code>.
+A form whose lifecycle doesn&#8217;t wait for its asynchronous work now fails reliably.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>How to fix them:</strong> make the work part of the lifecycle.
+Return or await the promise where the hook allows it, e.g. in <code>_load()</code> or <code>importData()</code>: <code>Form.importData()</code> may return a promise, and <code>Form.load()</code> waits for it before the form is marked as saved.
+Collect the promises if there are several:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ts hljs" data-lang="ts">override async importData(): Promise&lt;void&gt; {
+  let importPromise = this._importValues();     // previously called without using the returned promise
+  let tablePromise = this._loadLookupTable();   // previously called without using the returned promise
+  await Promise.all([importPromise, tablePromise]);
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A subclass of such a form must pass the promise of <code>super.importData()</code> on (<code>let promise = super.importData(); …; return promise;</code>), also on early returns.</p>
+</div>
+<div class="paragraph">
+<p>If a hook is synchronous by contract (its return value is ignored), collect the promises, signal completion (e.g. trigger an event in <code>.finally()</code>, so the lifecycle doesn&#8217;t wait forever if the work fails) and wait for that signal in an asynchronous lifecycle step.</p>
+</div>
+<div class="paragraph">
+<p>Two related patterns to get right while you&#8217;re in this territory:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Cleanup that must run regardless of success/failure, without swallowing the error:</strong> don&#8217;t write <code>promise.then(cleanup, cleanup)</code>&#8201;&#8212;&#8201;if <code>cleanup</code> doesn&#8217;t rethrow, that silently turns a rejected chain into a resolved one.
+Use <code>promise.finally(cleanup)</code> instead: it still runs unconditionally, but the rejection (if any) propagates to the promise <code>.finally()</code> returns, so it can still be caught further up or surface as unhandled if nobody&#8217;s watching.</p>
+</li>
+<li>
+<p><strong>Drop "catch now, rethrow later" constructs.</strong>
+jQuery code sometimes caught errors in <code>.done()</code>/<code>.fail()</code> callbacks (<code>try { ... } catch (err) { jsError = err; }</code>) so that the <code>.always()</code> cleanup still ran, and rethrew them at the end.
+With native promises, <code>.finally()</code> already runs after a failing <code>.then()</code>.
+Chain <code>.then(onDone, onFail).finally(onAlways)</code> and let errors propagate.
+Where nobody else can ever see the promise (e.g. a central request queue), don&#8217;t add a terminal <code>.catch(error =&gt; App.get().errorHandler.handle(error))</code> either: the global rejection handler reports the error (<a href="#sec-7a">§7a</a>).</p>
+</li>
+<li>
+<p><strong>A <code>.then(fn).catch(fn)</code> used only to avoid an unhandled rejection on the returned promise</strong> (rather than for genuine multi-stage handling) is usually a sign the fire-and-forget question above wasn&#8217;t asked yet&#8201;&#8212;&#8201;resolve it the same way rather than defaulting to that shape.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="sec-8"><a class="anchor" href="#sec-8"></a>8. Test-Only Gotchas (Recap)</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><code>FakeXMLHttpRequest already completed</code> from jasmine-ajax almost always means your synchronization assumption was wrong&#8201;&#8212;&#8201;some earlier async step you assumed had completed (e.g. a poller&#8217;s next request being sent) actually hadn&#8217;t yet, so <code>jasmine.Ajax.requests.mostRecent()</code> returns a stale, already-answered request.
+Fix by waiting for the actual effect (e.g. poll count increased), not a fixed tick/sleep amount.</p>
+</li>
+<li>
+<p><strong>Beware of the silent version of the same bug.</strong>
+Scout&#8217;s <code>receiveResponseForAjaxCall(request, response)</code> falls back to <code>jasmine.Ajax.requests.mostRecent()</code> when <code>request</code> is undefined.
+A helper like <code>receiveResponseForAjaxCall(arrays.last(jasmine.Ajax.requests.filter('api/unlock')), ...)</code> that runs <em>before</em> the request is sent (it is now sent a few microtasks later, after an earlier promise settles) therefore answers a <em>different</em> pending request, or does nothing.
+The spec then hangs until the jasmine timeout.
+Two fixes:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Assert that the request exists before responding, so the helper fails fast.</p>
+</li>
+<li>
+<p>Better still, stub requests that are sent asynchronously up front with <code>jasmine.Ajax.stubRequest(...)</code> / <code>JasmineScoutUtil.mockRestCall(...)</code>.
+They are then answered whenever they are sent, and the test simply awaits the production promise.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong><code>jasmine.clock().install()</code> &#8594; <code>tick()</code> &#8594; <code>uninstall()</code> blocks around code that is now native-Promise-based are usually just dead weight.</strong>
+They don&#8217;t drive the promise chain; they only turn timers into fake timers that are dropped on <code>uninstall</code>.
+Keep a block only if it fires timers whose result the spec doesn&#8217;t assert, so that this work never runs.
+Otherwise, replace it with:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>an <code>await</code> on the returned promise or on an event the framework already fires.
+There usually is one, so look for it before inventing a mechanism:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>message box opened: <code>await session.desktop.when('propertyChange:messageBoxes')</code>, or <code>await form.when('propertyChange:messageBoxes')</code> if the form is the message box&#8217;s display parent;</p>
+</li>
+<li>
+<p>the promise the action itself returns: <code>await form.lifecycle.ok()</code>, <code>await form.lifecycle.cancel()</code>, <code>await form.load()</code>, instead of calling it and then waiting for a guessed number of ticks;</p>
+</li>
+<li>
+<p>form lifecycle: <code>form.whenClose()</code>, <code>form.whenLoad()</code>, <code>form.whenSave()</code>.
+Note that <code>form.whenSave()</code> resolves on the <code>save</code> event, before the rest of the save chain has run (e.g. requests sent in <code>_save().then(...)</code>).
+So <code>form.save(); await form.whenSave();</code> lets the spec end while those requests are still pending, they are sent after <code>jasmine.Ajax.uninstall()</code> and fail.
+Use <code>await form.save()</code> if the spec doesn&#8217;t need to act in between;</p>
+</li>
+<li>
+<p>page child loading: <code>await page._loadChildrenPromise</code> of the page whose children are being loaded (it&#8217;s only set while a load is in progress).
+Calling <code>ensureLoadChildren()</code> would trigger a load itself;</p>
+</li>
+<li>
+<p>pending/resolved checks: <code>await expectAsync(promise).toBePending()</code> / <code>.toBeResolved()</code> (<a href="#sec-5">§5</a>);</p>
+</li>
+<li>
+<p>any property: <code>widget.when('propertyChange:xyz')</code>.
+This also works on non-widgets that are a <code>PropertyEventEmitter</code>, e.g. a table <code>Column</code> (<code>column.when('propertyChange:text')</code>);</p>
+</li>
+<li>
+<p>the property a lookup finally writes: <code>smartField.when('propertyChange:displayText')</code>, <code>column.when('propertyChange:text')</code>;</p>
+</li>
+<li>
+<p>custom widget events the production code triggers at the end of a flow, e.g. <code>widget.when('valueApplied')</code>; or the value a flow restores, e.g. <code>field.when('propertyChange:value')</code>;</p>
+</li>
+<li>
+<p>keep it plain: write the <code>when(...)</code> inline in the spec.
+Don&#8217;t add wrapper helpers or "already resolved?" guards around it unless a spec actually needs one;</p>
+</li>
+<li>
+<p><strong>when to register the listener:</strong> usually <em>after</em> the action, inline: <code>form.open(); await table.when('rowsInserted');</code>.
+This works whenever the event fires asynchronously (after an ajax response, a lookup or an async handler), and needs no variable.
+Register it <em>before</em> the action only if the event can fire synchronously during the call, and only then keep the promise in a variable (e.g. <code>const p = widget.when('valueApplied'); formSpecHelper.closeMessageBoxes(MessageBox.Buttons.YES); await p;</code>).
+An asynchronous event can still fire before the promise of the action resolves.
+E.g. the <code>complete</code> event of a table&#8217;s update buffer is triggered as soon as the buffered promise resolves, before the action&#8217;s own chain continues.
+Then <code>await table.updateBuffer.when('complete')</code> right after the call, before awaiting the promise of the action.
+Also register it <em>after</em> a synchronous call that fires an unrelated early change of the same property.
+E.g. a type switch first clears a smart field (<code>displayText</code> &#8594; <code>''</code>) and the lookup sets the real text later, so call <code>setValue()</code> first, then <code>await field.when('propertyChange:displayText')</code>;</p>
+</li>
+<li>
+<p>the event must actually fire: <code>setProperty()</code> doesn&#8217;t fire if the value doesn&#8217;t change, so check that the action really changes it (e.g. a <code>setValue()</code> with the current value never triggers a lookup);</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>if the remaining work after that signal is only a known, short promise tail (e.g. one or two <code>.finally()</code> callbacks), a plain <code>await sleep()</code> per step, with a comment naming what it waits for (<code>await sleep(); // 2nd finally in MyService.ts</code>).
+<code>sleep()</code> is a global provided by <code>JasmineScout</code>, no import needed;</p>
+</li>
+<li>
+<p><code>autoTick()</code> if a long timeout needs fast-forwarding.
+Then <code>await sleep(N)</code> advances fake time deterministically, e.g. <code>sleep(500)</code> &#8594; "not yet expired", <code>sleep(510)</code> &#8594; "expired" for a 1s timeout.
+If the only asynchronous part is a lookup (no long timeout), you don&#8217;t need the clock at all.
+Drop <code>install()</code>/<code>autoTick()</code>/<code>uninstall()</code> and await the property the lookup writes instead of <code>sleep(N)</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Don&#8217;t write generic polling helpers (<code>waitFor(() =&gt; condition)</code>).
+They hide which signal the test actually depends on, and they are not wanted in this codebase.</p>
+</div>
+<div class="paragraph">
+<p>+
+Once the clock is gone, timers the code under test schedules become <em>real</em>.
+Destroy the objects that own them (e.g. a message box with an auto-close timeout) in the test&#8217;s cleanup, or they fire during a later spec.</p>
+</div>
+</li>
+<li>
+<p><strong>Lookups that create widgets.</strong>
+A <code>RadioButtonGroup</code> with a lookup call creates its buttons asynchronously.
+Wait for <code>group.when('lookupCallDone')</code> before accessing them.</p>
+</li>
+<li>
+<p><strong>Don&#8217;t race with the form lifecycle.</strong>
+Spec setup that calls an import method of the form itself (e.g. in a hook that runs before the form is opened) races with the import of the lifecycle.
+Set the form&#8217;s data instead and let the lifecycle import it.</p>
+</li>
+<li>
+<p><strong>Mock every request of an import.</strong>
+Specs that open a form or call <code>importData()</code> directly must answer every request the import sends.
+An unanswered request makes the spec hang, or it is sent after <code>jasmine.Ajax.uninstall()</code> and fails as an unhandled rejection.
+A <code>404</code> logged by Karma&#8217;s <code>[web-server]</code> is such a request that leaked out of its spec.</p>
+</li>
+<li>
+<p><strong>A module runs <code>TOTAL: 0 SUCCESS</code> without any error.</strong>
+<code>JasmineScout.runTestSuite()</code> starts the app before it registers the specs.
+If the app start hangs on an unmocked bootstrap request, no spec runs at all.
+Mock the bootstrap requests in the module&#8217;s test index.</p>
+</li>
+<li>
+<p><strong>Form error specs.</strong>
+A failing <code>_load()</code>/<code>_save()</code> no longer opens a message box from within the form, the promise of <code>load()</code>/<code>save()</code> just rejects (and Jasmine would fail on the unhandled rejection).
+Replace "wait for the error message box" with <code>await expectAsync(form.load()).toBeRejectedWith(error)</code>.</p>
+</li>
+<li>
+<p><strong>CSS animations.</strong>
+<code>oneAnimationEnd()</code> waits for the element&#8217;s running animations, so <code>$elem.trigger('animationend')</code> no longer ends an animation.
+Give the animation a real short duration in the spec (<code>$('&lt;style&gt;.my-widget.animate-remove {animation: nop; animation-duration: 50ms}&lt;/style&gt;').appendTo($('#sandbox'))</code>) and await the effect, e.g. <code>await widget.when('remove')</code> / <code>when('destroy')</code>, or <code>await JQueryTesting.whenAnimationEnd($elem)</code>.
+Don&#8217;t use <code>jasmine.clock()</code> for this, it doesn&#8217;t advance CSS animations.</p>
+</li>
+<li>
+<p>For "nothing happens" assertions (e.g. <code>expect(findMessageBoxes().size).toBe(0)</code> right after triggering an asynchronous handler), first give the handler a chance to run (<code>await sleep(50)</code>).
+Otherwise, the assertion is trivially true.</p>
+</li>
+<li>
+<p><strong>Karma "Disconnected, because no message in 30000 ms"</strong> means no spec finished for 30s.
+A spec that merely waits on a promise that never resolves fails after the Jasmine timeout (default 5s) instead, unless it has a long custom timeout (<code>it(..., 100_000)</code>).
+In the reference migration the disconnect disappeared once the unhandled rejections (<a href="#sec-7a">§7a</a>) and the unreturned/overtaking chains (<a href="#sec-6">§6</a>, <a href="#sec-7">§7</a>) were fixed, without a dedicated fix.
+If it persists, narrow it down: put <code>fdescribe</code> on groups of spec files, or pause the debugger in the Karma debug tab when the log stalls.</p>
+</li>
+<li>
+<p><strong>Work through failures in rounds, noisiest first.</strong>
+Fix the global abort handling (<a href="#sec-7a">§7a</a>) before anything else, because hundreds of abort rejections bury the real failures.
+Then re-run and fix the now-visible failures by root cause, one group at a time (lagging values, missing lookup texts, unreturned chains, &#8230;&#8203;).
+A single root cause often explains a dozen failing specs.</p>
+</li>
+<li>
+<p>See <a href="#sec-6">§6</a> for <code>expectAsync</code> timing and <a href="#sec-7">§7</a> for the general unhandled-rejection checklist.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="sec-9"><a class="anchor" href="#sec-9"></a>9. General Workflow</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Grep the whole codebase with the full pattern from <a href="#sec-1">§1</a> (including the multi-argument callback pattern); don&#8217;t trust a narrower first pass.</p>
+</li>
+<li>
+<p>Record a <code>tsc --noEmit</code> baseline per module (<a href="#sec-1">§1</a>).</p>
+</li>
+<li>
+<p>Fix foundational modules first.</p>
+</li>
+<li>
+<p>For each file: bulk-swap pure type annotations, then hand-review every <code>$.Deferred()</code>/<code>$.when</code>/<code>$.promiseAll</code>/<code>.done/.fail/.always</code>/<code>.state()</code> site using the rules in <a href="#sec-3">§3</a>–<a href="#sec-5">§5</a>.
+Remove obsolete <code>errorHandler.handle()</code> calls in promise chains (<a href="#sec-7">§7</a>).</p>
+</li>
+<li>
+<p>Grep again after each module with the same full pattern to catch anything missed (do this even for modules you think are "done"&#8201;&#8212;&#8201;re-run the wider pattern, not just what caught your eye), and diff the tsc output against the baseline, including downstream modules.</p>
+</li>
+<li>
+<p>Lint every module with <code>@typescript-eslint/no-floating-promises</code> (<a href="#sec-7b">§7b</a>) and triage the findings, ignoring the noise.
+Floating promises in lifecycle hooks are bugs even if the code itself didn&#8217;t need a migration change.</p>
+</li>
+<li>
+<p>Modules reported as "already migrated" are not necessarily done.
+Re-check them with tsc and the full pattern.
+Leftovers there tend to be exactly the cases a narrow first pass misses (<code>$.when</code>, <code>$.promiseAll</code> arity, <code>.state()</code> in specs, indexed ajax results).</p>
+</li>
+<li>
+<p>Run the specs of every migrated module with <code>test:ci</code> and fix the failures by root cause (<a href="#sec-8">§8</a>).
+On a machine with little memory, type-check separately and disable the type check of the webpack build (<code>npm run test:ci -- --webpackArgs.typeCheck=false</code>).</p>
+</li>
+<li>
+<p>Report a clear diff summary. Code not covered by specs is only verified by reading, so flag anything you&#8217;re less than fully confident about rather than asserting it&#8217;s correct.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="migration-guide.html">Migration Guide</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using Antora.</p>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

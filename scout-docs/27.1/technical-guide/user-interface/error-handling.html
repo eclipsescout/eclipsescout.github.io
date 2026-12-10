@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Error Handling :: Eclipse Scout</title>
+    <link rel="prev" href="object-identifiers.html">
+    <link rel="next" href="url-hints.html">
+    <meta name="generator" content="Antora 3.1.15">
+    <link rel="stylesheet" href="../../../../_/css/site.css">
+    <script>var uiRootPath = '../../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../../../..">Eclipse Scout Docs</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search Docs">
+      		  <label class="filter checkbox">
+            <input type="checkbox" data-facet-filter="component:scout-docs"> In this project
+          </label>
+        </div>
+      </div>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item">
+          <a class="logo" href="https://eclipse.dev/scout/"><img src="../../../26.2/index.html/../../../_/img/eclipse-scout-logo.svg" alt="Eclipse Scout"></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="scout-docs" data-version="27.1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../../index.html">Eclipse Scout</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">Overview</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../getstarted/getstarted.html">Get Started</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scout Classic</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../getstarted/helloscout.html">Hello Scout Classic</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../getstarted/run-as-service.html">Build Scout App and Run as Service</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../getstarted/run-as-docker-container.html">Run as Docker Container</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../getstarted/one-day-tutorial.html">One Day Tutorial</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scout JS</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../getstarted/helloscout-js.html">Hello Scout JS</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../getstarted/helloscout-js-fullstack.html">Hello Scout JS Full Stack</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../getstarted/helloscout-cdn.html">Hello Scout JS with a CDN</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../technical-guide.html">Technical Guide</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Common Concepts</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../common-concepts/platform.html">Platform</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../common-concepts/application.html">Application</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../common-concepts/exception-handling.html">Working with exceptions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../common-concepts/job-manager.html">JobManager</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../common-concepts/run-context.html">RunContext</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../common-concepts/run-monitor.html">RunMonitor</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../common-concepts/security.html">Security</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../common-concepts/smtp-helper.html">SmtpHelper</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../common-concepts/observability.html">Observability</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">User Interface</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="widget.html">Widget</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="object-factory.html">Object Factory</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="form.html">Form</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="form-field.html">Form Field</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="composite-field.html">Composite Field</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="group-box.html">Group Box</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="logical-grid.html">Logical Grid</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="value-field.html">Value Field</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="desktop.html">Desktop</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="outline.html">Outline</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="page.html">Page</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="bookmarks.html">Bookmarks</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="styling.html">Styling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="mobile.html">Mobile Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="extensibility.html">Extensibility</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="texts.html">Texts</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="icons.html">Icons</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="object-identifiers.html">Object Identifiers</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="error-handling.html">Error Handling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="url-hints.html">URL Hints</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ui-callback.html">UI Callbacks</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ui-preferences.html">UI Preferences</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="html-document-parser.html">HTML Document Parser</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="typescript.html">TypeScript Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="build-stack.html">Build Stack</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="browser-support.html">Browser Support</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="widget-reference.html">Widget Reference</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Working with Data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../working-with-data/lookup-call.html">Lookup Call</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../working-with-data/code-type.html">Code Type</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../working-with-data/client-notification.html">Client Notifications</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../working-with-data/ui-notifications.html">UI Notifications</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../working-with-data/data-object.html">Data Objects</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../working-with-data/rest.html">REST</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../working-with-data/jax-ws.html">Webservices with JAX-WS</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../sdk/sdk.html">Scout SDK</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../sdk/sdk-intellij.html">Scout SDK for IntelliJ</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../sdk/sdk-eclipse.html">Scout SDK for Eclipse</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../howtos/how-tos.html">How-Tos</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scout Classic</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../howtos/scout-classic/chart-how-to.html">How to Create a Chart</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../howtos/scout-classic/smart-field-how-to.html">SmartField: How to Apply Colors and Styles From a Lookup Row</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../howtos/scout-classic/js-form-how-to.html">How to open a Scout JS form in a Scout Classic application</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../howtos/scout-classic/js-page-how-to.html">How to Add a Scout JS Page in a Scout Classic Outline</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scout JS</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../howtos/scout-js/chart-how-to.html">How to Create a Chart</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../howtos/scout-js/flip-card-how-to.html">How to Create a Custom Field</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../howtos/scout-js/rest-service-how-to.html">How to Use a REST Service in Scout JS</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../releasenotes/release-notes.html">Release Notes</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../migration/migration-guide.html">Migration Guide</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../migration/promise-migration-guide.html">Native Promises</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Eclipse Scout</span>
+    <span class="version">27.1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../../../26.2/index.html">Eclipse Scout</a>
+      <ul class="versions">
+        <li class="version is-current">
+          <a href="../../index.html">27.1</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../../26.2/index.html">26.2</a>
+        </li>
+        <li class="version">
+          <a href="../../../26.1/index.html">26.1</a>
+        </li>
+        <li class="version">
+          <a href="../../../25.2/index.html">25.2</a>
+        </li>
+        <li class="version">
+          <a href="../../../25.1/index.html">25.1</a>
+        </li>
+        <li class="version">
+          <a href="../../../24.2/index.html">24.2</a>
+        </li>
+        <li class="version">
+          <a href="../../../24.1/index.html">24.1</a>
+        </li>
+        <li class="version">
+          <a href="../../../23.2/index.html">23.2</a>
+        </li>
+        <li class="version">
+          <a href="../../../23.1/index.html">23.1</a>
+        </li>
+        <li class="version">
+          <a href="../../../22/index.html">22</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../26.2/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">Eclipse Scout</a></li>
+    <li><a href="../technical-guide.html">Technical Guide</a></li>
+    <li>User Interface</li>
+    <li><a href="error-handling.html">Error Handling</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">27.1</button>
+  <div class="version-menu">
+    <a class="version is-current" href="error-handling.html">27.1</a>
+    <a class="version is-missing" href="../../../26.2/index.html">26.2</a>
+    <a class="version is-missing" href="../../../26.1/index.html">26.1</a>
+    <a class="version is-missing" href="../../../25.2/index.html">25.2</a>
+    <a class="version is-missing" href="../../../25.1/index.html">25.1</a>
+    <a class="version is-missing" href="../../../24.2/index.html">24.2</a>
+    <a class="version is-missing" href="../../../24.1/index.html">24.1</a>
+    <a class="version is-missing" href="../../../23.2/index.html">23.2</a>
+    <a class="version is-missing" href="../../../23.1/index.html">23.1</a>
+    <a class="version is-missing" href="../../../22/index.html">22</a>
+  </div>
+</div>
+  <div class="edit-this-page"><a href="https://github.com/eclipse-scout/scout.docs/edit/releases/27.1/docs/modules/technical-guide/pages/user-interface/error-handling.adoc">Edit this Page</a></div>
+  </div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Error Handling</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+This document is referring to an upcoming Scout release. Please click <a href="#26.2@user-interface/error-handling.adoc" class="xref unresolved">here</a> for the current version.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Scout JS handles errors globally.
+An error that is not caught, whether it is thrown by synchronous code or is the reason of a rejected promise, is passed to the <code>ErrorHandler</code> of the app.
+The <code>ErrorHandler</code> logs the error and informs the user.
+In most cases, application code therefore doesn&#8217;t need to handle errors itself.
+Catch an error only if you can react to it in a meaningful way.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="global-error-handling"><a class="anchor" href="#global-error-handling"></a>Global Error Handling</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>On startup, the <code>App</code> creates an <code>ErrorHandler</code> (<code>App.get().errorHandler</code>) and installs two global listeners:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>window.onerror</code></dt>
+<dd>
+<p>Called for errors thrown by synchronous code that are not caught, e.g. in an event listener or a <code>setTimeout</code> callback.
+The error is always shown as a fatal error.</p>
+</dd>
+<dt class="hdlist1"><code>unhandledrejection</code></dt>
+<dd>
+<p>Called for rejected promises that nobody handles, i.e. no <code>.catch()</code>, <code>.then(_, onRejected)</code> or <code>try/catch</code> around an <code>await</code>.
+The listener calls <code>event.preventDefault()</code>, so the browser doesn&#8217;t log the rejection a second time, and passes the rejection reason to <code>ErrorHandler.handle()</code>.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>Because of the <code>unhandledrejection</code> listener, errors in promise chains are reported the same way as errors in synchronous code.
+Don&#8217;t add a terminal <code>.catch(error =&gt; App.get().errorHandler.handle(error))</code> to a chain just to report the error, the global handler does it anyway.</p>
+</div>
+<div class="listingblock">
+<div class="title">Listing 1. No explicit error handling is required</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ts hljs" data-lang="ts">async onSaveClick() {
+  await this.form.save(); // if save fails, the global handler shows the error
+  this.doSomethingAfterSave();
+}</code></pre>
+</div>
+</div>
+<div class="sect2">
+<h3 id="ignorable-rejections"><a class="anchor" href="#ignorable-rejections"></a>Ignorable Rejections</h3>
+<div class="paragraph">
+<p>Some errors are expected cancellations and are not reported.
+<code>ErrorHandler.isIgnorableError(error)</code> returns <code>true</code> for an <code>AbortError</code>, used to cancel a chain, e.g. by an aborted <code>AbortController</code> (see <code>abortableContext</code>), an aborted <code>AjaxCall</code> or an aborted lookup call.</p>
+</div>
+<div class="paragraph">
+<p>These errors are ignored by <code>ErrorHandler.handle()</code> and by the global handlers, for rejections as well as for errors thrown in synchronous code.
+<code>ErrorHandler.handleOrAbort(error)</code> handles the error like <code>handle()</code>, but returns a promise rejected with the error if it is an <code>AbortError</code>.
+Use it in a <code>.catch()</code> in the middle of a chain, so the following <code>.then()</code> steps are skipped if the chain has been aborted.
+<code>ErrorHandler.isIgnorableRejection(reason)</code> additionally returns <code>true</code> for a rejection without a reason (<code>undefined</code> or <code>null</code>), used for control flow, e.g. the user cancelled an action.</p>
+</div>
+<div class="paragraph">
+<p>Don&#8217;t add local <code>.catch()</code> filters for these reasons.
+To cancel a chain on purpose, reject or throw an <code>AbortError</code>.
+To stop a chain if a widget has been destroyed in the meantime, call <code>widget.throwAbortIfDestroyed()</code> at the start of a <code>.then()</code> step.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-errorhandler"><a class="anchor" href="#the-errorhandler"></a>The ErrorHandler</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>ErrorHandler.handle(error)</code> consists of two steps:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><code>analyzeError(error)</code> creates an <code>ErrorInfo</code> with the message, an error code, the log message, the log level and further details.</p>
+</li>
+<li>
+<p><code>handleErrorInfo(errorInfo)</code> logs and displays the error.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><code>handle()</code> returns a promise that resolves with the <code>ErrorInfo</code> once the error is handled, e.g. after the user closed the message box.</p>
+</div>
+<div class="sect2">
+<h3 id="consumed-errors"><a class="anchor" href="#consumed-errors"></a>Consumed Errors</h3>
+<div class="paragraph">
+<p><code>handleErrorInfo()</code> marks the error as <em>consumed</em> (<code>ErrorHandler.consume(error)</code>) and ignores errors that are already consumed.
+As a result, an error is reported only once, even if it is handled and then rethrown.
+Only objects can be marked as consumed, primitives like a thrown string are always handled.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="explicit-error-handling"><a class="anchor" href="#explicit-error-handling"></a>Explicit Error Handling</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Catch an error if the code can recover from it, or if the user should see a specific message instead of the default one.</p>
+</div>
+<div class="sect2">
+<h3 id="recovering-from-an-error"><a class="anchor" href="#recovering-from-an-error"></a>Recovering from an Error</h3>
+<div class="paragraph">
+<p>If the code handles the error completely, catch it and don&#8217;t rethrow it.
+The error never reaches the global handler.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ts hljs" data-lang="ts">try {
+  data = await this._loadOptionalData();
+} catch (error) {
+  data = this._defaultData(); // optional data -&gt; continue with defaults
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Only do this for errors you expect.
+An empty <code>catch</code> that swallows every error hides bugs.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="custom-error-message"><a class="anchor" href="#custom-error-message"></a>Custom Error Message</h3>
+<div class="paragraph">
+<p>To show a custom message instead of the default message box, mark the error as consumed and rethrow it.
+The global handler then ignores the error, but callers still see the rejection and can react to it (e.g. a form stays open).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ts hljs" data-lang="ts">try {
+  await this._loadPerson(personId);
+} catch (error) {
+  if (error instanceof AjaxError &amp;&amp; error.jqXHR?.status === 404) {
+    ErrorHandler.consume(error); // the message box below replaces the default error message box
+    MessageBoxes.createOk(this).withBody(this.session.text('RecordNotFound')).buildAndOpen();
+  }
+  throw error;
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Rethrow the <em>same</em> error.
+A new error is not consumed and would be reported again.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="reporting-an-error-explicitly"><a class="anchor" href="#reporting-an-error-explicitly"></a>Reporting an Error Explicitly</h3>
+<div class="paragraph">
+<p>If an error must be reported but the chain needs to continue, e.g. if one item of a batch fails, pass it to the <code>ErrorHandler</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ts hljs" data-lang="ts">for (const item of items) {
+  try {
+    await this._process(item);
+  } catch (error) {
+    await App.get().errorHandler.handle(error); // show the error, then continue with the next item
+  }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To change how an error is displayed, analyze it first and adjust the <code>ErrorInfo</code> before handling it:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ts hljs" data-lang="ts">const errorHandler = App.get().errorHandler;
+const errorInfo = await errorHandler.analyzeError(error);
+await errorHandler.handleErrorInfo({...errorInfo, showAsFatalError: true});</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>errorHandler.errorInfoToStatus(session, errorInfo)</code> converts an <code>ErrorInfo</code> into a <code>Status</code>, e.g. to show the error in a field instead of a message box.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="forms"><a class="anchor" href="#forms"></a>Forms</h3>
+<div class="paragraph">
+<p><code>Form.load()</code>, <code>save()</code>, <code>ok()</code> and <code>validate()</code> reject if an error occurs, and the global handler reports the error if nobody handles it.
+By default, the form is closed if loading fails.</p>
+</div>
+<div class="paragraph">
+<p>To handle such errors in a form, either listen for the <code>error</code> event, which provides the <code>phase</code> (<code>load</code>, <code>postLoad</code>, <code>save</code> or <code>validate</code>) and the <code>error</code>, or override <code>_handleLoadError()</code>, <code>_handlePostLoadError()</code>, <code>_handleSaveError()</code> or <code>_handleValidateError()</code>.
+If a listener calls <code>event.preventDefault()</code>, the error is not rethrown, the promise resolves and the form is not closed.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="customizing-the-errorhandler"><a class="anchor" href="#customizing-the-errorhandler"></a>Customizing the ErrorHandler</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Like any Scout object, the <code>ErrorHandler</code> can be replaced using the <a href="object-factory.html" class="xref page">Object Factory</a>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ts hljs" data-lang="ts">export class CustomErrorHandler extends ErrorHandler {
+  override isIgnorableError(error: any): boolean {
+    return super.isIgnorableError(error) || error instanceof MyCancellation;
+  }
+}
+
+scout.addObjectFactories({
+  'ErrorHandler': () =&gt; new CustomErrorHandler()
+});</code></pre>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="object-identifiers.html">Object Identifiers</a></span>
+  <span class="next"><a href="url-hints.html">URL Hints</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using Antora.</p>
+</footer>
+<script id="site-script" src="../../../../_/js/site.js" data-ui-root-path="../../../../_"></script>
+<script async src="../../../../_/js/vendor/highlight.js"></script>
+<script src="../../../../_/js/vendor/lunr.js"></script>
+<script src="../../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../../.." data-snippet-length="100" data-stylesheet="../../../../_/css/search.css"></script>
+<script async src="../../../../search-index.js"></script>
+  </body>
+</html>
