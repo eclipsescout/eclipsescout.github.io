@@ -1314,6 +1314,23 @@ However, these are actually internal methods, and it is very unlikely that your 
 </div>
 </div>
 </div>
+<div class="sect1">
+<h2 id="maven-master-mockito-loaded-as-java-agent-for-tests"><a class="anchor" href="#maven-master-mockito-loaded-as-java-agent-for-tests"></a>Maven Master: Mockito Loaded as Java Agent for Tests</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Since Java 21, dynamically loading agents prints a warning (JEP 451), which Mockito does by default.
+The Maven master therefore loads Mockito as Java agent (<code>-javaagent</code>) for unit and integration tests of all modules that depend (directly or transitively) on <code>mockito-core</code>.</p>
+</div>
+<div class="paragraph">
+<p>If you have configured Mockito as Java agent yourself (e.g. in the <code>argLine</code> of the Surefire or Failsafe plugin), remove this configuration.</p>
+</div>
+<div class="paragraph">
+<p>The property <code>master_test_debugArgLine</code> is now empty by default and only set by the <code>debug</code> profile (activated with <code>-DdebugTests</code>).
+If you have overridden <code>master_test_debugArgLine</code> in your project, it is now used for every test run, even without <code>-DdebugTests</code>.
+Remove the override and use <code>master_test_remoteDebugPort</code> to change the debug port, or move the override into a profile that is activated by the <code>debugTests</code> property.</p>
+</div>
+</div>
+</div>
 <nav class="pagination">
   <span class="prev"><a href="../releasenotes/release-notes.html">Release Notes</a></span>
   <span class="next"><a href="promise-migration-guide.html">Native Promises</a></span>
