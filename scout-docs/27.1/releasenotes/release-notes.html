@@ -487,7 +487,7 @@ The filter is registered by default through <code>UiServletContributors</code> f
 </div>
 </div>
 <div class="sect1">
-<h2 id="support-for-placeholders"><a class="anchor" href="#support-for-placeholders"></a>Support for placeholders</h2>
+<h2 id="support-for-placeholders"><a class="anchor" href="#support-for-placeholders"></a>Support for Placeholders</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>Form fields can now be configured with placeholder text.
@@ -535,7 +535,7 @@ If supported by the field type, the configured text is displayed when the field 
 </ul>
 </div>
 <div class="paragraph">
-<p>Furthermore, the value of the <code>@typeName</code> decorator can now refer to a class constant, e.g. <code>@typeName(MyDo.TYPE_NAME)</code>.</p>
+<p>Furthermore, the value of the <code>@typeName</code> decorator can now refer to imported constants and to properties of constant objects, e.g. <code>@typeName(TYPE_NAMES.MY_DO)</code>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -622,6 +622,9 @@ The new <code>AbstractLookupRestrictionDo</code> allows to create typed lookup r
 <h3 id="further-improvements"><a class="anchor" href="#further-improvements"></a>Further Improvements</h3>
 <div class="ulist">
 <ul>
+<li>
+<p><code>@typeName</code> no longer creates a subclass of the data object class: the class keeps its identity, and the type name is stored as metadata of the class.</p>
+</li>
 <li>
 <p>The <code>_typeVersion</code> attribute is retained by default when deserializing, so a data object can be sent back to the Java backend unchanged.</p>
 </li>
@@ -745,6 +748,198 @@ Use it in asynchronous code to stop a promise chain before accessing a widget th
 </div>
 <div class="paragraph">
 <p>For details, see <a href="../technical-guide/user-interface/error-handling.html" class="xref page">Error Handling</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="javascript-build-stack-changes"><a class="anchor" href="#javascript-build-stack-changes"></a>JavaScript Build Stack Changes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The JavaScript build toolchain has been modernized, resulting in significantly faster builds and lower overall memory consumption.
+The biggest performance improvements come from migrating from webpack to Rspack and upgrading to TypeScript 7.1.</p>
+</div>
+<div class="paragraph">
+<p>In addition, we replaced the deprecated karma-test-runner with jasmine-browser-runner and further improved test execution times by running tests in parallel across multiple Chrome instances.</p>
+</div>
+<div class="paragraph">
+<p>The release tooling generates pnpm overrides in a new format, which it migrates automatically.</p>
+</div>
+<div class="paragraph">
+<p>See the next sections and the <a href="../migration/migration-guide.html#build-stack" class="xref page">migration guide</a> for more details.</p>
+</div>
+<div class="sect2">
+<h3 id="node-26"><a class="anchor" href="#node-26"></a>Node.js 26 and pnpm 12</h3>
+<div class="paragraph">
+<p>The build of Scout JS now requires Node.js 26.14.0 and pnpm 12.25.1 or newer.
+To upgrade your application, see the <a href="../migration/migration-guide.html#build-requirements" class="xref page">Migration Guide</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="eslint-10"><a class="anchor" href="#eslint-10"></a>ESLint 10</h3>
+<div class="paragraph">
+<p>Scout now uses ESLint 10 to analyze JavaScript and TypeScript code.
+The shareable config <code>@eclipse-scout/eslint-config</code> has been updated accordingly.
+To upgrade your application, see the <a href="../migration/migration-guide.html#eslint-10" class="xref page">Migration Guide</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="typescript-7"><a class="anchor" href="#typescript-7"></a>TypeScript 7.1</h3>
+<div class="paragraph">
+<p>Scout now uses TypeScript 7.1, the new native TypeScript compiler. It checks the types considerably faster than the old TypeScript 5.
+To upgrade your application, see the <a href="../migration/migration-guide.html#typescript-7" class="xref page">Migration Guide</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="ecmascript-2023"><a class="anchor" href="#ecmascript-2023"></a>ECMAScript 2023</h3>
+<div class="paragraph">
+<p>The full ECMAScript 2023 feature set can now be used, e.g. <code>Array.prototype.findLast()</code>, <code>toSorted()</code>, <code>toReversed()</code>, <code>toSpliced()</code> and <code>with()</code>.
+The <code>lib</code> of <code>@eclipse-scout/tsconfig</code> has been raised from <code>ES2022</code> to <code>ES2023</code>.</p>
+</div>
+<div class="paragraph">
+<p>The minimum supported browser versions have been raised accordingly:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Mozilla Firefox &gt;= 146</p>
+</li>
+<li>
+<p>Chromium (like Google Chrome, Microsoft Edge, Brave or Opera) &gt;= 110</p>
+</li>
+<li>
+<p>Apple Safari &gt;= 16.4 (iOS &gt;= 16.4)</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>As all supported browsers natively support ES2023, Babel has been removed from the build:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>TypeScript code is transpiled by swc with ES2023 as target. Accordingly, the <code>target</code> of <code>@eclipse-scout/tsconfig</code> has been changed from <code>ESNext</code> to <code>ES2023</code>.</p>
+</li>
+<li>
+<p>JavaScript files are no longer transpiled so developers still using JavaScript are encouraged to switch to TypeScript now. Otherwise, they have to ensure browser compatibility themselves.
+Build configurations which reference <code>babel-loader</code> (e.g. to adjust its rules) need to be adjusted.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For details, see <a href="../technical-guide/user-interface/browser-support.html" class="xref page">Browser Support</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="rspack-build"><a class="anchor" href="#rspack-build"></a>Rspack Build</h3>
+<div class="paragraph">
+<p>The build of <code>@eclipse-scout/cli</code> now uses <a href="https://rspack.rs">Rspack</a> 2.3, a bundler written in Rust providing the API of webpack:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>TypeScript is transpiled by the built-in swc loader of Rspack.
+The types are checked by the TypeScript compiler in parallel to the bundling.
+It also emits the declarations of libraries if the types are checked (not by default in production builds), except in watch mode.</p>
+</li>
+<li>
+<p>CSS: The CSS compiled by <code>less-loader</code> is processed and extracted by Rspack itself (native CSS).
+<code>css-loader</code> and <code>mini-css-extract-plugin</code> are no longer used.</p>
+</li>
+<li>
+<p>Static resources are copied by <code>CopyRspackPlugin</code>, JavaScript and CSS are minified by swc and Lightning CSS.</p>
+</li>
+<li>
+<p>The attribute data types of data objects are collected by a loader based on the new API of TypeScript 7.</p>
+</li>
+<li>
+<p>The CycloneDX SBOM of production builds is created by the new <code>CycloneDxRspackPlugin</code> of <code>@eclipse-scout/cli</code>.
+It is written to <code>target/cyclonedx/bom.json</code> of the module, outside the output folder, so it is no longer part of the npm package.
+Libraries now get an SBOM as well: it contains the packages of their externals and their runtime dependencies.
+For details, see <a href="../technical-guide/user-interface/build-stack.html#sbom" class="xref page">Software Bill of Materials (SBOM)</a>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Furthermore, <code>fork-ts-checker-notifier-webpack-plugin</code> has been removed, so no desktop notification is shown anymore if the type check fails in watch mode.
+The errors are still printed to the console.</p>
+</div>
+<div class="paragraph">
+<p>To migrate custom build configurations, see the <a href="../migration/migration-guide.html#rspack-build" class="xref page">Migration Guide</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="scout-overrides"><a class="anchor" href="#scout-overrides"></a>Improved Scout Overrides in pnpm-workspace.yaml</h3>
+<div class="paragraph">
+<p>The overrides pinning the transitive dependencies, which are generated by the <code>install</code> command of <code>@eclipse-scout/releng</code>, have been improved:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The overrides are written directly into the <code>overrides</code> of the <code>pnpm-workspace.yaml</code>, between two marker comments.
+Overrides outside the markers (e.g. written manually or by <code>pnpm audit --fix</code>) are kept.</p>
+</li>
+<li>
+<p>Peer dependencies get overrides with parent only, which prevents unmet peer dependencies.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Existing <code>pnpm-workspace.yaml</code> files are migrated automatically by the next local <code>install</code> (update mode <code>required</code> or <code>all</code>).
+For details, see the <a href="../migration/migration-guide.html#scout-overrides" class="xref page">Migration Guide</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="jasmine-browser-runner"><a class="anchor" href="#jasmine-browser-runner"></a>jasmine-browser-runner Replaces Karma</h3>
+<div class="paragraph">
+<p>Karma has reached its end of life and has been replaced by <a href="https://github.com/jasmine/jasmine-browser-runner">jasmine-browser-runner</a>.
+The specs are executed in Chrome or another Chromium based browser, which is started directly without a WebDriver.
+At the same time, Jasmine has been updated to version 7.
+The commands <code>test-server:start</code>, <code>test-server:stop</code> and <code>test:ci</code> of <code>@eclipse-scout/cli</code> stay the same.</p>
+</div>
+<div class="paragraph">
+<p>The unmaintained library <code>jasmine-jquery</code>, which is not compatible with Jasmine 7, has been removed.
+<code>@eclipse-scout/core/testing</code> now provides replacements for its fixtures (<code>setFixtures</code>, <code>sandbox</code>) and its matchers (e.g. <code>toHaveClass</code>, <code>toBeVisible</code> or <code>toHaveText</code>).</p>
+</div>
+<div class="paragraph">
+<p>For details, see <a href="../technical-guide/user-interface/build-stack.html#test-configuration" class="xref page">Test Configuration</a>.
+To migrate your specs and test configurations, see the <a href="../migration/migration-guide.html#karma-replaced" class="xref page">Migration Guide</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="parallel-unit-tests"><a class="anchor" href="#parallel-unit-tests"></a>Parallel Unit Tests</h3>
+<div class="paragraph">
+<p><code>test:ci</code> of <code>@eclipse-scout/cli</code> now runs the specs in several Chrome instances in parallel, each running a part of the top-level suites.
+By default, it uses one instance per two CPUs, limited by the free memory and to at most 4.</p>
+</div>
+<div class="paragraph">
+<p>For details, see <a href="../technical-guide/user-interface/build-stack.html#parallel-tests" class="xref page">Parallel Execution</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="jquery-4"><a class="anchor" href="#jquery-4"></a>jQuery 4</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Scout JS now uses jQuery 4.1.0.
+jQuery 4 drops support for old browsers, removes deprecated APIs (e.g. <code>$.isArray</code>, <code>$.trim</code> or <code>$.parseJSON</code>) and is smaller and faster.
+Furthermore, properties holding a jQuery object now consistently start with <code>$</code>.</p>
+</div>
+<div class="paragraph">
+<p>To upgrade your application, see the <a href="../migration/migration-guide.html#jquery-4" class="xref page">Migration Guide</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="standard-decorators"><a class="anchor" href="#standard-decorators"></a>Standard Decorators (Scout JS)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Scout now uses the standard ECMAScript decorators including decorator metadata instead of the experimental legacy TypeScript decorators.
+The decorators of Scout (e.g. <code>@typeName</code> and <code>@objectFactoryHints</code>) store their values in the metadata of the class (<code>Symbol.metadata</code>).
+<code>reflect-metadata</code> is no longer a dependency of <code>@eclipse-scout/core</code>.</p>
+</div>
+<div class="paragraph">
+<p>To upgrade your application, see the <a href="../migration/migration-guide.html#standard-decorators" class="xref page">Migration Guide</a>.</p>
 </div>
 </div>
 </div>

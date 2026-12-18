@@ -464,7 +464,7 @@ We will start by getting the application running and then take a look at the cod
 <h2 id="prerequisites"><a class="anchor" href="#prerequisites"></a>Prerequisites</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Make sure you have <a href="https://nodejs.org/dist/latest-v24.x/">Node.js 24</a> installed.</p>
+<p>Make sure you have <a href="https://nodejs.org/dist/latest-v26.x/">Node.js 26</a> installed.</p>
 </div>
 </div>
 </div>
@@ -553,7 +553,7 @@ Use <code>npm run build:dev:watch</code> to have these files automatically updat
 <p>Use the same or start a new terminal in the main folder and execute <code><strong>npm run serve</strong></code>.</p>
 </div>
 <div class="paragraph">
-<p>This starts a little development server and opens the URL <code><a href="http://127.0.0.1:8080/" class="bare">http://127.0.0.1:8080/</a></code> in your default browser.
+<p>This starts a little development server and opens the URL <code><a href="http://localhost:8080/" class="bare">http://localhost:8080/</a></code> in your default browser.
 The server has live reload capability, that is, as soon as files in the <code>dist</code> folder change,
 the browser tab will reload automatically.</p>
 </div>
@@ -572,8 +572,8 @@ Also check out how the layout changes when you narrow the browser window
 </div>
 <div class="paragraph">
 <p>In the main folder there are files containing information for the build, e.g. dependencies and entry points.
-In the subfolder <code>res/</code> there are static resources that are just copied to <code>dist/</code> in the build.
-And in the subfolder <code>src/</code> you find the source files that are transformed and bundled by webpack.</p>
+In the subfolder <code>res/</code> there are static resources that the build copies to <code>dist/</code>.
+In the subfolder <code>src/</code> you find the source files that are optimized and bundled by the build.</p>
 </div>
 <div class="sect2">
 <h3 id="build-information"><a class="anchor" href="#build-information"></a>Build Information</h3>
@@ -589,15 +589,15 @@ And in the subfolder <code>src/</code> you find the source files that are transf
   "scripts": {
     "build:dev": "scout-scripts build:dev",
     "build:dev:watch": "scout-scripts build:dev:watch",
-    "serve": "live-server --mount=/:dist"
+    "serve": "wds --root-dir dist --watch --open --port 8080"
   },
   "devDependencies": {
-    "@eclipse-scout/cli": "^25.1.3",
-    "@eclipse-scout/tsconfig": "^25.1.3",
-    "live-server": "^1.2.2"
+    "@eclipse-scout/cli": "^27.1.0",
+    "@eclipse-scout/tsconfig": "^27.1.0",
+    "@web/dev-server": "^1.0.2"
   },
   "dependencies": {
-    "@eclipse-scout/core": "^25.1.3"
+    "@eclipse-scout/core": "^27.1.0"
   }
 }</code></pre>
 </div>
@@ -624,19 +624,22 @@ see the official documentation on Node.js:
 <div class="sect3">
 <h4 id="tsconfig"><a class="anchor" href="#tsconfig"></a>tsconfig</h4>
 <div class="paragraph">
-<p>The tsconfig.json file configures the TypeScript compiler. It extends a default config from Scout and specifies output dir and the directories that contain TypeScript files. For more details on tsconfig see the <a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html">TypeScript documentation</a>.</p>
+<p>The tsconfig.json file configures the TypeScript compiler.
+It extends a default config from Scout and specifies the directories that contain TypeScript files.
+For more details on tsconfig see the <a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html">TypeScript documentation</a>.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="webpack"><a class="anchor" href="#webpack"></a>webpack</h4>
+<h4 id="build"><a class="anchor" href="#build"></a>Build</h4>
 <div class="paragraph">
 <p>As defined in <code>package.json</code>, the script <code>build:dev</code> executes <code>scout-scripts build:dev</code>.
 <code>scout-scripts</code> is a command provided by the <code>@eclipse-scout/cli</code> module.
-With the <code>build:dev</code> argument, this command uses webpack to transform and bundle the source files
+With the <code>build:dev</code> argument, this command uses <a href="https://rspack.rs/">Rspack</a> to transform and bundle the source files
 and write the results to the <code>dist</code> folder.</p>
 </div>
 <div class="paragraph">
-<p>Scout provides a default webpack configuration which we use and adjust as follows.</p>
+<p>Scout provides a default build configuration which we use and adjust as follows.
+The file is called <code>webpack.config.js</code> because Rspack accepts the configuration format of webpack.</p>
 </div>
 <div class="listingblock">
 <div class="title">Listing 3. webpack.config.js</div>

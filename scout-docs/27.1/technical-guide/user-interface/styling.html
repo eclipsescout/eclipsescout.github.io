@@ -564,7 +564,7 @@ If you are writing a custom widget without overriding default Scout rules there 
 <p>In Scout JS you do the same thing by calling the method <code>Desktop#setTheme(name)</code>.</p>
 </div>
 <div class="paragraph">
-<p>If you have multiple themes and you want to start with a defined theme by default, you can set a property in the <code>config.properties</code> file on the Scout UI server. In the following example the theme <em>rainbow</em> will be activated, which means the Scout application tries to load the CSS file <code>myapp-theme-rainbow.css</code> on start-up:</p>
+<p>If you have multiple themes, and you want to start with a defined theme by default, you can set a property in the <code>config.properties</code> file on the Scout UI server. In the following example the theme <em>rainbow</em> will be activated, which means the Scout application tries to load the CSS file <code>myapp-theme-rainbow.css</code> on start-up:</p>
 </div>
 <div class="literalblock">
 <div class="title">config.properties</div>
@@ -573,7 +573,7 @@ If you are writing a custom widget without overriding default Scout rules there 
 </div>
 </div>
 <div class="paragraph">
-<p>Note that Scout only provides an API to switch between themes. If the user of your Scout application should switch between various themes, your application must provide an UI element to do that. Scout provides no standard UI element for that. However, the Widgets apps for <a href="https://scout.bsi-software.com/widgets/">Scout Classic</a> and <a href="https://scout.bsi-software.com/jswidgets/">Scout JS</a> give you an idea of how you could implement that feature.</p>
+<p>Note that Scout only provides an API to switch between themes. If the user of your Scout application should switch between various themes, your application must provide a UI element to do that. Scout provides no standard UI element for that. However, the Widgets apps for <a href="https://scout.bsi-software.com/widgets/">Scout Classic</a> and <a href="https://scout.bsi-software.com/jswidgets/">Scout JS</a> give you an idea of how you could implement that feature.</p>
 </div>
 <div class="paragraph">
 <p>You have two options to customize CSS styles in your Scout project:</p>
@@ -658,7 +658,7 @@ This is what happens on line 2: <code>colors-dark.less</code> overrides some var
 <div class="sect2">
 <h3 id="build-and-runtime"><a class="anchor" href="#build-and-runtime"></a>Build and Runtime</h3>
 <div class="paragraph">
-<p>Scout uses Webpack to run the LESS parser and build the CSS themes.
+<p>Scout uses Rspack to run the LESS parser and build the CSS themes.
 Your application needs at least one default theme.
 The Scout archetype adds this theme to your <code>webpack.config.js</code>.
 If your application needs to work with multiple themes you must add them to the list of config entries.

@@ -426,7 +426,13 @@ This document is referring to an upcoming Scout release. Please click <a href=".
 </table>
 </div>
 <div class="paragraph">
-<p>JavaScript and CSS assets of a typical Scout application are built by  <a href="https://webpack.js.org/">Webpack</a> using <a href="https://pnpm.io/">pnpm</a> and <a href="https://nodejs.org/">Node.js</a>. In order to make the building as easy as possible for you, there is a <a href="https://www.npmjs.com/package/@eclipse-scout/cli">CLI</a> module available. That module contains a default webpack and karma configuration and several build scripts you can use. The goal is to reduce the time you need to set up your build to a minimum. If you have created your Scout project using a Scout archetype, it should all be already setup for you. Nevertheless, you will get to a point where it is important to know how the building works in detail and how the several build tools are wired together. If you are there, this chapter should help you out.</p>
+<p>JavaScript and CSS assets of a typical Scout application are built by <a href="https://rspack.rs/">Rspack</a> using <a href="https://pnpm.io/">pnpm</a> and <a href="https://nodejs.org/">Node.js</a>.
+Rspack is a bundler written in Rust which provides the API of webpack.
+In order to make the building as easy as possible for you, there is a <a href="https://www.npmjs.com/package/@eclipse-scout/cli">CLI</a> module available.
+That module contains a default build and test configuration and several build scripts you can use.
+The goal is to reduce the time you need to set up your build to a minimum.
+If you have created your Scout project using a Scout archetype, it is all setup for you.
+Nevertheless, you will get to a point where it is important to know how the building works in detail and how the several build tools are wired together. If you are there, this chapter should help you out.</p>
 </div>
 </div>
 </div>
@@ -440,12 +446,16 @@ This document is referring to an upcoming Scout release. Please click <a href=".
 <p>This setup gives you the possibility to easier integrate and update 3rd party JavaScript frameworks available in the huge <a href="https://www.npmjs.com/">npmjs registry</a>.</p>
 </div>
 <div class="paragraph">
-<p>Scout itself is also published to that registry and will therefore be downloaded automatically once you execute <code>pnpm install</code>, as long as your <code>package.json</code> contains a Scout dependency. You will recognize a Scout module based on its name: all official Scout modules are published using the scope <code>@eclipse-scout</code>. The most important one is <a href="https://www.npmjs.com/package/@eclipse-scout/core">@eclipse-scout/core</a> which contains the core runtime functionality. Other modules are <a href="https://www.npmjs.com/package/@eclipse-scout/cli">@eclipse-scout/cli</a> for the building support, <a href="https://www.npmjs.com/package/@eclipse-scout/eslint-config">@eclipse-scout/eslint-config</a> for our ESLint rules, or <a href="https://www.npmjs.com/package/@eclipse-scout/karma-jasmine-scout">@eclipse-scout/karma-jasmine-scout</a> for enhanced testing support.</p>
+<p>Scout itself is also published to that registry and will therefore be downloaded automatically once you execute <code>pnpm install</code>, as long as your <code>package.json</code> contains a Scout dependency.
+You will recognize a Scout module based on its name: all official Scout modules are published using the scope <code>@eclipse-scout</code>.
+The most important one is <a href="https://www.npmjs.com/package/@eclipse-scout/core">@eclipse-scout/core</a> which contains the core runtime functionality.
+Other modules are <a href="https://www.npmjs.com/package/@eclipse-scout/cli">@eclipse-scout/cli</a> for the building and testing support, or <a href="https://www.npmjs.com/package/@eclipse-scout/eslint-config">@eclipse-scout/eslint-config</a> for our ESLint rules.</p>
 </div>
 <div class="sect2">
 <h3 id="node-dependency-resolution"><a class="anchor" href="#node-dependency-resolution"></a>Dependency Resolution</h3>
 <div class="paragraph">
-<p><a href="https://pnpm.io/">Pnpm</a> takes care to link all dependencies declared in a <code>package.json</code> file to a <code>node_modules</code> directory next to it. If it is a 3rd party dependency, it is downloaded to a local store before.</p>
+<p><a href="https://pnpm.io/">Pnpm</a> takes care to link all dependencies declared in a <code>package.json</code> file to a <code>node_modules</code> directory next to it.
+If it is a 3rd party dependency, it is downloaded to a local store before.</p>
 </div>
 <div class="paragraph">
 <p>The dependency version to use is part of the dependency declaration in the <code>package.json</code> and follows the <a href="https://semver.org/">SemVer</a> specification.
@@ -455,12 +465,13 @@ When a dependency is installed, pnpm decides which version to use based on the d
 <div class="paragraph">
 <p>Using ranged versions has the benefit that you automatically get newer versions e.g. including bugfixes without changing anything in your dependency declarations.
 On the other hand you also get regressions automatically, and it may prevent reproducible build outputs.
-Furthermore, it increases the risk of supply chain attacks, where an attacker compromises an npm account and publishes a malicious package that will be downloaded automatically.</p>
+Furthermore, it increases the risk of supply chain attacks, where an attacker compromises a npm account and publishes a malicious package that will be downloaded automatically.</p>
 </div>
 <div class="paragraph">
 <p>To address these issues, Scout 26.2 or newer locks most of the ranged dependencies to a fixed version by default.
 Excluded are <code>snapshot</code> dependencies which should always point to the newest available snapshot version.
-These <code>snapshot</code> dependencies are the reason Scout cannot use pnpm&#8217;s default locking mechanism based on a <code>pnpm-lock.yaml</code> file. The lock file always pins the entire dependency tree, whereas snapshot dependencies must not be locked.</p>
+These <code>snapshot</code> dependencies are the reason Scout cannot use pnpm&#8217;s default locking mechanism based on a <code>pnpm-lock.yaml</code> file.
+The lock file always pins the entire dependency tree, whereas snapshot dependencies must not be locked.</p>
 </div>
 <div class="paragraph">
 <p>Instead, the locked versions are written to the <a href="https://pnpm.io/settings#overrides">pnpm overrides</a> in the <code>pnpm-workspace.yaml</code> file.
@@ -469,23 +480,77 @@ The Maven build scripts only use the available overrides and therefore exactly u
 The generated overrides contain all dependencies and transitive dependencies that are declared using a ranged non-snapshot version.</p>
 </div>
 <div class="paragraph">
-<p>While the exact version in the overrides depends on the available versions at the time you execute the install script, the following examples give an idea how the overrides are generated:</p>
+<p>The generated overrides are written into the <code>overrides</code> of each <code>pnpm-workspace.yaml</code>, between two marker comments:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">overrides:
+  # manual overrides, not touched by the generator
+  foo: 1.2.3
+  # &gt;&gt;&gt; generated by @eclipse-scout/releng, do not edit until the end marker
+  "@eclipse-scout/core@27.1.16": 27.1.16
+  pck-b&gt;@eclipse-scout/core@26.2.20: 26.2.20
+  # &lt;&lt;&lt; end of generated overrides</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Each generated override has the pinned version as version selector of the dependency (e.g. <code>@eclipse-scout/core@27.1.16</code>).
+pnpm applies such an override only to dependencies whose declared range includes this version.
+So the override pins the version wherever it is compatible, but does not force it on a package requiring another version:
+a dependency whose range was changed in a <code>package.json</code>, or a package updated to a new version with other ranges for its own dependencies, is resolved anew, and the next <code>install</code> pins the newly resolved version.</p>
+</div>
+<div class="paragraph">
+<p>While the exact version in the overrides depends on the available versions at the time you execute the <code>install</code> script, the following examples give an idea how the overrides are generated:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>Declaring a dependency <code>"@eclipse-scout/core": "26.1.16"</code> will result in no override as the version is already fixed.</p>
+<p>Declaring a dependency <code>"@eclipse-scout/core": "27.1.16"</code> will result in no override as the version is already fixed.</p>
 </li>
 <li>
-<p>Declaring a dependency using a ranged version like <code>"@eclipse-scout/core": "~26.1.0"</code> will result in an override like <code>"@eclipse-scout/core": 26.1.16</code>.</p>
+<p>Declaring a dependency using a ranged version like <code>"@eclipse-scout/core": "~27.1.0"</code> will result in an override like <code>"@eclipse-scout/core@27.1.16": 27.1.16</code>.</p>
 </li>
 <li>
-<p>Declaring the same dependency in different packages using different ranges like <code>"@eclipse-scout/core": "~26.1.0"</code> in <code>pck-a</code> and <code>"@eclipse-scout/core": "&gt;=25.2.0 &lt;26.1.0"</code> in <code>pck-b</code> will result in overrides like <code>"@eclipse-scout/core": 26.1.16</code> and <code>pck-b&gt;@eclipse-scout/core: 25.2.20</code>.</p>
+<p>Declaring the same dependency in different packages using different ranges like <code>"@eclipse-scout/core": "~27.1.0"</code> in <code>pck-a</code> and <code>"@eclipse-scout/core": "&gt;=26.2.0 &lt;27.1.0"</code> in <code>pck-b</code> will result in overrides like <code>"@eclipse-scout/core@27.1.16": 27.1.16</code> and <code>pck-b&gt;@eclipse-scout/core@26.2.20: 26.2.20</code>.</p>
 </li>
 <li>
-<p>Declaring a dependency using a snapshot version like <code>"@eclipse-scout/core": "&gt;=26.2.0-snapshot &lt;26.2.0"</code> will result in no override as snapshot versions will not be fixed.</p>
+<p>Declaring a dependency using a snapshot version like <code>"@eclipse-scout/core": "&gt;=27.1.0-snapshot &lt;27.1.0"</code> will result in no override as snapshot versions will not be fixed.</p>
+</li>
+<li>
+<p>A dependency used as peer dependency by an installed package gets overrides with parent only (e.g. <code>pck-a&gt;@eclipse-scout/core@27.1.16</code>), also if it is installed in a single version.
+An override without parent would also replace the peer ranges of the packages using it and cause unmet peer dependencies.</p>
+</li>
+<li>
+<p>Overrides of npm aliases (<code>npm:&lt;name&gt;@&lt;version&gt;</code>) have no version selector, as pnpm does not match a version selector with a dependency declared as npm alias.</p>
 </li>
 </ul>
+</div>
+<div class="paragraph">
+<p>Only the entries between the markers are replaced by the generator:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Overrides outside the markers (e.g. written manually or by <code>pnpm audit --fix</code>) are kept.
+No override is generated for the same parent and dependency as a manual override, regardless of the versions in the selectors.
+E.g. the manual override <code>lodash: 4.17.20</code> prevents the generated <code>lodash@4.17.21</code>.</p>
+</li>
+<li>
+<p>Do not edit the entries between the markers. They are overwritten by the next <code>install</code>.</p>
+</li>
+<li>
+<p>If the markers are missing, they are added at the end of the <code>overrides</code>. Do not remove only one of them: the generator fails if a marker is missing or duplicated.</p>
+</li>
+<li>
+<p>A <code>pnpm-workspace.yaml</code> using the format of Scout 26.2 (a <code>scout.overrides</code> block merged into the <code>overrides</code> using <code>&lt;&lt;: *scout-overrides</code>) is migrated automatically by the next <code>install</code> with the update mode <code>required</code> or <code>all</code> (not by <code>snapshots</code>, which the Maven build uses): the <code>scout</code> block and the merge key are removed and the generated overrides are written between the markers.
+Commit the migrated <code>pnpm-workspace.yaml</code> afterward.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>pnpm does not distinguish manual from generated overrides, but applies the most specific override to a dependency: overrides with a parent (<code>&lt;parent&gt;&gt;&lt;dependency&gt;</code>) take precedence over overrides without, and among these, the one with the narrowest version selector wins.
+Therefore, a manual override without parent (e.g. <code>lodash: 4.17.20</code>) does not replace generated overrides with a parent (e.g. <code>parent&gt;lodash@4.17.21</code>).
+To pin a dependency for a single package, write a manual override with this package as parent.</p>
 </div>
 <div class="paragraph">
 <p>The <code>install</code> command of the <code>@eclipse-scout/releng</code> module has the following parameters:</p>
@@ -499,21 +564,21 @@ The generated overrides contain all dependencies and transitive dependencies tha
 <li>
 <p><code>required</code>: Update dependencies that do not fulfill the version declaration in the <code>package.json</code>.
 This should be used during development so that the overrides are adapted as required in case you modify the dependencies in the <code>package.json</code>.
-Running install using this mode is more or less the same as performing <code>pnpm install</code> without the previously generated overrides and re-generating new overrides afterward.
-Therefore, only those overrides are updated that do no longer satisfy changed version constraints in your <code>package.json</code>.</p>
+Therefore, only those overrides are updated that do no longer satisfy the version constraints in your <code>package.json</code>.</p>
 </li>
 <li>
 <p><code>all</code>: Update all dependencies to the newest possible version that currently exists and matches the version specifiers of the <code>package.json</code>.
 This can be used if you want to perform a manual full update of the whole dependency tree.
 The update mode <code>all</code> is nearly the same as running <code>pnpm update</code> without the previously generated overrides and re-generating new overrides afterward.
-So running install using this mode leads to all overrides being updated to the newest version satisfying the version constraints from the <code>package.json</code>.</p>
+During the update, the generated overrides are temporarily turned into comment lines between the markers.
+So running <code>install</code> using this mode leads to all overrides being updated to the newest version satisfying the version constraints from the <code>package.json</code>.</p>
 </li>
 <li>
 <p><code>snapshots</code>: Only <code>snapshot</code> dependencies are updated.
 All other dependencies use the version declared in the overrides.
 As only <code>snapshots</code> can be updated, and they are never part of the overrides, the overrides will not be touched in this mode.
 This mode is typically used by CI builds.
-Running install using this mode will not change the overrides as it is more or less a <code>pnpm update</code> with the previously generated overrides.
+Running <code>install</code> using this mode will not change the overrides as it is more or less a <code>pnpm update</code> with the previously generated overrides.
 Therefore, only non overridden dependencies (i.e. snapshot dependencies) are updated to their newest version satisfying the version constraints from the <code>package.json</code>.</p>
 </li>
 </ul>
@@ -549,7 +614,7 @@ These may be misconfigured (old) packages.</p>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Remove the overrides from the <code>pnpm-workspace.yaml</code> if existing.</p>
+<p>Remove the generated overrides including the two marker comments from the <code>pnpm-workspace.yaml</code> if existing.</p>
 </li>
 <li>
 <p>Replace the <code>pnpx @eclipse-scout/releng install</code> command in the <code>pnpm-install</code> script of your <code>package.json</code> files with the following: <code>pnpm install --ignore-scripts</code>.</p>
@@ -596,13 +661,15 @@ export class PersonForm extends Form {
 </div>
 </div>
 <div class="sect1">
-<h2 id="webpack-configuration"><a class="anchor" href="#webpack-configuration"></a>Webpack Configuration</h2>
+<h2 id="build-configuration"><a class="anchor" href="#build-configuration"></a>Build Configuration</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Scout provides a default Webpack configuration containing all the necessary settings for Webpack and the plugins needed for a typical Scout application setup. To make your application use the Scout defaults, you need to create a file called <code>webpack.config.js</code> in your Node module and reexport the Scout configuration.</p>
+<p>Scout provides a default Rspack configuration containing all the necessary settings for Rspack and the plugins needed for a typical Scout application setup.
+To make your application use the Scout defaults, you need to create a file called <code>webpack.config.js</code> in your Node module and reexport the Scout configuration.
+The file keeps the name used by webpack, as Rspack accepts the same configuration.</p>
 </div>
 <div class="listingblock">
-<div class="title">Listing 2. Using Scout&#8217;s default Webpack config</div>
+<div class="title">Listing 2. Using Scout&#8217;s default build config</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-javascript hljs" data-lang="javascript">const baseConfig = require('@eclipse-scout/cli/scripts/webpack-defaults');
 module.exports = (env, args) =&gt; {
@@ -619,18 +686,14 @@ module.exports = (env, args) =&gt; {
 <div class="sect2">
 <h3 id="bundling"><a class="anchor" href="#bundling"></a>Bundling</h3>
 <div class="paragraph">
-<p>The main purpose of Webpack is to bundle the many small source files into one or a few larger JavaScript or CSS files which are included in the HTML files as <code>&lt;script&gt;</code> resp. <code>&lt;style&gt;</code> tags and therefore loaded by the browser.</p>
+<p>The main purpose of Rspack is to bundle the many small source files into a few larger JavaScript or CSS files which are included in the HTML files as <code>&lt;script&gt;</code> and <code>&lt;style&gt;</code> tags and therefore loaded by the browser.
+It is optimized for best performance and user experience on modern browsers.</p>
 </div>
 <div class="paragraph">
-<p>Scout does not provide any special bundling rules, but relies on the Webpack default configuration.
-It is optimized for best performance and user experience on modern browsers.
-If you want to customize the bundling please have a look at the <a href="https://webpack.js.org/plugins/split-chunks-plugin/">SplitChunksPlugin</a> of Webpack.</p>
-</div>
-<div class="paragraph">
-<p>To let Webpack know about your entry files you need to specify them in your <code>webpack.config.js</code>.</p>
+<p>To let Rspack know about your entry files you need to specify them in your <code>webpack.config.js</code>.</p>
 </div>
 <div class="listingblock">
-<div class="title">Listing 3. Using Scout&#8217;s default Webpack config</div>
+<div class="title">Listing 3. Defining the entry points</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-javascript hljs" data-lang="javascript">const baseConfig = require('@eclipse-scout/cli/scripts/webpack-defaults');
 
@@ -647,8 +710,8 @@ module.exports = (env, args) =&gt; {
 </div>
 <div class="paragraph">
 <p>In this example the application is called <code>helloworld</code> and there is a bundle created with the same name.
-In order to create the bundle, Webpack uses the entry file, which is <code>index.js</code> in this case, follows all the ES 6 imports and includes these files.
-It then extracts chunks into separate files based on the predefined Webpack default rules.
+In order to create the bundle, Rspack uses the entry file, which is <code>index.js</code> in this case, follows all the ES 6 imports and includes these files.
+It then extracts chunks into separate files based on the predefined default rules.
 So you don&#8217;t have to care about these chunks unless you want to customize it.</p>
 </div>
 <div class="paragraph">
@@ -658,7 +721,7 @@ So you don&#8217;t have to care about these chunks unless you want to customize 
 <div class="sect2">
 <h3 id="static-web-resources"><a class="anchor" href="#static-web-resources"></a>Static Web Resources</h3>
 <div class="paragraph">
-<p>In addition to JavaScript and CSS resources bundled by webpack, your application will probably also require resources like images or fonts. Such resources should be placed in a resource folder, e.g. <code>src/main/resources/WebContent</code> if you use the Maven module structure, or just <code>res</code> otherwise. Because there are multiple modules that could provide such resources, you need to specify them in your <code>webpack.config.js</code> using the <code>resDir</code> array.</p>
+<p>In addition to JavaScript and CSS resources bundled by Rspack, your application will probably also require resources like images or fonts. Such resources should be placed in a resource folder, e.g. <code>src/main/resources/WebContent</code> if you use the Maven module structure, or just <code>res</code> otherwise. Because there are multiple modules that could provide such resources, you need to specify them in your <code>webpack.config.js</code> using the <code>resDirArray</code> argument.</p>
 </div>
 <div class="listingblock">
 <div class="title">Listing 4. Specifying res folders</div>
@@ -674,39 +737,129 @@ module.exports = (env, args) =&gt; {
 </div>
 </div>
 <div class="paragraph">
-<p>In the snippet above the <code>resDir</code> array contains a folder of your module and a folder of Scout itself. The resource folder of Scout mainly contains the <code>scoutIcons.woff</code>, which is the icon font used by some Scout widgets.</p>
+<p>In the snippet above the <code>resDirArray</code> argument contains a folder of your module and a folder of Scout itself. The resource folder of Scout mainly contains the <code>scoutIcons.woff</code>, which is the icon font used by some Scout widgets.</p>
 </div>
 <div class="paragraph">
-<p>When the build runs all the folders specified by the <code>resDir</code> array are visited and the resources collected. These resources are then available under <code>/</code> (if you use the Scout backend). If you want to know how to start the build, have a look at the <a href="#command-line-interface-cli">Command Line Interface (CLI)</a>.</p>
+<p>When the build runs all the folders specified by the <code>resDirArray</code> argument are visited and the resources collected. These resources are then available under <code>/</code> (if you use the Scout backend). If you want to know how to start the build, have a look at the <a href="#command-line-interface-cli">Command Line Interface (CLI)</a>.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="ecmascript-transpiler"><a class="anchor" href="#ecmascript-transpiler"></a>EcmaScript Transpiler</h3>
+<h3 id="ecmascript-version"><a class="anchor" href="#ecmascript-version"></a>EcmaScript Version</h3>
 <div class="paragraph">
-<p>In order to use the latest EcmaScript features like the <a href="#es6-modules">ES6 Modules</a> but still support older browsers, Scout uses <a href="https://babeljs.io/">Babel</a> to transpile ES6+ code into ES5. The transpiler is enabled by default if you use the Webpack configuration provided by Scout, so you don&#8217;t have to configure it by yourself.</p>
+<p>Scout targets ECMAScript 2023, which is natively supported by all <a href="browser-support.html" class="xref page">supported browsers</a>.
+TypeScript code is compiled by the built-in swc loader of Rspack (<code>builtin:swc-loader</code>) for the browsers of the Rspack <code>target</code> (<code>browserslist:firefox &gt;= 146, chrome &gt;= 110, safari &gt;= 16.4</code>), which fully support ES2023.
+The files are transpiled one by one. Therefore, <code>@eclipse-scout/tsconfig</code> enables the TypeScript option <code>isolatedModules</code>, so the type check reports code which cannot be transpiled file by file (e.g. re-exported types without <code>export type</code>).
+Decorators are transpiled as standard ECMAScript decorators (version 2023-11, including decorator metadata). The helpers are imported from <code>@swc/helpers</code>.
+Additional options of swc can be passed using the argument <code>swcOptions</code>.
+JavaScript code is not transpiled.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="type-check"><a class="anchor" href="#type-check"></a>Type Check</h3>
+<div class="paragraph">
+<p>The types are checked by the TypeScript compiler (<code>tsc</code>) using the <code>tsconfig.json</code> of the module, i.e. all files included by it are checked, not only the files of the bundle.
+If the module has no <code>tsconfig.json</code>, a configuration based on <code>@eclipse-scout/tsconfig</code> is generated (<code>target/tsconfig.type-check.json</code>).
+The argument <code>typeCheck</code> controls the type check (see <a href="#build-arguments">Arguments</a>):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>true</code>: the types are checked in parallel to the bundling. The build fails if there are type errors.</p>
+</li>
+<li>
+<p><code>fork</code>: the types are checked in the background (<code>tsc --watch</code> in watch mode) without failing the build. The type errors are printed to the console.</p>
+</li>
+<li>
+<p><code>false</code>: the types are not checked.</p>
+</li>
+<li>
+<p><code>auto</code> (default): <code>false</code> for production builds and for additional runs (<code>--run</code> other than <code>default</code>, e.g. <code>testing</code>), <code>fork</code> in watch mode, otherwise <code>true</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>If several runs including <code>default</code> are built at once (e.g. <code>--run default testing</code>), an explicit <code>typeCheck</code> only applies to the <code>default</code> run.</p>
+</div>
+<div class="paragraph">
+<p>Library builds (see <a href="#authoring-libraries">Authoring Libraries</a>) also emit the type declarations if <code>"declaration": true</code> is set in the <code>tsconfig.json</code> and the types are checked.
+The specs (<code>src/test/js</code> or <code>test</code>) are checked but get no declarations. Watch mode (<code>build:dev:watch</code>) emits no declarations, as the modules of a workspace use the TypeScript sources of each other.</p>
+</div>
+<div class="paragraph">
+<p>The test commands (e.g. <code>test:ci</code>) don&#8217;t check the types, as the build of the module checks the specs, except in watch mode (<code>testserver:start</code>). Pass <code>--webpackArgs.typeCheck true</code> to check them anyway, e.g. <code>npm run test:ci -- --webpackArgs.typeCheck true</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="data-objects"><a class="anchor" href="#data-objects"></a>Data Objects</h3>
+<div class="paragraph">
+<p>The build collects the data types of the attributes of all data objects (classes extending <code>BaseDoEntity</code> directly or indirectly) from the TypeScript declarations.
+It stores them in the metadata of the class, so that the attributes are converted to the right type when a data object is serialized or deserialized.
+Data objects with a <code>@typeName</code> decorator are registered in the <code>DataObjectInventory</code> as well.
+The modules of data objects used as attribute types are imported by the build, so they are part of the bundle even if the code uses them as type only.</p>
 </div>
 </div>
 <div class="sect2">
 <h3 id="css-preprocessor"><a class="anchor" href="#css-preprocessor"></a>CSS Preprocessor</h3>
 <div class="paragraph">
-<p>The CSS preprocessor used by Scout is <a href="http://lesscss.org/">Less</a>, so the default webpack configuration already supports it by using the <code>less-loader</code> plugin. In order to profit from Scout`s Less variables (see <a href="styling.html" class="xref page">Styling</a>) we recommend to use Less as well. Since it is already configured, you won&#8217;t have to do anything but to write your CSS rules.</p>
+<p>The CSS preprocessor used by Scout is <a href="http://lesscss.org/">Less</a>, so the default build configuration already supports it by using the <code>less-loader</code> plugin.
+The compiled CSS is processed and extracted by Rspack itself (native CSS).
+In order to profit from Scout&#8217;s <code>Less</code> variables (see <a href="styling.html" class="xref page">Styling</a>) we recommend to use Less as well.
+Since it is already configured, you won&#8217;t have to do anything but to write your CSS rules.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="sbom"><a class="anchor" href="#sbom"></a>Software Bill of Materials (SBOM)</h3>
+<div class="paragraph">
+<p>Production builds create a <a href="https://cyclonedx.org/">CycloneDX</a> SBOM in JSON format: <code>target/cyclonedx/bom.json</code> in the module folder.
+It is written outside the output folder, so it is neither part of the jar or the npm package of the module nor listed in its file list.
+It is created by the <code>CycloneDxRspackPlugin</code> of <code>@eclipse-scout/cli</code>. Its result corresponds to the one of the <a href="https://github.com/CycloneDX/cyclonedx-webpack-plugin">CycloneDX webpack plugin</a> with the options <code>reproducibleResults</code> and <code>collectEvidence</code> (without XML output and validation).</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Each package containing a bundled module is a component. Its licenses are taken from the <code>package.json</code> and the license files of the package are added as evidence.</p>
+</li>
+<li>
+<p>Credentials are removed from the URLs of the packages (repository, homepage, issue tracker and download URL).</p>
+</li>
+<li>
+<p>The dependencies between the components are derived from the module graph, including dynamic imports.</p>
+</li>
+<li>
+<p>The package of the module built is the root component (<code>metadata.component</code>) of type <code>application</code>.</p>
+</li>
+<li>
+<p>Library builds (see <a href="#authoring-libraries">Authoring Libraries</a>) bundle no dependencies, as they are externals. Therefore, the SBOM of a library contains the installed packages of the externals and their runtime dependencies (<code>dependencies</code>, <code>optionalDependencies</code> and <code>peerDependencies</code>, recursively). Its root component is of type <code>library</code>.</p>
+</li>
+<li>
+<p>The SBOM is reproducible: it contains no serial number and no timestamp, and its lists are sorted. So builds of the same sources and installed packages create identical SBOMs.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The SBOM is controlled by the arguments <code>cyclonedxSkip</code> and <code>cyclonedxVersion</code> (see <a href="#build-arguments">Arguments</a>).
+Development builds and additional runs (<code>--run</code> other than <code>default</code>, e.g. <code>global</code> or <code>testing</code>) create no SBOM, so there is one SBOM per module.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="karma-configuration"><a class="anchor" href="#karma-configuration"></a>Karma Configuration</h2>
+<h2 id="test-configuration"><a class="anchor" href="#test-configuration"></a>Test Configuration</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Scout uses <a href="https://karma-runner.github.io/">Karma</a> as test runner for its unit tests. The tests itself are written with the test framework <a href="https://jasmine.github.io/">Jasmine</a>. We also use some plugins like <a href="https://www.npmjs.com/package/karma-jasmine-jquery">karma-jasmine-jquery</a>, <a href="https://www.npmjs.com/package/karma-jasmine-ajax">karma-jasmine-ajax</a> or <a href="https://www.npmjs.com/package/@eclipse-scout/karma-jasmine-scout">karma-jasmine-scout</a> to make writing tests for a Scout application even easier.</p>
+<p>Scout uses <a href="https://github.com/jasmine/jasmine-browser-runner">jasmine-browser-runner</a> to run its unit tests in Chrome.
+The tests itself are written with the test framework <a href="https://jasmine.github.io/">Jasmine</a>.
+The helper <a href="https://www.npmjs.com/package/jasmine-ajax">jasmine-ajax</a> is available as well to make writing tests for a Scout application even easier.
+In addition, <code>@eclipse-scout/core/testing</code> provides matchers for jQuery objects and DOM elements (e.g. <code>toHaveClass</code>, <code>toHaveAttr</code>, <code>toBeVisible</code>, <code>toBeFocused</code>) and the functions <code>setFixtures</code> and <code>sandbox</code> to create the DOM fixtures of a spec.</p>
 </div>
 <div class="paragraph">
-<p>All this is configured in the file <code>karma-defaults.js</code>. If you want to use them too, you need to provide your own Karma file called <code>karma.conf.js</code> and import the defaults, similar to the <a href="#webpack-configuration">Webpack Configuration</a>. You can now adjust or override the defaults or just leave them as they are. To let Karma know about your tests, you need to define the entry point.</p>
+<p>All this is configured in the file <code>test-defaults.js</code>.
+If you want to use them too, you need to provide your own test configuration file called <code>test.config.js</code> and import the defaults, similar to the <a href="#build-configuration">Build Configuration</a>.
+You can now adjust or override the defaults or just leave them as they are. To let the test runner know about your tests, you need to define the entry point.</p>
 </div>
 <div class="listingblock">
-<div class="title">Listing 5. karma.conf.js</div>
+<div class="title">Listing 5. test.config.js</div>
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-javascript hljs" data-lang="javascript">const baseConfig = require('@eclipse-scout/cli/scripts/karma-defaults');
+<pre class="highlightjs highlight"><code class="language-javascript hljs" data-lang="javascript">const baseConfig = require('@eclipse-scout/cli/scripts/test-defaults');
 module.exports = config =&gt; baseConfig(config, './src/test/js/test-index.js');</code></pre>
 </div>
 </div>
@@ -714,10 +867,24 @@ module.exports = config =&gt; baseConfig(config, './src/test/js/test-index.js');
 <p>In the snippet above you see two things: The Scout defaults are imported and the entry point <code>test-index.js</code> is defined. This is all you need to do in this file if you are fine with the defaults.</p>
 </div>
 <div class="paragraph">
-<p>The file <code>test-index.js</code> defines where your unit tests are and what the context is for the Webpack build. Because a unit test is called a <code>spec</code> when using <code>Jasmine</code>, a typical <code>test-index.js</code> looks like this:</p>
+<p>If your tests need to load static resources (e.g. HTML or JSON files) from the test server, map a URL path to a directory:</p>
 </div>
 <div class="listingblock">
-<div class="title">Listing 6. karma.conf.js</div>
+<div class="title">Listing 6. test.config.js</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-javascript hljs" data-lang="javascript">const baseConfig = require('@eclipse-scout/cli/scripts/test-defaults');
+const path = require('path');
+module.exports = config =&gt; {
+  baseConfig(config, './src/test/js/test-index.js');
+  config.resources['/_res/'] = path.resolve('src/test/resources/_res');
+};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The file <code>test-index.js</code> defines where your unit tests are and what the context is for the build. Because a unit test is called a <code>spec</code> when using <code>Jasmine</code>, a typical <code>test-index.js</code> looks like this:</p>
+</div>
+<div class="listingblock">
+<div class="title">Listing 7. test-index.js</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-javascript hljs" data-lang="javascript">import {JasmineScout} from '@eclipse-scout/core/testing';
 
@@ -726,12 +893,36 @@ JasmineScout.runTestSuite(context);</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>This code tells the <a href="https://www.npmjs.com/package/karma-webpack">karma-webpack</a> plugin to require all files ending in <code>Spec.js</code>. This will generate one big test bundle, but since source maps are enabled, you can debug the actual test files easily. The last line installs the given context and also runs a Scout app so that the Scout environment is properly set up.</p>
+<p>This code tells Rspack to require all files ending in <code>Spec.js</code>. This will generate one big test bundle, but since source maps are enabled, you can debug the actual test files easily.
+The last line installs the given context and also runs a Scout app so that the Scout environment is properly set up.</p>
+</div>
+<div class="sect2">
+<h3 id="parallel-tests"><a class="anchor" href="#parallel-tests"></a>Parallel Execution</h3>
+<div class="paragraph">
+<p><code>test:ci</code> runs the specs in several headless Chrome instances in parallel.
+Each instance loads the same spec bundle, but runs only a part of the top-level suites (typically the <code>describe</code> of a spec file).
+The order of the specs within a suite stays the same.
+The results of all instances are combined into one console output and one JUnit report.</p>
+</div>
+<div class="paragraph">
+<p>By default, <code>test:ci</code> uses one instance per two CPUs, limited by the free memory (1 GB per instance plus 1 GB for the objects created by the specs) and to at most 4.
+The free memory is the memory not used by other processes (e.g. the Maven build), within the memory limit of a container if there is one.
+With <code>--headless=false</code>, it uses one instance.
+Use the argument <code>parallel</code> (or <code>config.parallel</code> in the <code>test.config.js</code>) to set the number of instances, e.g. <code>--parallel=1</code> to run all specs in one instance.</p>
+</div>
+<div class="paragraph">
+<p>The top-level suites are distributed by their number of specs: the largest first, each to the instance with the least specs.</p>
+</div>
+<div class="paragraph">
+<p>Unlike <code>test:ci</code>, <code>testserver:start</code> runs all specs in one browser.</p>
+</div>
 </div>
 <div class="sect2">
 <h3 id="reporting"><a class="anchor" href="#reporting"></a>Reporting</h3>
 <div class="paragraph">
-<p>After running the tests, all results are put in a folder called <code>test-results</code>. There is a sub folder for each browser that executed the tests containing a file called <code>test-results.xml</code>. Since the <code>karma-defaults.js</code> uses the <code>junit</code> reporter, the file can be interpreted by any tool supporting the <code>junit</code> format, e.g. Jenkins.</p>
+<p>After running the tests, the results are put in the file <code>test-results/browser_version/test-results.xml</code>.
+If the specs run in several instances (see <a href="#parallel-tests">Parallel Execution</a>), the file contains the results of all instances.
+The file uses the <code>junit</code> format, so it can be interpreted by any tool supporting it, e.g. Jenkins.</p>
 </div>
 </div>
 </div>
@@ -743,7 +934,7 @@ JasmineScout.runTestSuite(context);</code></pre>
 <p>The Scout CLI is a bunch of npm-scripts that help you build and test your application. In order to use them you need to add a devDependency to <a href="https://www.npmjs.com/package/@eclipse-scout/cli">@eclipse-scout/cli</a> to the <code>package.json</code> of your module. We also suggest to add some scripts to make the execution easier. If you use the Scout archetype, the following will be created for you.</p>
 </div>
 <div class="listingblock">
-<div class="title">Listing 7. CLI dependency and scripts in package.json</div>
+<div class="title">Listing 8. CLI dependency and scripts in package.json</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-JSON hljs" data-lang="JSON">"scripts": {
   "testserver:start": "scout-scripts test-server:start",
@@ -755,17 +946,17 @@ JasmineScout.runTestSuite(context);</code></pre>
   "build:dev:watch": "scout-scripts build:dev:watch"
 },
 "devDependencies": {
-  "@eclipse-scout/cli": "24.2.17"
+  "@eclipse-scout/cli": "27.1.0"
 }</code></pre>
 </div>
 </div>
 <div class="sect2">
 <h3 id="building"><a class="anchor" href="#building"></a>Building</h3>
 <div class="paragraph">
-<p>Before you can open your application in the browser, you need to build it. The build takes all your source code and resources and creates the artifacts needed for the browser according to your <a href="#webpack-configuration">Webpack Configuration</a>. Once the build is complete all the produced artifacts are put in the <code>target/dist</code> folder.</p>
+<p>Before you can open your application in the browser, you need to build it. The build takes all your source code and resources and creates the artifacts needed for the browser according to your <a href="#build-configuration">Build Configuration</a>. Once the build is complete all the produced artifacts are put in the <code>target/dist</code> folder.</p>
 </div>
 <div class="paragraph">
-<p>The <code>target/dist</code> folder contains three sub folders:</p>
+<p>The <code>target/dist</code> folder contains the following sub folders:</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
@@ -775,12 +966,17 @@ The source maps are necessary to map the bundles to the actual source files whic
 The Scout server delivers such bundles if it runs in dev mode (<code>scout.devMode=true</code>).</p>
 </li>
 <li>
-<p>prod: contains minified versions of the JS and CSS bundles with restricted source maps (the maps don&#8217;t contain the actual source code, only the information necessary to create meaningful stack traces, see also the <a href="https://webpack.js.org/configuration/devtool/">devtool</a> property <code>nosources-source-map</code>).
+<p>prod: contains minified versions of the JS and CSS bundles with restricted source maps (the maps don&#8217;t contain the actual source code, only the information necessary to create meaningful stack traces).
 Content hashes are generated and added to the bundles for optimal cashing.
 The Scout server delivers such bundles if it runs in production mode (<code>scout.devMode=false</code>).</p>
 </li>
 <li>
-<p>res: contains all static resources from the various resource folders specified by the <code>resDir</code> array, see <a href="#static-web-resources">Static Web Resources</a>.</p>
+<p>res: contains all static resources from the various resource folders specified by the <code>resDirArray</code> argument, see <a href="#static-web-resources">Static Web Resources</a>.
+Only created if <code>resDirArray</code> is set.</p>
+</li>
+<li>
+<p>d.ts: contains the type declarations of a library (if <code>outDir</code> of the <code>tsconfig.json</code> points to this folder), see <a href="#authoring-libraries">Authoring Libraries</a> and <a href="#type-check">Type Check</a>.
+Only created for libraries with <code>"declaration": true</code> in their <code>tsconfig.json</code>.</p>
 </li>
 </ol>
 </div>
@@ -815,9 +1011,9 @@ If the property <code>scout.urlHints.enabled</code> is set to <code>true</code>,
 <p>This will also build your application but additionally starts a watcher that watches your source code. As soon as you change your code that watcher will notice and start a build. Since it knows which files changed, only these files need to be rebuilt which makes it a lot faster.</p>
 </div>
 <div class="sect3">
-<h4 id="webpack-arguments"><a class="anchor" href="#webpack-arguments"></a>Arguments</h4>
+<h4 id="build-arguments"><a class="anchor" href="#build-arguments"></a>Arguments</h4>
 <div class="paragraph">
-<p>The build commands accept some arguments you can use to adjust the build without modifying your webpack config file. The following arguments are available:</p>
+<p>The build commands accept some arguments you can use to adjust the build without modifying your build config file. The following arguments are available:</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
@@ -825,19 +1021,34 @@ If the property <code>scout.urlHints.enabled</code> is set to <code>true</code>,
 <p>mode: <code>development</code> or <code>production</code>. This argument is set automatically when using build:dev or build:prod.</p>
 </li>
 <li>
-<p>clean: true, to clean the <code>target/dist</code> folder before each build. Default is <code>false</code> if watcher is enabled (build:dev:watch), otherwise <code>true</code>.</p>
+<p>clean: <code>true</code>, to clean the output folder before each build. The type declarations (<code>*.d.ts</code>) are kept. Default is <code>false</code>. Always <code>true</code> for build:dev:watch.</p>
 </li>
 <li>
-<p>progress: <code>true</code>, to show build progress in percentage. Default is <code>true</code>.</p>
+<p>progress: <code>true</code>, to show build progress in percentage. Default is <code>true</code> if the output is a terminal, otherwise <code>false</code>.</p>
 </li>
 <li>
-<p>profile: <code>true</code>, to show timing information for each build step. Default is <code>false</code>.</p>
+<p>profile: <code>true</code>, to show timing information for each build step. Requires <code>progress</code>. Default is <code>false</code>.</p>
 </li>
 <li>
-<p>resDirArray: an array containing directories which should be copied to <code>dist/res</code>.</p>
+<p>resDirArray: an array containing directories which should be copied to <code>dist/res</code>. Default is none.</p>
 </li>
 <li>
-<p>stats: object to control the build output. There are some presets available as shortcuts (e.g. 'detailed' or 'errors-only'), see also: <a href="https://webpack.js.org/configuration/stats/" class="bare">https://webpack.js.org/configuration/stats/</a>.</p>
+<p>stats: object to control the build output. There are some presets available as shortcuts (e.g. 'detailed' or 'errors-only'), see the <code>stats</code> option in the <a href="https://rspack.rs/">Rspack documentation</a>.</p>
+</li>
+<li>
+<p>typeCheck: <code>true</code>, <code>false</code>, <code>fork</code> or <code>auto</code>, see <a href="#type-check">Type Check</a>. Default is <code>auto</code>.</p>
+</li>
+<li>
+<p>tsOptions: TypeScript options. Supports <code>configFile</code>, the <code>tsconfig.json</code> used for the type check. Default is the <code>tsconfig.json</code> of the module.</p>
+</li>
+<li>
+<p>swcOptions: options passed to the swc loader which transpiles the TypeScript code, see <a href="#ecmascript-version">EcmaScript Version</a>.</p>
+</li>
+<li>
+<p>cyclonedxSkip: <code>true</code>, to create no CycloneDX SBOM in production builds, see <a href="#sbom">Software Bill of Materials (SBOM)</a>. Default is <code>false</code>.</p>
+</li>
+<li>
+<p>cyclonedxVersion: the CycloneDX spec version of the SBOM. Default is <code>1.6</code>.</p>
 </li>
 </ol>
 </div>
@@ -848,14 +1059,14 @@ If the property <code>scout.urlHints.enabled</code> is set to <code>true</code>,
 <p><code>npm run build:dev -- --progress false</code></p>
 </div>
 <div class="paragraph">
-<p>All arguments are passed to the webpack config file as parameter <code>args</code> which is the second parameter. The first parameter called <code>env</code> is actually just a convenience accessor to <code>args.env</code> and does not contain system environment variables. If you want to access them just use the regular node syntax <code>process.env</code>.</p>
+<p>All arguments are passed to the build config file as parameter <code>args</code> which is the second parameter. The first parameter called <code>env</code> is actually just a convenience accessor to <code>args.env</code> and does not contain system environment variables. If you want to access them just use the regular node syntax <code>process.env</code>.</p>
 </div>
 </div>
 </div>
 <div class="sect2">
 <h3 id="testing"><a class="anchor" href="#testing"></a>Testing</h3>
 <div class="paragraph">
-<p>Before you can run your unit tests you need to properly set up the files as described in <a href="#karma-configuration">Karma Configuration</a>.</p>
+<p>Before you can run your unit tests you need to properly set up the files as described in <a href="#test-configuration">Test Configuration</a>.</p>
 </div>
 <div class="paragraph">
 <p>If all is set up correctly, you can run your tests using the following command:</p>
@@ -864,7 +1075,10 @@ If the property <code>scout.urlHints.enabled</code> is set to <code>true</code>,
 <p><code>npm run test:ci</code></p>
 </div>
 <div class="paragraph">
-<p>This will execute all unit tests with the headless browser. The default headless browser is Chrome, so you need to make sure Chrome is installed. This includes your Continuous Integration Environment, if you plan to automatically run the tests on a regular basis (e.g. with Jenkins).</p>
+<p>This will execute all unit tests with the headless browser.
+The specs are executed in Chrome or another Chromium based browser (Chromium, Edge, Brave), so you need to make sure one of them is installed.
+This includes your Continuous Integration Environment, if you plan to automatically run the tests on a regular basis (e.g. with Jenkins).
+If the browser is not installed at its default location, set the environment variable <code>CHROME_BIN</code> to the browser executable.</p>
 </div>
 <div class="paragraph">
 <p>The above command will execute the tests once and does not watch for changes. This is typically not desired during development. When you are actively developing a component and want to run your tests while you are developing, you can use the following command:</p>
@@ -873,7 +1087,7 @@ If the property <code>scout.urlHints.enabled</code> is set to <code>true</code>,
 <p><code>npm run testserver:start</code></p>
 </div>
 <div class="paragraph">
-<p>This will start a real browser and enable the watch mode. This means every time you adjust your code and save it, the web pack build is started, the browser reloaded and your tests executed.</p>
+<p>This will start a real browser and enable the watch mode. This means every time you adjust your code and save it, the build is started and your tests are executed again in the browser. The results are shown in the browser and in the console.</p>
 </div>
 <div class="admonitionblock tip">
 <table>
@@ -882,39 +1096,52 @@ If the property <code>scout.urlHints.enabled</code> is set to <code>true</code>,
 <i class="fa icon-tip" title="Tip"></i>
 </td>
 <td class="content">
-If you don&#8217;t like the automatic browser reloading, you can press debug in the top right corner of the browser or manually navigate to <a href="http://localhost:9876/debug.html" class="bare">http://localhost:9876/debug.html</a>.
+The test server runs on <a href="http://127.0.0.1:9876/" class="bare">http://127.0.0.1:9876/</a>. You can also open this URL in any other browser. Append <code>?spec=&lt;text&gt;</code> to the URL to run only the specs whose name contains the given text.
 </td>
 </tr>
 </table>
 </div>
+<div class="paragraph">
+<p>To stop the test server, use the following command:</p>
+</div>
+<div class="paragraph">
+<p><code>npm run testserver:stop</code></p>
+</div>
 <div class="sect3">
 <h4 id="arguments"><a class="anchor" href="#arguments"></a>Arguments</h4>
 <div class="paragraph">
-<p>The test commands accept some arguments you can use to adjust the karma runner without modifying your karma config file.
-All passed arguments are merged with the karma config object, so all karma configuration options are available (see <a href="http://karma-runner.github.io/4.0/config/configuration-file.html" class="bare">http://karma-runner.github.io/4.0/config/configuration-file.html</a>).</p>
+<p>The test commands accept the following arguments you can use to adjust the test run without modifying your test config file:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>filter: runs only the specs whose full name contains the given text.</p>
+</li>
+<li>
+<p>headless: <code>false</code> to show the browser window while running test:ci.</p>
+</li>
+<li>
+<p>openBrowser: <code>false</code> to start the test server of testserver:start without opening Chrome.</p>
+</li>
+<li>
+<p>port: port of the test server for testserver:start and testserver:stop. Default is <code>9876</code>.</p>
+</li>
+<li>
+<p>junitReportDir: directory of the file <code>test-results.xml</code>. Default is <code>test-results</code>.</p>
+</li>
+<li>
+<p>parallel: number of Chrome instances test:ci runs the specs in (see <a href="#parallel-tests">Parallel Execution</a>). Default depends on the CPUs and the free memory.</p>
+</li>
+</ol>
 </div>
 <div class="paragraph">
 <p>Example usage:</p>
 </div>
 <div class="paragraph">
-<p><code>npm run test:ci -- --junitReporter.outputDir=custom-out-dir</code></p>
-</div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-note" title="Note"></i>
-</td>
-<td class="content">
-Please note that no type conversion happens which is especially relevant for boolean arguments.
-If you for example want to disable the watcher, you cannot use <code>--auto-watch false</code>.
-Instead, you would have to use <code>--no-auto-watch</code>.
-</td>
-</tr>
-</table>
+<p><code>npm run test:ci -- --filter=Table --junitReportDir=custom-out-dir</code></p>
 </div>
 <div class="paragraph">
-<p>In addition to the karma configuration options you can also pass the webpack arguments (checkout <a href="#webpack-arguments">Arguments</a> for a list of available arguments).
+<p>In addition to the test arguments you can also pass the build arguments (checkout <a href="#build-arguments">Arguments</a> for a list of available arguments).
 To do that, you need to use the argument called <code>webpackArgs</code>.
 Example:</p>
 </div>
@@ -928,7 +1155,7 @@ Example:</p>
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-test:ci automatically disables the webpack progress because you don&#8217;t want the progress when the tests run on a continuous integration server.
+test:ci automatically disables the build progress because you don&#8217;t want the progress when the tests run on a continuous integration server.
 </td>
 </tr>
 </table>
@@ -1003,11 +1230,11 @@ When using the Scout archetype to generate your app, the ESLint configuration is
 <p>In order to use the Scout eslint-config, you need to add devDependencies to the modules <code>@eclipse-scout/eslint-config</code> and <code>eslint</code> in your <code>package.json</code>.</p>
 </div>
 <div class="listingblock">
-<div class="title">Listing 8. ESLint Dependencies</div>
+<div class="title">Listing 9. ESLint Dependencies</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-JSON hljs" data-lang="JSON">"devDependencies": {
-  "@eclipse-scout/eslint-config": "24.2.17",
-  "eslint": "9.39.2"
+  "@eclipse-scout/eslint-config": "27.1.0",
+  "eslint": "10.17.0"
 }</code></pre>
 </div>
 </div>
@@ -1015,7 +1242,7 @@ When using the Scout archetype to generate your app, the ESLint configuration is
 <p>Then create a file called <code>eslint.config.mjs</code> with the following content:</p>
 </div>
 <div class="listingblock">
-<div class="title">Listing 9. eslint.config.mjs</div>
+<div class="title">Listing 10. eslint.config.mjs</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-JavaScript hljs" data-lang="JavaScript">import {defineConfig} from 'eslint/config';
 import scoutConfig from '@eclipse-scout/eslint-config';
@@ -1052,11 +1279,13 @@ You can now either convert the linebreaks of your files to that format and adjus
 To do that, just add the following to your <code>eslint.config.mjs</code>:</p>
 </div>
 <div class="listingblock">
-<div class="title">Listing 10. Disabling the linebreak rule</div>
+<div class="title">Listing 11. Disabling the linebreak rule</div>
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-JavaScript hljs" data-lang="JavaScript">  rules: {
+<pre class="highlightjs highlight"><code class="language-JavaScript hljs" data-lang="JavaScript">{
+  rules: {
     '@stylistic/linebreak-style': 'off'
-  }</code></pre>
+  }
+}</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -1117,8 +1346,12 @@ The library itself will be an ESM module and provide an <code>export</code> so i
 <p>Link the entry point (<code>main</code>) of your <code>package.json</code> to the entry point of your library.</p>
 </li>
 <li>
+<p>Enable the type declarations in your <code>tsconfig.json</code> by setting <code>declaration</code> to <code>true</code> and <code>outDir</code> to the folder of the declarations (e.g. <code>target/dist/d.ts</code>).
+Without <code>outDir</code>, the declarations are written next to the source files.</p>
+</li>
+<li>
 <p>Define where your entry point and your type declarations are in a bundled module using <code>publishConfig</code>.
-The library will be created in the <code>dist</code> folder, as well as the type declarations (see the <code>outDir</code> property of your <code>tsconfig.json</code>).
+The library will be created in the <code>dist</code> folder, as well as the type declarations (see the <code>outDir</code> property of your <code>tsconfig.json</code> and <a href="#type-check">Type Check</a>).
 The attributes in the <code>publishConfig</code> will replace the regular attributes when the library is published.
 During development, the <code>publishConfig</code> has no effect.</p>
 </li>
@@ -1139,14 +1372,13 @@ During development, the <code>publishConfig</code> has no effect.</p>
 </div>
 <div class="paragraph">
 <p>This prevents the Maven build to include the transpiled JavaScript code in the jar. It is not required there as it will be provided by the Node module instead.
-. Consult the <a href="https://webpack.js.org/guides/author-libraries/">Webpack Guide</a> if you want to learn more about authoring libraries in general.</p>
+. Consult the <a href="https://rspack.rs/">Rspack documentation</a> if you want to learn more about building libraries in general.</p>
 </div>
 <div class="listingblock">
-<div class="title">Listing 11. Library Webpack Config</div>
+<div class="title">Listing 12. Library build config</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-JavaScript hljs" data-lang="JavaScript">const baseConfig = require('@eclipse-scout/cli/scripts/webpack-defaults');
 module.exports = (env, args) =&gt; {
-  args.resDirArray = [];
   const config = baseConfig(env, args);
   return {
     entry: {
@@ -1158,13 +1390,13 @@ module.exports = (env, args) =&gt; {
 </div>
 </div>
 <div class="listingblock">
-<div class="title">Listing 12. package.json for a library</div>
+<div class="title">Listing 13. package.json for a library</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
   "main": "./src/main/js/index.ts",
   "publishConfig": {
     "main": "./target/dist/dev/your-library.js",
-    "types": "./target/dist/d.ts/index.d.ts"
+    "types": "./target/dist/d.ts/src/main/js/index.d.ts"
   },
   "files": [
     "src/main/js",
@@ -1173,22 +1405,36 @@ module.exports = (env, args) =&gt; {
 }</code></pre>
 </div>
 </div>
+<div class="listingblock">
+<div class="title">Listing 14. tsconfig.json for a library</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "extends": "@eclipse-scout/tsconfig/tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "outDir": "target/dist/d.ts"
+  },
+  "include": [
+    "./src/main/js/**/*"
+  ]
+}</code></pre>
+</div>
+</div>
 <div class="sect2">
 <h3 id="multiple-libraries-in-a-single-module"><a class="anchor" href="#multiple-libraries-in-a-single-module"></a>Multiple Libraries in a Single Module</h3>
 <div class="paragraph">
-<p>If you need to build multiple libraries in a single npm module, you can use the <code>run</code> argument of Scout`s webpack build to control which library should be built.
+<p>If you need to build multiple libraries in a single npm module, you can use the <code>run</code> argument of Scout&#8217;s build to control which library should be built.
 Scout itself for example uses it to build a testing library (<code>@eclipse-scout/core/testing</code>) with some utilities for writing tests.</p>
 </div>
 <div class="paragraph">
-<p>For each library specified by the <code>run</code> argument a new webpack build is started, so the libraries are built consecutively which is ideal for the memory consumption.</p>
+<p>For each library specified by the <code>run</code> argument a new build is started, so the libraries are built consecutively which is ideal for the memory consumption.</p>
 </div>
 <div class="paragraph">
-<p>To use this feature, just check for the <code>run</code> args in your webpack config and load another config instead.</p>
+<p>To use this feature, just check for the <code>run</code> args in your build config and load another config instead.</p>
 </div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-JavaScript hljs" data-lang="JavaScript">module.exports = (env, args) =&gt; {
-  args.resDirArray = [];
   if (args.run == 'other') {
     return require('./webpack.config.other.js')(env, args);
   }
@@ -1238,7 +1484,7 @@ const config = baseConfig(env, args);
 You can do so using the <code>exports</code> attribute.</p>
 </div>
 <div class="listingblock">
-<div class="title">Listing 13. package.json for a library</div>
+<div class="title">Listing 15. package.json for a library</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
   "exports": {

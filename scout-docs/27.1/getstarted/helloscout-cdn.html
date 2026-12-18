@@ -431,14 +431,13 @@ This document is referring to an upcoming Scout release. Please click <a href=".
 <h2 id="introduction"><a class="anchor" href="#introduction"></a>Introduction</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>A typical approach to work with Scout JS is to use a package manager (e.g. pnpm) to download the modules and a bundler (e.g. webpack) to build them.
+<p>A typical approach to work with Scout JS is to use a package manager (e.g. pnpm) to download the modules and a bundler (e.g. Rspack) to build them.
 Thanks to the <a href="../technical-guide/user-interface/build-stack.html#command-line-interface-cli" class="xref page">Scout CLI</a> this task is straightforward.</p>
 </div>
 <div class="paragraph">
 <p>The main advantage is the simplified development process.
-You can use Less variables from Scout (e.g. the color palette).
-Individual source files can be imported directly which facilitates code completion.
-It also enables you to use modern code but still target older browsers by the usage of Babel.</p>
+You can use <code>Less</code> variables from Scout (e.g. the color palette).
+Individual source files can be imported directly which facilitates code completion.</p>
 </div>
 <div class="paragraph">
 <p>If you don&#8217;t need all that and just want to include Scout as a script in your html page (as in the early days), you can do so, too!
@@ -483,7 +482,7 @@ Using such a CDN you can easily access all Scout assets: <a href="https://www.js
 &lt;/head&gt;
 &lt;body&gt;
   &lt;div class="scout"&gt;&lt;/div&gt;<i class="conum" data-value="3"></i><b>(3)</b>
-  &lt;script src="https://code.jquery.com/jquery-3.7.1.js"&gt;&lt;/script&gt;<i class="conum" data-value="2"></i><b>(2)</b>
+  &lt;script src="https://code.jquery.com/jquery-4.1.0.js"&gt;&lt;/script&gt;<i class="conum" data-value="2"></i><b>(2)</b>
   &lt;script src="https://cdn.jsdelivr.net/npm/sourcemapped-stacktrace@1.1.11/dist/sourcemapped-stacktrace.js"&gt;&lt;/script&gt;<i class="conum" data-value="2"></i><b>(2)</b>
   &lt;script src="https://cdn.jsdelivr.net/npm/@eclipse-scout/core@26.2.0-beta.3/dist/eclipse-scout-core.js"&gt;&lt;/script&gt;<i class="conum" data-value="1"></i><b>(1)</b>
   &lt;script src="hello.js"&gt;&lt;/script&gt;<i class="conum" data-value="4"></i><b>(4)</b>

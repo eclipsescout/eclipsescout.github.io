@@ -491,11 +491,11 @@ This document is referring to an upcoming Scout release. Please click <a href=".
   "version": "1.0.0",
   "devDependencies": {
     "@eclipse-scout/cli": "26.2.0-beta.3",
-    "@eclipse-scout/releng": "~26.2.0"
+    "@eclipse-scout/releng": "~27.1.0"
   },
   "dependencies": {
     "@eclipse-scout/core": "26.2.0-beta.3",
-    "jquery": "3.7.1"
+    "jquery": "4.1.0"
   }
 }</code></pre>
 </div>
@@ -532,7 +532,7 @@ Please refer to the <a href="https://www.jetbrains.com/help/idea/managing-plugin
 </div>
 </div>
 <div class="sect1">
-<h2 id="new-build-runtime-requirements"><a class="anchor" href="#new-build-runtime-requirements"></a>New Build &amp; Runtime Requirements</h2>
+<h2 id="build-requirements"><a class="anchor" href="#build-requirements"></a>New Build &amp; Runtime Requirements</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>Scout 27.1 requires at least the following:</p>
@@ -540,22 +540,64 @@ Please refer to the <a href="https://www.jetbrains.com/help/idea/managing-plugin
 <div class="ulist">
 <ul>
 <li>
-<p>Build and runtime of Scout 27.1 require Java 25. The compiler target level is set to Java 21.</p>
+<p>Build and runtime of Scout 27.1 require Java 25. The compiler target level is set to Java 25.</p>
 </li>
 <li>
 <p>Furthermore, the build requires</p>
 <div class="ulist">
 <ul>
 <li>
-<p>Node: &gt;= 24.12.0</p>
+<p>Node: &gt;= 26.14.0</p>
 </li>
 <li>
-<p>Pnpm: &gt;= 10.26.1</p>
+<p>Pnpm: &gt;= 12.25.1</p>
 </li>
 </ul>
 </div>
 </li>
 </ul>
+</div>
+<div class="sect2">
+<h3 id="browser-support"><a class="anchor" href="#browser-support"></a>New Minimum Browser Versions</h3>
+<div class="paragraph">
+<p>Scout now uses the full ECMAScript 2023 feature set (see <a href="../releasenotes/release-notes.html#ecmascript-2023" class="xref page">release notes</a>).
+Therefore, the minimum supported browser versions have been raised:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Browser</th>
+<th class="tableblock halign-left valign-top">Old</th>
+<th class="tableblock halign-left valign-top">New</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mozilla Firefox</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">92</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">146</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Chromium (Google Chrome, Microsoft Edge, Brave, Opera)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">93</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">110</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Apple Safari (iOS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">16.4</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Make sure the users of your application use a supported browser.
+See <a href="../technical-guide/user-interface/browser-support.html" class="xref page">Browser Support</a> for details.</p>
+</div>
 </div>
 </div>
 </div>
@@ -632,10 +674,10 @@ So, if you use the <code>row</code> property in a <code>prepareLookupCall</code>
 </ul>
 </div>
 <div class="paragraph">
-<p>So intead calling these methods on the page, call them on the corresponding Table. E.g. <code>myPage.getTable().setResultInfo()</code>.</p>
+<p>So instead of calling these methods on the page, call them on the corresponding Table. E.g. <code>myPage.getTable().setResultInfo()</code>.</p>
 </div>
 <div class="paragraph">
-<p>In Scout JS the function <code>Table.setLimitedResultTableStatus</code> was renamed to <code>Table.updateLimitedResultTableStatus</code> and requires no argument anymore as the table now directly holds the <code>limitedResult</code> property. Furthermore, the function <code>TableMaxResultsHelper.isLoadMoreDataPossible</code> now requires the whole table as argument for maximum flexiblity.</p>
+<p>In Scout JS the function <code>Table.setLimitedResultTableStatus</code> was renamed to <code>Table.updateLimitedResultTableStatus</code> and requires no argument anymore as the table now directly holds the <code>limitedResult</code> property. Furthermore, the function <code>TableMaxResultsHelper.isLoadMoreDataPossible</code> now requires the whole table as argument for maximum flexibility.</p>
 </div>
 </div>
 </div>
@@ -754,7 +796,7 @@ That means the loading indicator will not be shown.</p>
 </div>
 </div>
 <div class="sect1">
-<h2 id="support-for-placeholders"><a class="anchor" href="#support-for-placeholders"></a>Support for placeholders</h2>
+<h2 id="support-for-placeholders"><a class="anchor" href="#support-for-placeholders"></a>Support for Placeholders</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>Placeholder support has been added at top level and is therefore available throughout the form field hierarchy.
@@ -859,7 +901,7 @@ Now <code>false</code> or any falsy value including <code>null</code> (but not <
 <div class="sect2">
 <h3 id="typeversion-attribute"><a class="anchor" href="#typeversion-attribute"></a>TypeVersion Attribute</h3>
 <div class="paragraph">
-<p>When deserializing a dataobject, the <code>_typeVersion</code> attribute is now always retained by default.
+<p>When deserializing a dataobject, the <code>_typeVersion</code> attribute is now retained by default.
 In former releases the default was to only retain it if the target object is not a <code>BaseDoEntity</code>.
 This change makes it more consistent and ensures the dataobject can be sent back to the Java backend without difference.</p>
 </div>
@@ -960,7 +1002,7 @@ The corresponding functions <code>_acceptLookupRow</code> and <code>_createLooku
 <p><code>AjaxError.errorDo</code> is now always an <code>ErrorDo</code> instance. <code>AjaxError.isErrorDo</code> is now a type guard for <code>ModelOf&lt;ErrorDo&gt;</code>.</p>
 </li>
 <li>
-<p><code>Calendar.setResources</code> and <code>CalendarModel.resources</code> accept models as well. Use <code>CalendarResourceDo.ensure</code> to convert a model to an instance.</p>
+<p><code>Calendar.setResources</code> and <code>CalendarModel.resources</code> accept models as well. Use <code>dataObjects.ensure</code> to convert a model to an instance.</p>
 </li>
 </ul>
 </div>
@@ -984,8 +1026,29 @@ Value types of your own project must be registered: <code>ValueDoSerializer.get(
 Before, only classes having a <code>@typeName</code> decorator were considered.</p>
 </div>
 <div class="paragraph">
-<p>Migration: remove empty <code>@typeName()</code> decorators, e.g. on abstract data object classes.
-They are still required if the superclass differs from <code>BaseDoEntity</code> (which is not recommended!).</p>
+<p>Migration: remove empty <code>@typeName()</code> decorators, e.g. on abstract data object classes.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="typename-stores-the-type-name-as-class-metadata"><a class="anchor" href="#typename-stores-the-type-name-as-class-metadata"></a>@typeName Stores the Type Name as Class Metadata</h3>
+<div class="paragraph">
+<p><code>@typeName</code> no longer creates a subclass of the data object class.
+It stores the type name in the metadata of the class, and the constructor of <code>BaseDoEntity</code> sets the <code>_type</code> attribute.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>@typeName</code> is only allowed on classes extending <code>BaseDoEntity</code>.
+TypeScript reports a type error otherwise, and the decorator throws an error at runtime.</p>
+</li>
+<li>
+<p>The <code>_type</code> attribute is set before the field initializers of the subclasses run: a field initializer <code>_type = '&#8230;&#8203;'</code> in a subclass now overrides the value of the decorator.</p>
+</li>
+<li>
+<p>The decorated class is the class itself, so <code>Object.getPrototypeOf(MyDo)</code> returns the superclass declared in the code (before, it returned the class without decorator).
+Code using <code>Object.getPrototypeOf(MyDo).prototype</code> to access the prototype of the declared class has to use <code>MyDo.prototype</code>.</p>
+</li>
+</ul>
 </div>
 </div>
 <div class="sect2">
@@ -1088,7 +1151,8 @@ The <code>data</code> of <code>HybridActionEvent</code> and <code>HybridActionEn
 <div class="sect2">
 <h3 id="data-object-visitors"><a class="anchor" href="#data-object-visitors"></a>Data Object Visitors</h3>
 <div class="paragraph">
-<p><code>dataObjectVisitors</code> now visits all properties of a <code>BaseDoEntity</code> except <code><em>type</code>, <code>_typeVersion</code> and <code>_contributions</code>. Before, all properties starting with <code></em></code> were skipped.</p>
+<p><code>dataObjectVisitors</code> now visits all properties of a <code>BaseDoEntity</code> except <code>_type</code>, <code>_typeVersion</code> and <code>_contributions</code>.
+Before, all properties starting with an underscore were skipped.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1117,19 +1181,511 @@ Return a <code>DoMapEntity</code> instead. It can be created from a map using <c
 </div>
 </div>
 <div class="sect1">
-<h2 id="ensure-correct-jasmine-version-is-used"><a class="anchor" href="#ensure-correct-jasmine-version-is-used"></a>Ensure Correct Jasmine Version is Used</h2>
+<h2 id="build-stack"><a class="anchor" href="#build-stack"></a>JavaScript Build Stack Changes</h2>
 <div class="sectionbody">
+<div class="sect2">
+<h3 id="scout-overrides"><a class="anchor" href="#scout-overrides"></a>New Format of the Scout Overrides in pnpm-workspace.yaml</h3>
 <div class="paragraph">
-<p>If you have JavaScript tests, you likely have a dependency to Jasmine 5.x.
-Unfortunately, the version 4.6.1 is still used because <code>karma-jasmine</code> has a dependency to jasmine 4.6.1.
-Because karma is deprecated there is no newer version with a dependency to Jasmine 5.
-To ensure the correct version is used, add an override in your <code>pnpm-workspace.yaml</code> to force pnpm to use Jasmine 5.x.</p>
+<p>The overrides pinning the transitive dependencies, which are generated by the <code>install</code> command of <code>@eclipse-scout/releng</code>, are written in a new format.
+The <code>scout.overrides</code> block merged into the <code>overrides</code> using <code>&lt;&lt;: *scout-overrides</code> has been replaced by entries written directly into the <code>overrides</code>, between two marker comments.
+Each generated override has the pinned version as version selector, so pnpm applies it only to dependencies whose declared range includes this version.</p>
+</div>
+<div class="paragraph">
+<p>Before:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">scout:
+  overrides: &amp;scout-overrides
+    lodash: 4.17.21
+    parent&gt;lodash: 4.17.20
+overrides:
+  &lt;&lt;: *scout-overrides
+  foo: 1.2.3</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>After:</p>
 </div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">overrides:
-  &lt;&lt;: *scout-overrides
-  jasmine-core: "5.13.0"</code></pre>
+  foo: 1.2.3
+  # &gt;&gt;&gt; generated by @eclipse-scout/releng, do not edit until the end marker
+  lodash@4.17.21: 4.17.21
+  parent&gt;lodash@4.17.20: 4.17.20
+  # &lt;&lt;&lt; end of generated overrides</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>pnpm-workspace.yaml</code> files are migrated automatically by the next local <code>install</code> of <code>@eclipse-scout/releng</code> with the update mode <code>required</code> (default) or <code>all</code>, e.g. using the <code>pnpm-install</code> script of your <code>package.json</code>.
+The Maven build uses the update mode <code>snapshots</code>, which does not migrate the files.
+During the migration, the <code>scout</code> block and the merge key are removed and the generated overrides are written between the markers.
+Commit the migrated <code>pnpm-workspace.yaml</code> files afterward.</p>
+</div>
+<div class="paragraph">
+<p>Furthermore:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Overrides outside the markers (e.g. written manually) are kept. No override is generated for a dependency that already has a manual override for the same parent.</p>
+</li>
+<li>
+<p>Do not edit the entries between the markers and do not remove only one of the markers: the generator fails if a marker is missing or duplicated.</p>
+</li>
+<li>
+<p>In your <code>pnpm-workspace.yaml</code> file add <code>verifyDepsBeforeRun: false</code>. This disables the automatic <code>pnpm install</code> before a <code>pnpm run</code> (see <a href="https://pnpm.io/settings/build#verifydepsbeforerun" class="bare">https://pnpm.io/settings/build#verifydepsbeforerun</a>) as <code>releng-scripts install</code> is used instead of <code>pnpm install</code>.</p>
+</li>
+<li>
+<p>Move all pnpm properties from your <code>.npmrc</code> file into the <code>pnpm-workspace.yaml</code> as pnpm only reads it from there (see <a href="https://pnpm.io/blog/releases/11.0#npmrc-is-authregistry-only" class="bare">https://pnpm.io/blog/releases/11.0#npmrc-is-authregistry-only</a>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>See the <a href="https://www.npmjs.com/package/@eclipse-scout/releng">README of @eclipse-scout/releng</a> for details.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="karma-replaced"><a class="anchor" href="#karma-replaced"></a>Karma Replaced by jasmine-browser-runner</h3>
+<div class="paragraph">
+<p>Karma has reached its end of life and has been replaced by <a href="https://github.com/jasmine/jasmine-browser-runner">jasmine-browser-runner</a>.
+At the same time Jasmine has been updated to version 7.
+The commands <code>test-server:start</code>, <code>test-server:stop</code> and <code>test:ci</code> of <code>scout-scripts</code> (<code>@eclipse-scout/cli</code>) stay the same, only their configuration and arguments change.</p>
+</div>
+<div class="sect3">
+<h4 id="dependencies"><a class="anchor" href="#dependencies"></a>Dependencies</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Remove the dependencies <code>karma</code>, <code>karma-*</code>, <code>@metahub/karma-jasmine-jquery</code> and <code>@eclipse-scout/karma-jasmine-scout</code> from your <code>package.json</code> files.</p>
+</li>
+<li>
+<p>Update <code>jasmine-core</code> to <code>7.1.0</code>, <code>@types/jasmine</code> to <code>7.0.0</code> and <code>jasmine-ajax</code> to <code>5.0.0</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="test-configuration"><a class="anchor" href="#test-configuration"></a>Test Configuration</h4>
+<div class="paragraph">
+<p>Rename the file <code>karma.conf.js</code> of each module to <code>test.config.js</code> and use the new base configuration <code>@eclipse-scout/cli/scripts/test-defaults</code>.
+As long as a module still contains a <code>karma.conf.js</code>, the Maven build fails with an error, so the specs cannot be skipped unnoticed.
+Static resources are no longer added using <code>config.files</code> and <code>config.proxies</code>, map the URL path to the directory in <code>config.resources</code> instead.</p>
+</div>
+<div class="paragraph">
+<p>Before:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-js hljs" data-lang="js">const baseConfig = require('@eclipse-scout/cli/scripts/karma-defaults');
+const path = require('path');
+
+module.exports = (config, specEntryPoint) =&gt; {
+  baseConfig(config, specEntryPoint);
+
+  const resDir = path.resolve('test/_res').replace(/\\/g, '/') + '/';
+  config.files.push({pattern: resDir + '**/*.*', watched: false, included: false});
+  config.proxies['/_res/'] = '/absolute' + resDir;
+};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>After:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-js hljs" data-lang="js">const baseConfig = require('@eclipse-scout/cli/scripts/test-defaults');
+const path = require('path');
+
+module.exports = (config, specEntryPoint) =&gt; {
+  baseConfig(config, specEntryPoint);
+
+  config.resources['/_res/'] = path.resolve('test/_res');
+};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Other Karma settings (e.g. <code>config.browsers</code>, <code>config.reporters</code>) have no equivalent, remove them.
+See <a href="../technical-guide/user-interface/build-stack.html#test-configuration" class="xref page">Test Configuration</a> for the available properties and command line arguments (e.g. <code>--filter</code>, <code>--headless=false</code>, <code>--junitReportDir</code>).</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="browser"><a class="anchor" href="#browser"></a>Browser</h4>
+<div class="paragraph">
+<p>The specs are executed in Chrome or another Chromium based browser (Chromium, Edge, Brave), which is started directly without a WebDriver.
+If the browser is not installed at its default location, set the environment variable <code>CHROME_BIN</code> to the browser executable, as before with Karma.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="maven-build"><a class="anchor" href="#maven-build"></a>Maven Build</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>The tests are executed if the module contains a <code>test.config.js</code> file (instead of <code>karma.conf.js</code>).</p>
+</li>
+<li>
+<p>The property <code>master_skip_karma_test</code> has been renamed to <code>master_skip_npm_test</code>.</p>
+</li>
+<li>
+<p>The JUnit report is written to <code>target/npm-test-reports/browser_version/test-results.xml</code> (instead of <code>target/karma-reports</code>).
+Update the report path in your CI configuration.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="jasmine-7"><a class="anchor" href="#jasmine-7"></a>Jasmine 7</h4>
+<div class="paragraph">
+<p>Jasmine has been updated from 4.6.1 to 7. This contains breaking changes, see the release notes of <a href="https://github.com/jasmine/jasmine/blob/main/release_notes/5.0.0.md">Jasmine 5</a>, <a href="https://github.com/jasmine/jasmine/blob/main/release_notes/6.0.0.md">Jasmine 6.0</a> and <a href="https://github.com/jasmine/jasmine/blob/main/release_notes/7.0.0.md">Jasmine 7.0</a>.
+The most relevant ones for Scout specs:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Specs and suites with the same name in the same parent suite are not allowed anymore. This also applies to top level suites of different spec files in the same module. Rename the duplicates.</p>
+</li>
+<li>
+<p>Private APIs are not available anymore, e.g. <code>new jasmine.MatchersUtil()</code>. Use the <code>matchersUtil</code> passed to custom matchers instead.</p>
+</li>
+<li>
+<p>Existing properties of the <code>jasmine</code> namespace can&#8217;t be overwritten anymore.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The library <code>jasmine-jquery</code> is not compatible with Jasmine 7 and has been replaced, see next section.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="jasmine-jquery-replaced"><a class="anchor" href="#jasmine-jquery-replaced"></a>jasmine-jquery Replaced</h4>
+<div class="paragraph">
+<p>The unmaintained library <code>jasmine-jquery</code> is not compatible with Jasmine 6 and newer and has been removed.
+<code>@eclipse-scout/core/testing</code> now provides the replacements, which are registered automatically by <code>JasmineScout.runTestSuite</code>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The functions <code>setFixtures</code> and <code>sandbox</code>.</p>
+</li>
+<li>
+<p>The matchers <code>toHaveClass</code>, <code>toHaveAttr</code>, <code>toHaveProp</code>, <code>toHaveData</code>, <code>toHaveId</code>, <code>toHaveCss</code>, <code>toBeFocused</code>, <code>toBeVisible</code>, <code>toBeHidden</code>, <code>toBeEmpty</code>, <code>toBeChecked</code>, <code>toBeSelected</code>, <code>toBeDisabled</code>, <code>toBeInDOM</code>, <code>toExist</code>, <code>toHaveLength</code>, <code>toBeMatchedBy</code>, <code>toContainElement</code>, <code>toHaveText</code>, <code>toContainText</code>, <code>toHaveHtml</code>, <code>toContainHtml</code> and <code>toHaveValue</code>.</p>
+</li>
+<li>
+<p>The equality check of jQuery objects and DOM elements in <code>toEqual</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Remove the dependencies <code>jasmine-jquery</code> and <code>@types/jasmine-jquery</code> from your <code>package.json</code> files.</p>
+</div>
+<div class="paragraph">
+<p>The following features of <code>jasmine-jquery</code> are not available anymore: <code>spyOnEvent</code> and the matchers <code>toHaveBeenTriggered</code>, <code>toHaveBeenTriggeredOn</code>, <code>toHaveBeenTriggeredOnAndWith</code>, <code>toHaveBeenPrevented</code>, <code>toHaveBeenPreventedOn</code>, <code>toHaveBeenStopped</code>, <code>toHaveBeenStoppedOn</code>, <code>toHandle</code> and <code>toHandleWith</code>, as well as loading fixtures from files (<code>loadFixtures</code>, <code>readFixtures</code>, <code>getJSONFixture</code>, style fixtures).
+Replace them with Jasmine spies on the event handlers or with <code>setFixtures</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="eslint-10"><a class="anchor" href="#eslint-10"></a>ESLint 10</h3>
+<div class="paragraph">
+<p><code>@eclipse-scout/eslint-config</code> requires ESLint 10.</p>
+</div>
+<div class="paragraph">
+<p>Therefore, update <code>eslint</code> to <code>10.17.0</code> in your <code>package.json</code> files.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="typescript-7"><a class="anchor" href="#typescript-7"></a>TypeScript 7.1</h3>
+<div class="paragraph">
+<p>Scout requires TypeScript 7.1, the new native TypeScript compiler. Therefore, update <code>typescript</code> to <code>7.1.2</code> in your <code>package.json</code> files.</p>
+</div>
+<div class="paragraph">
+<p>TypeScript 6 and 7 change several defaults and deprecate some options (see <a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html#breaking-changes-and-deprecations-in-typescript-60">Breaking Changes and Deprecations in TypeScript 6.0</a>).
+For projects extending <code>@eclipse-scout/tsconfig</code>, the following changes are relevant:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>strict</code> is now <code>true</code> by default.
+<code>@eclipse-scout/tsconfig</code> sets it to <code>false</code>, so the type checks stay the same.
+Projects with their own <code>tsconfig.json</code> (not extending <code>@eclipse-scout/tsconfig</code>) have to set <code>"strict": false</code> explicitly if they don&#8217;t use strict mode.</p>
+</li>
+<li>
+<p><code>rootDir</code> now defaults to the directory containing the <code>tsconfig.json</code> instead of the common directory of all source files.
+The build of Scout sets <code>rootDir</code> itself, so don&#8217;t set it in your <code>tsconfig.json</code>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../technical-guide/user-interface/build-stack.html#authoring-libraries" class="xref page">Library builds</a> emit the declarations if <code>"declaration": true</code> is set in the <code>tsconfig.json</code> and the types are checked (see <a href="#rspack-build">Rspack Instead of Webpack</a>).
+They are written relative to the module directory, i.e. to a <code>src/main/js</code> subfolder of the <code>outDir</code>, e.g. <code>target/dist/d.ts/src/main/js/index.d.ts</code> instead of <code>target/dist/d.ts/index.d.ts</code> or <code>target/dist/d.ts/main/js/index.d.ts</code>.
+Adjust the <code>types</code> entries in your <code>package.json</code> (e.g. in <code>publishConfig</code>) accordingly.</p>
+</li>
+<li>
+<p>Application builds don&#8217;t emit declarations, so <code>outDir</code>, <code>declaration</code> and <code>declarationMap</code> can be removed from the <code>tsconfig.json</code> of applications.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>A module can no longer default export its own namespace (error TS2303 "Circular definition of import alias").
+Remove <code>export default self;</code> from your <code>index.ts</code> files.
+Keep <code>import * as self from './index';</code> if <code>self</code> is still used, e.g. for <code>ObjectFactory.get().registerNamespace('myNamespace', self);</code>.</p>
+<div class="paragraph">
+<p>The Scout modules no longer provide a default export either.
+Replace default imports like <code>import scout from '@eclipse-scout/core';</code> with named imports (e.g. <code>import {scout} from '@eclipse-scout/core';</code>) or a namespace import (<code>import * as scoutCore from '@eclipse-scout/core';</code>).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-typescript hljs" data-lang="typescript">import {ObjectFactory} from '@eclipse-scout/core';
+import * as self from './index';
+
+export * from './MyWidget';
+
+ObjectFactory.get().registerNamespace('myNamespace', self);</code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="rspack-build"><a class="anchor" href="#rspack-build"></a>Rspack Instead of Webpack</h3>
+<div class="paragraph">
+<p><code>@eclipse-scout/cli</code> builds with <a href="https://rspack.rs">Rspack</a> instead of webpack now.
+Rspack provides the API of webpack, so most configurations continue to work.
+The file names of the configurations (<code>webpack.config.js</code>), the commands of <code>scout-scripts</code> and the functions of <code>@eclipse-scout/cli/scripts/webpack-defaults</code> (<code>libraryConfig</code>, <code>addThemes</code>, <code>markExternals</code>, <code>rewriteIndexImports</code>, <code>setDoTransformerOwnModuleNamespace</code>) stay the same.</p>
+</div>
+<div class="paragraph">
+<p>The following dependencies have been removed from <code>@eclipse-scout/cli</code>: <code>webpack</code>, <code>ts-loader</code>, <code>esbuild</code>, <code>fork-ts-checker-webpack-plugin</code>, <code>fork-ts-checker-notifier-webpack-plugin</code>, <code>copy-webpack-plugin</code>, <code>css-loader</code>, <code>mini-css-extract-plugin</code>, <code>terser-webpack-plugin</code>, <code>css-minimizer-webpack-plugin</code> and <code>@cyclonedx/webpack-plugin</code>.
+If your configuration (e.g. <code>webpack.config.js</code>) uses webpack or one of these plugins, migrate it as follows:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Before</th>
+<th class="tableblock halign-left valign-top">After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>require('webpack')</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>@rspack/core</code> used by <code>@eclipse-scout/cli</code>: <code>createRequire(require.resolve('@eclipse-scout/cli/package.json'))('@rspack/core')</code> (<code>createRequire</code> of the Node module <code>module</code>).
+A plain <code>require('@rspack/core')</code> only works if your module declares <code>@rspack/core</code> in the version of <code>@eclipse-scout/cli</code> as dependency itself.
+Webpack plugins which are not supported by Rspack have to be replaced, see the plugin compatibility list in the <a href="https://rspack.rs">Rspack documentation</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>copy-webpack-plugin</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CopyRspackPlugin</code> of <code>@rspack/core</code>. It accepts the same patterns.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mini-css-extract-plugin</code> and <code>css-loader</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Remove them from your rules and plugins.
+Rspack processes CSS natively, so a rule only needs the preprocessor loader and <code>type: 'css'</code>.
+The file name is configured by <code>output.cssFilename</code>, the options of <code>css-loader</code> are available under <code>module.parser.css</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>terser-webpack-plugin</code> and <code>css-minimizer-webpack-plugin</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SwcJsMinimizerRspackPlugin</code> and <code>LightningCssMinimizerRspackPlugin</code> of <code>@rspack/core</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ts-loader</code> (<code>args.tsOptions</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TypeScript is transpiled by <code>builtin:swc-loader</code>, file by file.
+Therefore, <code>@eclipse-scout/tsconfig</code> enables <code>isolatedModules</code>, so the type check reports code which cannot be transpiled file by file.
+E.g. re-exported types require <code>export type</code> (error TS1205): replace <code>export {MyModel} from './MyModel';</code> with <code>export type {MyModel} from './MyModel';</code>.
+Otherwise, the build fails with an <code>ESModulesLinkingError</code> (export not found).
+Pass additional options of swc using the new argument <code>args.swcOptions</code>.
+<code>args.tsOptions</code> only supports <code>configFile</code> (the <code>tsconfig.json</code> used for the type check), other options are ignored.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fork-ts-checker-webpack-plugin</code> (<code>args.forkTypeCheckOptions</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The types are checked by the TypeScript compiler (<code>tsc</code>), see below. <code>args.forkTypeCheckOptions</code> has been removed and is ignored.
+Settings like <code>typescript.memoryLimit</code> are obsolete because the native compiler does not run in Node.js.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WatchIgnorePlugin</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>watchOptions.ignored</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>findTsLoaderOptions</code> and <code>KeepNonceVariablePlugin</code> of <code>@eclipse-scout/cli</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Removed. Use <code>findTypeScriptCheckPlugin</code> to access the type check.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Furthermore:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The types are now checked by running <code>tsc</code> for the <code>tsconfig.json</code> of the module, i.e. for all its files including the specs.
+Type errors in files which were not part of the bundle may therefore be reported for the first time.
+Library builds emit the declarations of their main sources only. The specs get no declarations.
+With <code>auto</code>, the types are no longer checked in additional runs (<code>--run</code> other than <code>default</code>) and in test runs without watch mode, as the default build checks all files of the module.
+If several runs including <code>default</code> are built at once (e.g. <code>--run default testing</code>), an explicit <code>typeCheck</code> only applies to the <code>default</code> run.
+Modules without a <code>tsconfig.json</code> are checked using a generated <code>target/tsconfig.type-check.json</code> based on <code>@eclipse-scout/tsconfig</code>.</p>
+</li>
+<li>
+<p>The nonce for dynamically loaded scripts is set using <code>import.meta.rspackNonce</code> instead of <code>__webpack_nonce__</code>.
+Library builds keep <code>import.meta.rspackNonce</code>, so it is set on the runtime of the application.
+If you set the nonce yourself, use <code>import.meta.rspackNonce = nonce;</code> as well.</p>
+</li>
+<li>
+<p>The argument <code>resDirArray</code> no longer defaults to <code>['res']</code>: no folders are copied if it is not set.
+If your module has a <code>res</code> folder, set <code>args.resDirArray = ['res'];</code> in its <code>webpack.config.js</code>.
+A listed folder which does not exist fails the build.</p>
+</li>
+<li>
+<p>The CycloneDX SBOM is created by <code>CycloneDxRspackPlugin</code> of <code>@eclipse-scout/cli</code> instead of <code>CycloneDxWebpackPlugin</code> of <code>@cyclonedx/webpack-plugin</code>.
+It creates <code>bom.json</code> only (no <code>bom.xml</code>, no <code>.well-known/sbom</code>) and supports the options <code>specVersion</code>, <code>outputLocation</code>, <code>rootComponentType</code> and <code>externalDependencies</code> only.
+The SBOM is always reproducible (no serial number and timestamp) and contains the license files as evidence.
+If your configuration accesses or replaces the plugin, adjust it accordingly.
+The arguments <code>cyclonedxSkip</code> and <code>cyclonedxVersion</code> stay the same.</p>
+</li>
+<li>
+<p>The SBOM is written to <code>target/cyclonedx/bom.json</code> of the module instead of <code>cyclonedx/bom.json</code> of the output folder (e.g. <code>target/dist/prod</code>).
+It is therefore no longer part of the npm package and the file list.
+If a process (e.g. a CI job uploading the SBOM) reads it from the old location, adjust the path.</p>
+</li>
+<li>
+<p>Library builds (<code>libraryConfig</code>) now create an SBOM too (<code>rootComponentType: 'library'</code>), containing the installed packages of the externals and their runtime dependencies.
+Use <code>--cyclonedxSkip true</code> to disable it.</p>
+</li>
+<li>
+<p><code>Less</code> deprecation warnings are no longer suppressed.
+Fix the reported code, e.g. call mixins with parentheses (<code>.my-mixin();</code> instead of <code>.my-mixin;</code>) and use <code>@{variable}</code> interpolation in at-rules (<code>@keyframes @{name}</code>).</p>
+</li>
+<li>
+<p>Less math uses the default mode <code>parens-division</code> instead of the deprecated mode <code>always</code>: divisions are only calculated inside parentheses.
+Wrap divisions in parentheses, e.g. <code>(@a / 2)</code> instead of <code>@a / 2</code>.
+Parentheses of function calls do not count, so use <code>ceil@a / 2</code> instead of <code>ceil(@a / 2)</code>.
+Otherwise, the division is written to the CSS as it is, or the build fails with "Operation on an invalid type".</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="standard-decorators"><a class="anchor" href="#standard-decorators"></a>Standard Decorators (Scout JS)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Scout uses the standard ECMAScript decorators (version 2023-11, including decorator metadata) instead of the experimental legacy TypeScript decorators:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>@eclipse-scout/tsconfig</code> no longer enables <code>experimentalDecorators</code> and adds <code>esnext.decorators</code> to the <code>lib</code>.
+Remove <code>experimentalDecorators</code> and <code>emitDecoratorMetadata</code> from your own <code>tsconfig.json</code> files.</p>
+</li>
+<li>
+<p>The decorators of Scout store their values in the metadata of the class (<code>Symbol.metadata</code>).
+<code>reflect-metadata</code> is no longer a dependency of <code>@eclipse-scout/core</code>.
+If your code uses <code>Reflect.metadata</code>, <code>Reflect.defineMetadata</code> or <code>Reflect.getMetadata</code>, migrate it to decorator metadata (<code>context.metadata</code>, see below) or add <code>reflect-metadata</code> as dependency to your module.</p>
+</li>
+<li>
+<p>Migrate your own decorators to the signature of the standard decorators: they receive the decorated value and a context object instead of the target, the property key and the descriptor.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-typescript hljs" data-lang="typescript">// before
+export function myHint(hint: string) {
+  return (target: Constructor) =&gt; {
+    Reflect.defineMetadata('my.hint', hint, target);
+  };
+}
+const hint = Reflect.getMetadata('my.hint', MyClass);
+
+// after
+export function myHint(hint: string) {
+  return (value: Constructor, context: ClassDecoratorContext) =&gt; {
+    context.metadata['my.hint'] = hint;
+  };
+}
+const hint = MyClass[Symbol.metadata]?.['my.hint'];</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>The arguments of a decorator are evaluated before the decorated class is initialized.
+Therefore, they cannot refer to the decorated class itself (error TS2449 "Class used before its declaration").
+Replace such references with a constant or use a string literal:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-typescript hljs" data-lang="typescript">// before
+@typeName(MyDo.TYPE_NAME)
+export class MyDo extends BaseDoEntity {
+  static TYPE_NAME = 'myApp.My';
+}
+
+// after
+const MY_TYPE_NAME = 'myApp.My';
+
+@typeName(MY_TYPE_NAME)
+export class MyDo extends BaseDoEntity {
+  static TYPE_NAME = MY_TYPE_NAME;
+}</code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="jquery-4"><a class="anchor" href="#jquery-4"></a>jQuery 4</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Scout JS now uses jQuery 4.1.0.
+Update <code>jquery</code> to <code>4.1.0</code> and <code>@types/jquery</code> to <code>4.0.1</code> in your <code>package.json</code> files.</p>
+</div>
+<div class="paragraph">
+<p>jQuery 4 contains breaking changes, see the <a href="https://jquery.com/upgrade-guide/4.0/">jQuery Core 4.0 Upgrade Guide</a>.
+The changes most likely to affect project code:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Removed APIs: <code>$.isArray</code>, <code>$.isFunction</code>, <code>$.isNumeric</code>, <code>$.isWindow</code>, <code>$.type</code>, <code>$.trim</code>, <code>$.parseJSON</code>, <code>$.now</code>, <code>$.nodeName</code>, <code>$.camelCase</code>, <code>$.cssNumber</code>, <code>$.cssProps</code>, <code>$.unique</code> and <code>$.fx.interval</code>.
+Use the native equivalents (e.g. <code>Array.isArray</code>, <code>typeof value === 'function'</code>, <code>String.prototype.trim</code>, <code>JSON.parse</code>, <code>Date.now</code>) or <code>objects.isFunction</code>, <code>objects.isArray</code> etc.</p>
+</li>
+<li>
+<p><code>push</code>, <code>sort</code> and <code>splice</code> have been removed from jQuery objects. Use <code>[].push.call($elems, elem)</code>, <code>$elems.add(elem)</code> or collect the elements in an array first (e.g. <code>$($elems.toArray().sort(compareFn))</code>).
+The <code>JQuery</code> interface of Scout no longer extends <code>Array</code>, so the TypeScript compiler reports calls of array methods on jQuery objects.</p>
+</li>
+<li>
+<p><code>$.expr[':']</code> and <code>$.expr.filters</code> are deprecated. Use <code>$.expr.pseudos</code>.</p>
+</li>
+<li>
+<p><code>.css()</code> only appends <code>px</code> to unitless numbers for a few properties (e.g. <code>width</code>, <code>height</code>, <code>top</code>, <code>left</code>, <code>margin</code>, <code>padding</code>). Specify the unit explicitly for all other properties, e.g. <code>$elem.css('font-size', size + 'px')</code>.</p>
+</li>
+<li>
+<p><code>.attr(name, false)</code> removes the attribute for all non-ARIA attributes. Pass the string <code>'false'</code> to set the value to <code>false</code> (e.g. <code>spellcheck</code>, <code>draggable</code>, <code>contenteditable</code>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The <a href="https://github.com/jquery/jquery-migrate">jQuery Migrate 4.x</a> plugin logs most of these usages to the console and can help to find them.</p>
+</div>
+<div class="sect2">
+<h3 id="jquery-naming"><a class="anchor" href="#jquery-naming"></a>Renamed Properties Holding jQuery Objects</h3>
+<div class="paragraph">
+<p>Properties holding a jQuery object now consistently start with <code>$</code>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>FatalMessageOptions.entryPoint</code> has been renamed to <code>$entryPoint</code>.</p>
+</li>
+<li>
+<p><code>BrowserField.<em>externalWindowTextField</code> and <code>BrowserField._externalWindowButton</code> have been renamed to <code></em>$externalWindowTextField</code> and <code>_$externalWindowButton</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Adjust your code if you pass these options or access these properties in a subclass.</p>
 </div>
 </div>
 </div>

@@ -533,7 +533,7 @@ If minifying is enabled the suffix ".min" is appended to the filename.</p>
 <h2 id="scoutscripts"><a class="anchor" href="#scoutscripts"></a>scout:scripts</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Writes all <code>script</code> tags in the HTML document which contain the webpack entryPoint name given. This requires that no custom splitChunks are defined.
+<p>Writes all <code>script</code> tags in the HTML document which contain the given entry point name of the build. This requires that no custom splitChunks are defined.
 It automatically includes all chunks that are required by the given entry point. The entry point name must match the name in the <code>entry</code> section of the <code>webpack.config.js</code> file.</p>
 </div>
 <div class="paragraph">
@@ -584,7 +584,7 @@ It automatically includes all chunks that are required by the given entry point.
 <h2 id="scoutstylesheets"><a class="anchor" href="#scoutstylesheets"></a>scout:stylesheets</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Writes all <code>link</code> tags in the HTML document which contain the webpack entryPoint name given. This requires that no custom splitChunks are defined.
+<p>Writes all <code>link</code> tags in the HTML document which contain the given entry point name of the build. This requires that no custom splitChunks are defined.
 It automatically includes all chunks that are required by the given entry point. The entry point name must match the name in the <code>entry</code> section of the <code>webpack.config.js</code> file.</p>
 </div>
 <div class="paragraph">

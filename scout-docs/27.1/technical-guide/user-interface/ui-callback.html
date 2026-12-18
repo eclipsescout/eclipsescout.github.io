@@ -433,7 +433,7 @@ It consists of two main parts:</p>
 <ol class="arabic">
 <li>
 <p>A TypeScript handler that contains the code to be called from the client. It implements the interface <code>UiCallbackHandler</code>.
-It receives the id of the current callback, the widget the callback belongs to (owner) and an optional DataObject as arguments.</p>
+It receives a <code>UiCallbackParam</code> containing the id of the current callback, the widget the callback belongs to (owner) and an optional DataObject.</p>
 </li>
 <li>
 <p>An optional Java handler to process the response from the TypeScript handler.</p>
@@ -446,15 +446,23 @@ It receives the id of the current callback, the widget the callback belongs to (
 <div class="listingblock">
 <div class="title">Listing 1. The TypeScript handler with the browser side logic.</div>
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-typescript hljs" data-lang="typescript">import {Desktop, UiCallbackHandler} from '@eclipse-scout/core';
+<pre class="highlightjs highlight"><code class="language-typescript hljs" data-lang="typescript">import {BaseDoEntity, scout, typeName, UiCallbackHandler, UiCallbackParam} from '@eclipse-scout/core';
+
 export class SampleUiCallbackHandler implements UiCallbackHandler {
-  handle(callbackId: string, owner: Desktop, request: CallbackInputDo): JQuery.Promise&lt;CallbackResultDo&gt; {
-    const result: CallbackResultDo = {
-      _type: 'scout.CallbackResult',
-      message: 'message from the browser'
-    };
-    return $.resolvedPromise(result);
+  async handle(param: UiCallbackParam): Promise&lt;CallbackResultDo&gt; {
+    const request = param.data as CallbackInputDo;
+    return scout.create(CallbackResultDo, {message: `Browser received: ${request.value}`});
   }
+}
+
+@typeName('myapp.CallbackInput')
+export class CallbackInputDo extends BaseDoEntity {
+  value: string;
+}
+
+@typeName('myapp.CallbackResult')
+export class CallbackResultDo extends BaseDoEntity {
+  message: string;
 }</code></pre>
 </div>
 </div>

@@ -723,7 +723,7 @@ Links are possible as well.</p>
 <h4 id="manual-encoding"><a class="anchor" href="#manual-encoding"></a>Manual Encoding</h4>
 <div class="paragraph">
 <p>It is also possible to encode any String manually using <code>StringUtility.htmlEncode(String)</code>. <code>org.eclipse.scout.rt.platform.html.HTML</code> uses this method internally for encoding.
-However, using <code>HTML</code> is recommended, where possible, because it is more concise and leads to less errors.</p>
+However, using <code>HTML</code> is recommended, where possible, because it is more concise and leads to fewer errors.</p>
 </div>
 </div>
 <div class="sect3">
@@ -992,7 +992,7 @@ To enable the feature this REST resource needs to be added to the server and the
 </div>
 <div class="paragraph">
 <p>If the visibility of a field depends on a permission the <code>access</code> utility can be used to evaluate this permission.
-The method <code>quickCheck</code> returns a <code>boolean</code> while <code>check</code> returns a <code>JQuery.Promise&lt;boolean&gt;</code></p>
+The method <code>quickCheck</code> returns a <code>boolean</code> while <code>check</code> returns a <code>Promise&lt;boolean&gt;</code></p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1077,7 +1077,7 @@ protected override _evalPermissionQuick(permission: Permission): boolean {
   return super._evalPermissionQuick(permission) &amp;&amp; this.bar === permission.bar;
 }
 
-protected override _evalPermission(permission: Permission): JQuery.Promise&lt;boolean&gt; {
+protected override _evalPermission(permission: Permission): Promise&lt;boolean&gt; {
   // call server to evaluate foo and bar
   return ajax.getJson(`api/permissions/checkFooBar/${permission.foo}/${permission.bar}`)
     .catch((error) =&gt; {
@@ -1198,7 +1198,7 @@ Let&#8217;s say the application provides REST endpoints under <code>/api</code> 
 </td>
 <td class="content">
 A signed <code>IId</code> may contain special characters such as <code>#</code> or <code>;</code>.
-When such an <code>IId</code> is used as an URL parameter it needs to be encoded (see <a href="https://www.ietf.org/rfc/rfc3986.html#section-2">RFC 3986</a>).
+When such an <code>IId</code> is used as a URL parameter it needs to be encoded (see <a href="https://www.ietf.org/rfc/rfc3986.html#section-2">RFC 3986</a>).
 This encoding needs to be done in the application, you can use e.g. <code>encodeURIComponent()</code> in JS or <code>IOUtility.urlEncode()</code> in Java.
 In addition, make sure that no part of your infrastructure setup (e.g. a proxy) decodes these URL encoded parameters before the request reaches your Scout server as this will lead to unexpected behaviour.
 If you are using e.g. an Apache reverse proxy (see <a href="https://httpd.apache.org/docs/current/mod/mod_proxy.html">Apache documentation</a>) consider enabling the <code>nocanon</code> flag as this particular proxy will decode all URLs by default.
