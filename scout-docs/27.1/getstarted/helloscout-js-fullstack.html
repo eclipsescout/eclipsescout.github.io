@@ -578,14 +578,14 @@ If the modules are not automatically created as indicated in <a href="#img-sdk_n
 </table>
 </div>
 <div class="paragraph">
-<p>The <code>Hello Scout JS Full Stack</code> application&#8217;s backend accesses a local <a href="https://db.apache.org/derby/">Derby</a> database using <a href="https://www.jooq.org/">jOOQ</a>.
+<p>The <code>Hello Scout JS Full Stack</code> application&#8217;s backend accesses a local <a href="https://h2database.com/">H2</a> database using <a href="https://www.jooq.org/">jOOQ</a>.
 For this to work, you first have to setup the local database. This is done be executing the database setup application.</p>
 </div>
 <div class="paragraph">
 <p>For this click the <em class="menu">Add Configuration&#8230;&#8203;</em> menu on the top as shown in <a href="#img-start_dbsetup_ij">Figure 4</a>.
 In the dialog, expand the <code>Application</code> type on the left side, select the prepared run configuration <code>Setup local dev database</code> and confirm with <b class="button">Ok</b>.
 Then click on the green triangle symbol directly right of the <em class="menu">Add Configuration&#8230;&#8203;</em> menu.
-This will launch the db setup application which creates a new Derby database in the <code>helloscoutjs.app.dev/db</code> folder.</p>
+This will launch the db setup application which creates a new H2 database (<code>db.mv.db</code>) in the <code>helloscoutjs.app.dev/db</code> folder.</p>
 </div>
 <div id="img-start_dbsetup_ij" class="imageblock">
 <div class="content">
